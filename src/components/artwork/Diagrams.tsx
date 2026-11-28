@@ -161,6 +161,21 @@ const ArrowMarkerDefs: React.FC<{ prefix: string; colors: Record<string, string>
   </defs>
 );
 
+const SharedDefs: React.FC<{ uid: string }> = ({ uid }) => (
+  <ArrowMarkerDefs
+    prefix={uid}
+    colors={{
+      dark: '#475569',
+      slate: '#64748b',
+      blue: '#1d7ac7',
+      coral: '#d95378',
+      teal: '#229680',
+      amber: '#d68816',
+      purple: '#7d3ec4',
+    }}
+  />
+);
+
 const hexPoints = (cx: number, cy: number, r: number): string => {
   const pts: string[] = [];
   for (let i = 0; i < 6; i++) {
@@ -4666,6 +4681,648 @@ export const EducationalDiagram: React.FC<{ kind: DiagramKind; compact?: boolean
             <path d="M 526 205 L 526 226 L 114 226 L 114 208" fill="none" stroke="#1d7ac7" strokeWidth="2" strokeDasharray="4 2.5" markerEnd={`url(#${uid}-blue)`} />
             <rect x="218" y="216" width="204" height="18" rx="9" fill="#e4f3ff" stroke="#7bc0f7" strokeWidth="1.2" />
             <CLabel x={320} y={228} fill="#145a99" size={7.2}>I/O COMPLETE INTERRUPT → READY QUEUE</CLabel>
+          </svg>
+        );
+      case 'argand-complex-plane':
+        return (
+          <svg viewBox="0 0 640 250" role="img" aria-label="Argand diagram showing complex number modulus, argument, conjugate, and De Moivre rotation">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="230" rx="18" fill="#f7fbff" stroke="#d5e5f5" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#145a99" size={11.5}>ARGAND DIAGRAM — MODULUS, ARGUMENT &amp; DE MOIVRE’S THEOREM</CLabel>
+
+            {/* Left Argand plane */}
+            <rect x="26" y="42" width="330" height="184" rx="14" fill="#ffffff" stroke="#d5e5f5" strokeWidth="1.5" />
+            {/* Axes */}
+            <line x1="56" y1="138" x2="334" y2="138" stroke="#64748b" strokeWidth="1.8" markerEnd={`url(#${uid}-dark)`} />
+            <line x1="160" y1="214" x2="160" y2="54" stroke="#64748b" strokeWidth="1.8" markerEnd={`url(#${uid}-dark)`} />
+            <CLabel x={342} y={142} fill="#334155" size={9.5}>Re</CLabel>
+            <CLabel x={160} y={50} fill="#334155" size={9.5}>Im</CLabel>
+            <CLabel x={148} y={150} fill="#64748b" size={8.5}>O</CLabel>
+
+            {/* Dashed projections for z = a + bi */}
+            <line x1="274" y1="76" x2="274" y2="138" stroke="#94a3b8" strokeWidth="1.3" strokeDasharray="4 3" />
+            <line x1="160" y1="76" x2="274" y2="76" stroke="#94a3b8" strokeWidth="1.3" strokeDasharray="4 3" />
+            <CLabel x={274} y={152} fill="#145a99" size={8.8}>a</CLabel>
+            <CLabel x={145} y={79} fill="#145a99" size={8.8}>bi</CLabel>
+
+            {/* Vector z */}
+            <line x1="160" y1="138" x2="270" y2="78" stroke="#1d7ac7" strokeWidth="2.8" markerEnd={`url(#${uid}-blue)`} />
+            <circle cx="274" cy="76" r="4.5" fill="#1d7ac7" />
+            <CLabel x={286} y={66} fill="#145a99" size={9.5}>z = a + bi</CLabel>
+            <rect x="192" y="88" width="52" height="16" rx="8" fill="#e4f3ff" stroke="#7bc0f7" strokeWidth="1" />
+            <CLabel x={218} y={99} fill="#145a99" size={8}>r = |z|</CLabel>
+
+            {/* Argument arc */}
+            <path d="M 192 138 A 32 32 0 0 0 187 122" fill="none" stroke="#229680" strokeWidth="2.2" />
+            <CLabel x={202} y={128} fill="#1a7d69" size={9}>θ</CLabel>
+
+            {/* Conjugate z* */}
+            <line x1="160" y1="138" x2="270" y2="196" stroke="#d95378" strokeWidth="2.2" strokeDasharray="5 3" markerEnd={`url(#${uid}-coral)`} />
+            <circle cx="274" cy="198" r="4" fill="#d95378" />
+            <CLabel x={282} y={214} fill="#b5375d" size={9}>z* = a − bi</CLabel>
+            <CLabel x={200} y={156} fill="#b5375d" size={8.5}>−θ</CLabel>
+
+            {/* Right formula cards */}
+            <rect x="372" y="42" width="242" height="56" rx="12" fill="#e4f3ff" stroke="#7bc0f7" strokeWidth="1.6" />
+            <CLabel x={493} y={61} fill="#145a99" size={9.5}>POLAR &amp; EXPONENTIAL FORM</CLabel>
+            <CLabel x={493} y={77} fill="#1e293b" size={8.4} weight={700}>z = r(cos θ + i sin θ) = r e^(iθ)</CLabel>
+            <CLabel x={493} y={91} fill="#475569" size={7.8} weight={700}>r = √(a² + b²),  −π &lt; arg(z) ≤ π</CLabel>
+
+            <rect x="372" y="106" width="242" height="56" rx="12" fill="#e6faf3" stroke="#5cc4af" strokeWidth="1.6" />
+            <CLabel x={493} y={125} fill="#1a7d69" size={9.5}>DE MOIVRE’S THEOREM</CLabel>
+            <CLabel x={493} y={141} fill="#1e293b" size={8.4} weight={700}>zⁿ = rⁿ (cos nθ + i sin nθ)</CLabel>
+            <CLabel x={493} y={155} fill="#475569" size={7.6} weight={700}>Multiplying scales r and rotates by +θ</CLabel>
+
+            <rect x="372" y="170" width="242" height="56" rx="12" fill="#f3ebff" stroke="#b69df8" strokeWidth="1.6" />
+            <CLabel x={493} y={189} fill="#6d28d9" size={9.5}>CONJUGATE &amp; ROOTS PROPERTY</CLabel>
+            <CLabel x={493} y={205} fill="#1e293b" size={8.2} weight={700}>z · z* = a² + b² = |z|² (always real)</CLabel>
+            <CLabel x={493} y={219} fill="#475569" size={7.5} weight={700}>Real polynomials have conjugate root pairs</CLabel>
+          </svg>
+        );
+      case 'matrix-transformation-2d':
+        return (
+          <svg viewBox="0 0 640 246" role="img" aria-label="2x2 matrix linear transformation of unit square into parallelogram with determinant area scale factor">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="226" rx="18" fill="#f8f7ff" stroke="#dfd7fb" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#5b21b6" size={11.5}>2×2 MATRIX LINEAR TRANSFORMATION &amp; DETERMINANT AREA FACTOR</CLabel>
+
+            {/* Unit Square Panel */}
+            <rect x="26" y="44" width="210" height="176" rx="14" fill="#ffffff" stroke="#dfd7fb" strokeWidth="1.5" />
+            <CLabel x={131} y={62} fill="#145a99" size={9.2}>BEFORE: UNIT SQUARE (AREA = 1)</CLabel>
+            <line x1="54" y1="184" x2="212" y2="184" stroke="#64748b" strokeWidth="1.6" markerEnd={`url(#${uid}-dark)`} />
+            <line x1="78" y1="204" x2="78" y2="82" stroke="#64748b" strokeWidth="1.6" markerEnd={`url(#${uid}-dark)`} />
+            <rect x="78" y="124" width="60" height="60" fill="#e4f3ff" stroke="#1d7ac7" strokeWidth="2.2" />
+            <line x1="78" y1="184" x2="136" y2="184" stroke="#229680" strokeWidth="3" markerEnd={`url(#${uid}-teal)`} />
+            <line x1="78" y1="184" x2="78" y2="126" stroke="#d95378" strokeWidth="3" markerEnd={`url(#${uid}-coral)`} />
+            <CLabel x={144} y={198} fill="#1a7d69" size={8.2}>i = (1, 0)</CLabel>
+            <CLabel x={108} y={114} fill="#b5375d" size={8.2}>j = (0, 1)</CLabel>
+            <CLabel x={108} y={158} fill="#145a99" size={8.5}>Area = 1</CLabel>
+
+            {/* Center Transformation Arrow + Matrix */}
+            <rect x="252" y="76" width="136" height="94" rx="14" fill="#f3ebff" stroke="#8b5cf6" strokeWidth="1.8" />
+            <CLabel x={320} y={96} fill="#5b21b6" size={9.2}>MATRIX M</CLabel>
+            <CLabel x={320} y={118} fill="#1e293b" size={11}>[ a   b ]</CLabel>
+            <CLabel x={320} y={136} fill="#1e293b" size={11}>[ c   d ]</CLabel>
+            <CLabel x={320} y={158} fill="#6d28d9" size={8}>det(M) = ad − bc</CLabel>
+            <line x1="238" y1="124" x2="250" y2="124" stroke="#6d28d9" strokeWidth="2.2" />
+            <line x1="390" y1="124" x2="404" y2="124" stroke="#6d28d9" strokeWidth="2.2" markerEnd={`url(#${uid}-dark)`} />
+            <rect x="246" y="182" width="148" height="34" rx="10" fill="#fef6e4" stroke="#eab308" strokeWidth="1.4" />
+            <CLabel x={320} y={197} fill="#92400e" size={7.8}>det &lt; 0 ⇒ orientation reversed</CLabel>
+            <CLabel x={320} y={209} fill="#92400e" size={7.6}>det = 0 ⇒ singular (no inverse)</CLabel>
+
+            {/* Transformed Parallelogram Panel */}
+            <rect x="406" y="44" width="208" height="176" rx="14" fill="#ffffff" stroke="#dfd7fb" strokeWidth="1.5" />
+            <CLabel x={510} y={62} fill="#1a7d69" size={9.2}>AFTER: IMAGE (AREA = |det M|)</CLabel>
+            <line x1="426" y1="184" x2="594" y2="184" stroke="#64748b" strokeWidth="1.6" markerEnd={`url(#${uid}-dark)`} />
+            <line x1="448" y1="204" x2="448" y2="82" stroke="#64748b" strokeWidth="1.6" markerEnd={`url(#${uid}-dark)`} />
+            <polygon points="448,184 532,162 568,100 484,122" fill="#e6faf3" stroke="#229680" strokeWidth="2.2" />
+            <line x1="448" y1="184" x2="528" y2="163" stroke="#229680" strokeWidth="2.8" markerEnd={`url(#${uid}-teal)`} />
+            <line x1="448" y1="184" x2="482" y2="125" stroke="#d95378" strokeWidth="2.8" markerEnd={`url(#${uid}-coral)`} />
+            <CLabel x={552} y={176} fill="#1a7d69" size={8}>(a, c)</CLabel>
+            <CLabel x={486} y={110} fill="#b5375d" size={8}>(b, d)</CLabel>
+            <CLabel x={516} y={145} fill="#115e59" size={7.8}>Area = |ad − bc|</CLabel>
+          </svg>
+        );
+      case 'normal-distribution-bell':
+        return (
+          <svg viewBox="0 0 640 248" role="img" aria-label="Normal distribution bell curve showing 68, 95, 99.7 percent intervals, z-score formula, and critical hypothesis test tails">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="228" rx="18" fill="#f7fbff" stroke="#d5e5f5" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#145a99" size={11.5}>NORMAL DISTRIBUTION N(μ, σ²), Z-SCORES &amp; HYPOTHESIS TEST TAILS</CLabel>
+
+            {/* Shaded regions under bell curve */}
+            {/* Full outer ±3σ */}
+            <path d="M 60 184 C 120 182, 160 156, 200 112 C 236 72, 276 52, 320 52 C 364 52, 404 72, 440 112 C 480 156, 520 182, 580 184 Z" fill="#e4f3ff" />
+            {/* Middle ±2σ */}
+            <path d="M 148 184 L 148 160 C 175 142, 198 112, 224 86 C 254 58, 286 52, 320 52 C 354 52, 386 58, 416 86 C 442 112, 465 142, 492 160 L 492 184 Z" fill="#cde8ff" />
+            {/* Inner ±1σ */}
+            <path d="M 234 184 L 234 80 C 260 58, 290 52, 320 52 C 350 52, 380 58, 406 80 L 406 184 Z" fill="#a8d5fc" />
+            {/* Critical rejection tails */}
+            <path d="M 60 184 C 90 183, 118 176, 148 160 L 148 184 Z" fill="#f9bfd0" />
+            <path d="M 492 160 C 522 176, 550 183, 580 184 L 492 184 Z" fill="#f9bfd0" />
+
+            {/* Bell outline */}
+            <path d="M 60 184 C 120 182, 160 156, 200 112 C 236 72, 276 52, 320 52 C 364 52, 404 72, 440 112 C 480 156, 520 182, 580 184" fill="none" stroke="#145a99" strokeWidth="2.8" />
+            {/* Baseline & mean line */}
+            <line x1="48" y1="184" x2="592" y2="184" stroke="#334155" strokeWidth="1.8" />
+            <line x1="320" y1="48" x2="320" y2="184" stroke="#145a99" strokeWidth="1.6" strokeDasharray="4 3" />
+            <line x1="234" y1="80" x2="234" y2="184" stroke="#2282d4" strokeWidth="1.2" strokeDasharray="3 3" />
+            <line x1="406" y1="80" x2="406" y2="184" stroke="#2282d4" strokeWidth="1.2" strokeDasharray="3 3" />
+            <line x1="148" y1="160" x2="148" y2="184" stroke="#d95378" strokeWidth="1.5" />
+            <line x1="492" y1="160" x2="492" y2="184" stroke="#d95378" strokeWidth="1.5" />
+
+            {/* Axis ticks */}
+            <CLabel x={92} y={199} fill="#64748b" size={8}>μ − 3σ</CLabel>
+            <CLabel x={148} y={199} fill="#b5375d" size={8.2}>μ − 2σ</CLabel>
+            <CLabel x={234} y={199} fill="#145a99" size={8.2}>μ − σ</CLabel>
+            <CLabel x={320} y={199} fill="#0f172a" size={9}>μ (z = 0)</CLabel>
+            <CLabel x={406} y={199} fill="#145a99" size={8.2}>μ + σ</CLabel>
+            <CLabel x={492} y={199} fill="#b5375d" size={8.2}>μ + 2σ</CLabel>
+            <CLabel x={548} y={199} fill="#64748b" size={8}>μ + 3σ</CLabel>
+
+            {/* Percentage callouts */}
+            <rect x="281" y="102" width="78" height="20" rx="10" fill="#ffffff" stroke="#2282d4" strokeWidth="1.3" />
+            <CLabel x={320} y={115} fill="#145a99" size={8.5}>68% (±1σ)</CLabel>
+            <rect x="276" y="138" width="88" height="20" rx="10" fill="#ffffff" stroke="#2282d4" strokeWidth="1.3" />
+            <CLabel x={320} y={151} fill="#145a99" size={8.5}>95% (±1.96σ)</CLabel>
+
+            {/* Tail badges */}
+            <rect x="44" y="128" width="96" height="24" rx="9" fill="#fdebf0" stroke="#d95378" strokeWidth="1.3" />
+            <CLabel x={92} y={143} fill="#b5375d" size={7.6}>Reject H₀ (2.5%)</CLabel>
+            <rect x="500" y="128" width="96" height="24" rx="9" fill="#fdebf0" stroke="#d95378" strokeWidth="1.3" />
+            <CLabel x={548} y={143} fill="#b5375d" size={7.6}>Reject H₀ (2.5%)</CLabel>
+
+            {/* Bottom formula strip */}
+            <rect x="130" y="210" width="380" height="20" rx="10" fill="#e6faf3" stroke="#5cc4af" strokeWidth="1.2" />
+            <CLabel x={320} y={223} fill="#115e59" size={8.2}>Standardisation: z = (x − μ) / σ   |   Sample mean: Z = (x̄ − μ) / (σ / √n)</CLabel>
+          </svg>
+        );
+      case 'titration-ph-curve':
+        return (
+          <svg viewBox="0 0 640 250" role="img" aria-label="Strong acid-strong base and weak acid-strong base pH titration curves showing equivalence point, buffer region, and indicator ranges">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="230" rx="18" fill="#f7fcfa" stroke="#ccebe2" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#115e59" size={11.5}>ACID–BASE TITRATION pH CURVES, BUFFER REGION &amp; INDICATORS</CLabel>
+
+            {/* Graph Area */}
+            <rect x="30" y="42" width="376" height="184" rx="12" fill="#ffffff" stroke="#d1e7e0" strokeWidth="1.5" />
+            {/* Indicator shaded bands */}
+            <rect x="74" y="88" width="316" height="18" fill="#fdebf0" opacity="0.75" />
+            <rect x="74" y="160" width="316" height="16" fill="#fef6e4" opacity="0.85" />
+            <CLabel x={338} y={100} fill="#b5375d" size={7.2}>Phenolphthalein (8.3–10)</CLabel>
+            <CLabel x={342} y={171} fill="#92400e" size={7.2}>Methyl orange (3.1–4.4)</CLabel>
+
+            {/* Axes */}
+            <line x1="74" y1="202" x2="394" y2="202" stroke="#334155" strokeWidth="1.8" markerEnd={`url(#${uid}-dark)`} />
+            <line x1="74" y1="202" x2="74" y2="54" stroke="#334155" strokeWidth="1.8" markerEnd={`url(#${uid}-dark)`} />
+            <CLabel x={54} y={62} fill="#334155" size={8}>pH 14</CLabel>
+            <CLabel x={56} y={131} fill="#334155" size={8}>pH 7</CLabel>
+            <CLabel x={58} y={202} fill="#334155" size={8}>pH 0</CLabel>
+            <CLabel x={234} y={219} fill="#334155" size={8.4}>Volume of NaOH added (cm³)</CLabel>
+
+            {/* Equivalence volume dashed vertical */}
+            <line x1="226" y1="58" x2="226" y2="202" stroke="#64748b" strokeWidth="1.3" strokeDasharray="4 3" />
+            <CLabel x={255} y={196} fill="#145a99" size={7.8}>25.0 cm³</CLabel>
+
+            {/* Strong Acid + Strong Base curve (blue) */}
+            <path d="M 74 192 C 136 190, 200 186, 218 170 C 224 152, 226 116, 232 82 C 242 66, 300 63, 386 62" fill="none" stroke="#1d7ac7" strokeWidth="2.8" />
+            {/* Weak Acid + Strong Base curve (teal) */}
+            <path d="M 74 172 C 110 156, 178 150, 214 140 C 223 130, 226 102, 232 82 C 242 66, 300 63, 386 62" fill="none" stroke="#229680" strokeWidth="2.8" strokeDasharray="6 3" />
+
+            {/* Key Points */}
+            <circle cx="226" cy="128" r="4.5" fill="#1d7ac7" />
+            <circle cx="226" cy="108" r="4.5" fill="#229680" />
+            <circle cx="150" cy="152" r="4" fill="#d68816" />
+            <rect x="92" y="128" width="108" height="17" rx="8" fill="#fef6e4" stroke="#eab308" strokeWidth="1.1" />
+            <CLabel x={146} y={139} fill="#92400e" size={7.3}>Half-eq: pH = pKₐ</CLabel>
+
+            {/* Right Key Cards */}
+            <rect x="418" y="42" width="198" height="56" rx="12" fill="#e4f3ff" stroke="#7bc0f7" strokeWidth="1.5" />
+            <CLabel x={517} y={60} fill="#145a99" size={9}>STRONG ACID + STRONG BASE</CLabel>
+            <CLabel x={517} y={76} fill="#1e293b" size={7.8} weight={700}>Starts pH ~1; vertical jump pH 3–11</CLabel>
+            <CLabel x={517} y={90} fill="#475569" size={7.5} weight={700}>Equivalence = 7.0 (both indicators work)</CLabel>
+
+            <rect x="418" y="106" width="198" height="56" rx="12" fill="#e6faf3" stroke="#5cc4af" strokeWidth="1.5" />
+            <CLabel x={517} y={124} fill="#1a7d69" size={9}>WEAK ACID + STRONG BASE</CLabel>
+            <CLabel x={517} y={140} fill="#1e293b" size={7.8} weight={700}>Buffer zone resists pH change; eq pH ~9</CLabel>
+            <CLabel x={517} y={154} fill="#475569" size={7.5} weight={700}>Use Phenolphthalein ONLY (in jump)</CLabel>
+
+            <rect x="418" y="170" width="198" height="56" rx="12" fill="#f3ebff" stroke="#b69df8" strokeWidth="1.5" />
+            <CLabel x={517} y={188} fill="#6d28d9" size={9}>HALF-EQUIVALENCE RULE</CLabel>
+            <CLabel x={517} y={204} fill="#1e293b" size={7.8} weight={700}>At ½ V_eq: [HA] = [A⁻] ⇒ pH = pKₐ</CLabel>
+            <CLabel x={517} y={218} fill="#475569" size={7.5} weight={700}>Kₐ = 10^(−pKₐ) from graph directly</CLabel>
+          </svg>
+        );
+      case 'organic-reaction-pathway':
+        return (
+          <svg viewBox="0 0 640 250" role="img" aria-label="Organic chemistry synthesis pathway map connecting alkanes, alkenes, halogenoalkanes, alcohols, aldehydes, carboxylic acids, and esters">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="230" rx="18" fill="#fbfaff" stroke="#e2daf9" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#5b21b6" size={11.5}>ORGANIC SYNTHESIS PATHWAY MAP (IGCSE 0620 &amp; A-LEVEL 9701)</CLabel>
+
+            {/* Row 1 Nodes */}
+            <rect x="30" y="52" width="118" height="44" rx="12" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.8" />
+            <CLabel x={89} y={70} fill="#1e293b" size={9.5}>ALKANE</CLabel>
+            <CLabel x={89} y={85} fill="#475569" size={7.5} weight={700}>CₙH₂ₙ₊₂ (saturated)</CLabel>
+
+            <rect x="256" y="52" width="128" height="44" rx="12" fill="#e4f3ff" stroke="#2282d4" strokeWidth="1.8" />
+            <CLabel x={320} y={70} fill="#145a99" size={9.5}>HALOGENOALKANE</CLabel>
+            <CLabel x={320} y={85} fill="#475569" size={7.5} weight={700}>R−X (polar Cδ⁺−Xδ⁻)</CLabel>
+
+            <rect x="492" y="52" width="118" height="44" rx="12" fill="#e6faf3" stroke="#229680" strokeWidth="1.8" />
+            <CLabel x={551} y={70} fill="#1a7d69" size={9.5}>ALCOHOL</CLabel>
+            <CLabel x={551} y={85} fill="#475569" size={7.5} weight={700}>R−OH (1° / 2° / 3°)</CLabel>
+
+            {/* Row 2 Nodes */}
+            <rect x="30" y="168" width="118" height="44" rx="12" fill="#fef6e4" stroke="#d68816" strokeWidth="1.8" />
+            <CLabel x={89} y={186} fill="#92400e" size={9.5}>ALKENE</CLabel>
+            <CLabel x={89} y={201} fill="#525e70" size={7.5} weight={700}>C=C π-bond</CLabel>
+
+            <rect x="256" y="168" width="128" height="44" rx="12" fill="#fdebf0" stroke="#d95378" strokeWidth="1.8" />
+            <CLabel x={320} y={186} fill="#b5375d" size={9.5}>CARBOXYLIC ACID</CLabel>
+            <CLabel x={320} y={201} fill="#525e70" size={7.5} weight={700}>R−COOH (weak acid)</CLabel>
+
+            <rect x="492" y="168" width="118" height="44" rx="12" fill="#f3ebff" stroke="#8b5cf6" strokeWidth="1.8" />
+            <CLabel x={551} y={186} fill="#5b21b6" size={9.5}>ESTER</CLabel>
+            <CLabel x={551} y={201} fill="#525e70" size={7.5} weight={700}>R−COO−R′ (fruity)</CLabel>
+
+            {/* Arrows & Reagent Pills */}
+            {/* Alkane -> Halogenoalkane */}
+            <line x1="150" y1="74" x2="252" y2="74" stroke="#2282d4" strokeWidth="2.1" markerEnd={`url(#${uid}-blue)`} />
+            <rect x="164" y="54" width="76" height="16" rx="8" fill="#ffffff" stroke="#7bc0f7" strokeWidth="1" />
+            <CLabel x={202} y={65} fill="#145a99" size={7.1}>Cl₂ + UV light</CLabel>
+
+            {/* Halogenoalkane -> Alcohol */}
+            <line x1="386" y1="74" x2="488" y2="74" stroke="#229680" strokeWidth="2.1" markerEnd={`url(#${uid}-teal)`} />
+            <rect x="394" y="54" width="88" height="16" rx="8" fill="#ffffff" stroke="#5cc4af" strokeWidth="1" />
+            <CLabel x={438} y={65} fill="#1a7d69" size={7.1}>NaOH(aq), heat</CLabel>
+
+            {/* Alkene -> Alkane */}
+            <line x1="89" y1="166" x2="89" y2="100" stroke="#64748b" strokeWidth="2.1" markerEnd={`url(#${uid}-dark)`} />
+            <rect x="36" y="124" width="106" height="18" rx="9" fill="#ffffff" stroke="#94a3b8" strokeWidth="1" />
+            <CLabel x={89} y={136} fill="#334155" size={7.2}>H₂, Ni catalyst 150 °C</CLabel>
+
+            {/* Alkene -> Halogenoalkane */}
+            <line x1="148" y1="170" x2="262" y2="98" stroke="#d68816" strokeWidth="2.1" markerEnd={`url(#${uid}-amber)`} />
+            <rect x="174" y="122" width="62" height="16" rx="8" fill="#fef6e4" stroke="#eab308" strokeWidth="1" />
+            <CLabel x={205} y={133} fill="#92400e" size={7.1}>HX / Br₂</CLabel>
+
+            {/* Alcohol -> Carboxylic Acid (oxidation) */}
+            <line x1="494" y1="96" x2="378" y2="166" stroke="#d95378" strokeWidth="2.1" markerEnd={`url(#${uid}-coral)`} />
+            <rect x="364" y="114" width="144" height="24" rx="10" fill="#fdebf0" stroke="#f09bb4" strokeWidth="1.1" />
+            <CLabel x={436} y={124} fill="#b5375d" size={7.1}>H⁺/Cr₂O₇²⁻ reflux (1°)</CLabel>
+            <CLabel x={436} y={134} fill="#7a2640" size={6.8}>Distil → Aldehyde | 2° → Ketone</CLabel>
+
+            {/* Carboxylic Acid -> Ester */}
+            <line x1="386" y1="190" x2="488" y2="190" stroke="#8b5cf6" strokeWidth="2.1" markerEnd={`url(#${uid}-dark)`} />
+            <rect x="394" y="168" width="88" height="18" rx="9" fill="#f3ebff" stroke="#b69df8" strokeWidth="1" />
+            <CLabel x={438} y={180} fill="#5b21b6" size={7.1}>ROH + H₂SO₄</CLabel>
+
+            {/* Alcohol -> Alkene dehydration note */}
+            <rect x="164" y="220" width="312" height="16" rx="8" fill="#e6faf3" stroke="#5cc4af" strokeWidth="1" />
+            <CLabel x={320} y={231} fill="#115e59" size={7.2}>Alkene + H₂O(g) (H₃PO₄, 300 °C) ⇌ Alcohol (dehydration via conc. H₂SO₄ / Al₂O₃)</CLabel>
+          </svg>
+        );
+      case 'hydrological-drainage-basin':
+        return (
+          <svg viewBox="0 0 640 252" role="img" aria-label="Drainage basin hydrological cycle stores and flows paired with a storm hydrograph">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="232" rx="18" fill="#f5fbff" stroke="#cde4f7" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#145a99" size={11.5}>DRAINAGE BASIN HYDROLOGICAL SYSTEM &amp; STORM HYDROGRAPH</CLabel>
+
+            {/* Left panel: Basin stores & transfers */}
+            <rect x="24" y="42" width="300" height="186" rx="14" fill="#ffffff" stroke="#cde4f7" strokeWidth="1.5" />
+            <CLabel x={174} y={59} fill="#145a99" size={9}>OPEN SYSTEM: INPUTS, STORES &amp; FLOWS</CLabel>
+
+            <rect x="104" y="68" width="140" height="26" rx="10" fill="#e4f3ff" stroke="#2282d4" strokeWidth="1.6" />
+            <CLabel x={174} y={84} fill="#145a99" size={8.4}>PRECIPITATION (INPUT)</CLabel>
+
+            <line x1="174" y1="94" x2="174" y2="112" stroke="#2282d4" strokeWidth="2" markerEnd={`url(#${uid}-blue)`} />
+
+            <rect x="40" y="114" width="122" height="32" rx="10" fill="#e6faf3" stroke="#229680" strokeWidth="1.5" />
+            <CLabel x={101} y={128} fill="#1a7d69" size={8}>Interception &amp; Surface</CLabel>
+            <CLabel x={101} y={140} fill="#525e70" size={7} weight={700}>Overland Flow (Fast)</CLabel>
+
+            <rect x="186" y="114" width="124" height="32" rx="10" fill="#fef6e4" stroke="#d68816" strokeWidth="1.5" />
+            <CLabel x={248} y={128} fill="#92400e" size={8}>Soil Moisture Store</CLabel>
+            <CLabel x={248} y={140} fill="#525e70" size={7} weight={700}>Infiltration → Throughflow</CLabel>
+
+            <line x1="248" y1="146" x2="248" y2="168" stroke="#d68816" strokeWidth="1.8" markerEnd={`url(#${uid}-amber)`} />
+            <CLabel x={286} y={160} fill="#92400e" size={6.8}>Percolation</CLabel>
+
+            <rect x="40" y="170" width="122" height="44" rx="10" fill="#e4f3ff" stroke="#145a99" strokeWidth="1.6" />
+            <CLabel x={101} y={188} fill="#145a99" size={8.2}>RIVER CHANNEL</CLabel>
+            <CLabel x={101} y={202} fill="#475569" size={7.1} weight={700}>Output: Runoff + Evap.</CLabel>
+
+            <rect x="186" y="170" width="124" height="44" rx="10" fill="#f3ebff" stroke="#8b5cf6" strokeWidth="1.5" />
+            <CLabel x={248} y={188} fill="#5b21b6" size={8}>Groundwater Store</CLabel>
+            <CLabel x={248} y={202} fill="#475569" size={7} weight={700}>Baseflow (Slow)</CLabel>
+
+            <line x1="101" y1="146" x2="101" y2="168" stroke="#229680" strokeWidth="1.8" markerEnd={`url(#${uid}-teal)`} />
+            <line x1="186" y1="192" x2="164" y2="192" stroke="#6d28d9" strokeWidth="1.8" markerEnd={`url(#${uid}-dark)`} />
+
+            {/* Right panel: Storm Hydrograph */}
+            <rect x="338" y="42" width="278" height="186" rx="14" fill="#ffffff" stroke="#cde4f7" strokeWidth="1.5" />
+            <CLabel x={477} y={59} fill="#145a99" size={9}>STORM HYDROGRAPH (FLASHY VS SUBDUED)</CLabel>
+            <line x1="368" y1="198" x2="600" y2="198" stroke="#334155" strokeWidth="1.7" markerEnd={`url(#${uid}-dark)`} />
+            <line x1="368" y1="198" x2="368" y2="72" stroke="#334155" strokeWidth="1.7" markerEnd={`url(#${uid}-dark)`} />
+            <CLabel x={355} y={136} fill="#334155" size={7.2}>Q</CLabel>
+            <CLabel x={486} y={214} fill="#334155" size={7.8}>Time (hours)</CLabel>
+
+            {/* Rainfall bar chart */}
+            <rect x="386" y="176" width="14" height="22" fill="#93c5fd" />
+            <rect x="402" y="152" width="14" height="46" fill="#2563eb" />
+            <rect x="418" y="172" width="14" height="26" fill="#93c5fd" />
+
+            {/* Baseflow line */}
+            <path d="M 368 186 Q 486 184 596 182" fill="none" stroke="#8b5cf6" strokeWidth="1.5" strokeDasharray="4 3" />
+            {/* Flashy hydrograph curve */}
+            <path d="M 368 186 C 410 184, 444 150, 474 88 C 492 104, 526 164, 596 180" fill="none" stroke="#d95378" strokeWidth="2.8" />
+            <circle cx="474" cy="88" r="4" fill="#d95378" />
+            <CLabel x={534} y={86} fill="#b5375d" size={7.8}>Peak Discharge</CLabel>
+
+            {/* Lag time bracket */}
+            <line x1="409" y1="114" x2="474" y2="114" stroke="#229680" strokeWidth="2" />
+            <line x1="409" y1="108" x2="409" y2="152" stroke="#229680" strokeWidth="1.2" strokeDasharray="3 2" />
+            <line x1="474" y1="92" x2="474" y2="120" stroke="#229680" strokeWidth="1.2" strokeDasharray="3 2" />
+            <rect x="414" y="98" width="54" height="14" rx="7" fill="#e6faf3" stroke="#5cc4af" strokeWidth="1" />
+            <CLabel x={441} y={108} fill="#115e59" size={7.1}>Lag Time</CLabel>
+            <CLabel x={424} y={134} fill="#b5375d" size={7}>Rising</CLabel>
+            <CLabel x={560} y={134} fill="#145a99" size={7}>Recession limb</CLabel>
+          </svg>
+        );
+      case 'coastal-landforms-processes':
+        return (
+          <svg viewBox="0 0 640 248" role="img" aria-label="Coastal headland erosion sequence and longshore drift spit formation">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="228" rx="18" fill="#f5fbff" stroke="#cce4f7" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#145a99" size={11.5}>COASTAL PROCESSES: HEADLAND EROSION &amp; LONGSHORE DRIFT SPIT</CLabel>
+
+            {/* Left Panel: Headland Erosion Sequence */}
+            <rect x="24" y="42" width="292" height="184" rx="14" fill="#ffffff" stroke="#cde4f7" strokeWidth="1.5" />
+            <CLabel x={170} y={60} fill="#145a99" size={9}>HEADLAND EROSION SEQUENCE</CLabel>
+            {/* Sea */}
+            <rect x="34" y="162" width="272" height="52" rx="8" fill="#dbeafe" />
+            {/* Headland Cliff + Cave + Arch + Stack + Stump */}
+            <path d="M 38 164 L 38 86 L 120 86 L 136 116 L 154 116 L 164 164 L 146 164 L 140 138 L 122 138 L 116 164 Z" fill="#fef3c7" stroke="#b45309" strokeWidth="1.8" />
+            {/* Cave opening */}
+            <path d="M 70 164 C 70 138, 96 138, 96 164 Z" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="1.3" />
+            {/* Stack */}
+            <polygon points="196,164 202,102 224,104 228,164" fill="#fef3c7" stroke="#b45309" strokeWidth="1.8" />
+            {/* Stump */}
+            <polygon points="256,164 260,144 282,146 286,164" fill="#fde68a" stroke="#b45309" strokeWidth="1.8" />
+
+            <CLabel x={62} y={78} fill="#92400e" size={7.5}>1. Crack</CLabel>
+            <CLabel x={84} y={178} fill="#145a99" size={7.4}>2. Cave</CLabel>
+            <CLabel x={156} y={108} fill="#92400e" size={7.5}>3. Arch</CLabel>
+            <CLabel x={212} y={94} fill="#92400e" size={7.5}>4. Stack</CLabel>
+            <CLabel x={271} y={136} fill="#92400e" size={7.5}>5. Stump</CLabel>
+            <CLabel x={170} y={204} fill="#1e3a8a" size={7.2} weight={700}>Hydraulic action + Abrasion + Wave-cut notch</CLabel>
+
+            {/* Right Panel: Longshore Drift & Spit */}
+            <rect x="330" y="42" width="286" height="184" rx="14" fill="#ffffff" stroke="#cde4f7" strokeWidth="1.5" />
+            <CLabel x={473} y={60} fill="#1a7d69" size={9}>LONGSHORE DRIFT &amp; RECURVED SPIT</CLabel>
+            {/* Sea background */}
+            <rect x="340" y="70" width="266" height="144" rx="8" fill="#e0f2fe" />
+            {/* Coastline + Spit */}
+            <path d="M 340 162 L 456 162 L 456 214 L 340 214 Z" fill="#dcfce7" stroke="#15803d" strokeWidth="1.6" />
+            {/* Spit & Hook */}
+            <path d="M 454 162 L 560 144 C 584 140, 588 164, 566 172 L 552 162 L 454 176 Z" fill="#fde68a" stroke="#b45309" strokeWidth="1.8" />
+            {/* Salt Marsh behind spit */}
+            <ellipse cx="516" cy="186" rx="34" ry="13" fill="#bbf7d0" stroke="#16a34a" strokeWidth="1.2" strokeDasharray="3 2" />
+            <CLabel x={516} y={189} fill="#166534" size={7.2}>Salt Marsh</CLabel>
+
+            {/* Zig-zag Swash & Backwash arrows */}
+            <path d="M 352 130 L 372 156 L 372 132 L 392 156 L 392 132 L 412 156 L 412 132 L 432 156" fill="none" stroke="#1d7ac7" strokeWidth="2.1" />
+            <line x1="350" y1="98" x2="432" y2="98" stroke="#d95378" strokeWidth="2.2" markerEnd={`url(#${uid}-coral)`} />
+            <rect x="352" y="78" width="128" height="15" rx="7" fill="#fdebf0" stroke="#f09bb4" strokeWidth="1" />
+            <CLabel x={416} y={88} fill="#b5375d" size={7}>Prevailing Wind → LSD</CLabel>
+            <CLabel x={552} y={128} fill="#92400e" size={7.4}>Recurved Hook</CLabel>
+            <CLabel x={398} y={190} fill="#166534" size={7.4}>Headland / Coast</CLabel>
+          </svg>
+        );
+      case 'historical-source-provenance':
+        return (
+          <svg viewBox="0 0 640 246" role="img" aria-label="Cambridge History Paper 1, 2, and 3 source provenance, contextual cross-referencing, and historiographical evaluation framework">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="226" rx="18" fill="#fffaf5" stroke="#f3dcc2" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#9a3412" size={11.5}>CAMBRIDGE HISTORICAL SOURCE &amp; INTERPRETATION EVALUATION</CLabel>
+
+            {/* 4 connected evaluation stages */}
+            <rect x="28" y="54" width="132" height="96" rx="14" fill="#e4f3ff" stroke="#2282d4" strokeWidth="1.8" />
+            <CLabel x={94} y={74} fill="#145a99" size={9.2}>1. PROVENANCE</CLabel>
+            <CLabel x={94} y={93} fill="#334155" size={7.5} weight={700}>Who wrote it?</CLabel>
+            <CLabel x={94} y={108} fill="#334155" size={7.5} weight={700}>When &amp; where?</CLabel>
+            <CLabel x={94} y={123} fill="#334155" size={7.5} weight={700}>Audience &amp; motive?</CLabel>
+            <CLabel x={94} y={138} fill="#145a99" size={7.2}>Avoid generic “biased”!</CLabel>
+
+            <rect x="180" y="54" width="132" height="96" rx="14" fill="#e6faf3" stroke="#229680" strokeWidth="1.8" />
+            <CLabel x={246} y={74} fill="#1a7d69" size={9.2}>2. CONTENT &amp; TONE</CLabel>
+            <CLabel x={246} y={93} fill="#334155" size={7.5} weight={700}>Explicit claims &amp; quotes</CLabel>
+            <CLabel x={246} y={108} fill="#334155" size={7.5} weight={700}>Subtext &amp; omissions</CLabel>
+            <CLabel x={246} y={123} fill="#334155" size={7.5} weight={700}>Emotive vs measured</CLabel>
+            <CLabel x={246} y={138} fill="#1a7d69" size={7.2}>Test utility for Q focus</CLabel>
+
+            <rect x="332" y="54" width="132" height="96" rx="14" fill="#fef6e4" stroke="#d68816" strokeWidth="1.8" />
+            <CLabel x={398} y={74} fill="#92400e" size={9.2}>3. CONTEXT CHECK</CLabel>
+            <CLabel x={398} y={93} fill="#334155" size={7.5} weight={700}>Cross-check other</CLabel>
+            <CLabel x={398} y={108} fill="#334155" size={7.5} weight={700}>sources (agree/clash)</CLabel>
+            <CLabel x={398} y={123} fill="#334155" size={7.5} weight={700}>Test against dated</CLabel>
+            <CLabel x={398} y={138} fill="#92400e" size={7.2}>historical knowledge</CLabel>
+
+            <rect x="484" y="54" width="128" height="96" rx="14" fill="#f3ebff" stroke="#8b5cf6" strokeWidth="1.8" />
+            <CLabel x={548} y={74} fill="#5b21b6" size={9.2}>4. JUDGEMENT</CLabel>
+            <CLabel x={548} y={93} fill="#334155" size={7.5} weight={700}>Weigh reliability vs</CLabel>
+            <CLabel x={548} y={108} fill="#334155" size={7.5} weight={700}>usefulness as evidence</CLabel>
+            <CLabel x={548} y={123} fill="#334155" size={7.5} weight={700}>Group sources by view</CLabel>
+            <CLabel x={548} y={138} fill="#5b21b6" size={7.2}>Reach sustained verdict</CLabel>
+
+            {/* Arrows between boxes */}
+            <line x1="162" y1="102" x2="177" y2="102" stroke="#145a99" strokeWidth="2.1" markerEnd={`url(#${uid}-blue)`} />
+            <line x1="314" y1="102" x2="329" y2="102" stroke="#1a7d69" strokeWidth="2.1" markerEnd={`url(#${uid}-teal)`} />
+            <line x1="466" y1="102" x2="481" y2="102" stroke="#d68816" strokeWidth="2.1" markerEnd={`url(#${uid}-amber)`} />
+
+            {/* Bottom Paper 3 Historiography Bar */}
+            <rect x="28" y="168" width="584" height="52" rx="12" fill="#fdebf0" stroke="#e89cb2" strokeWidth="1.5" />
+            <CLabel x={320} y={186} fill="#b5375d" size={9.2}>A-LEVEL PAPER 3 HISTORIOGRAPHICAL INTERPRETATIONS</CLabel>
+            <CLabel x={320} y={204} fill="#334155" size={8} weight={700}>Big Message (Main Thesis)  →  Supporting Sub-Arguments  →  Historian’s School (e.g. Intentionalist / Structuralist / Post-Revisionist)</CLabel>
+          </svg>
+        );
+      case 'sociological-perspectives-grid':
+        return (
+          <svg viewBox="0 0 640 250" role="img" aria-label="2x2 matrix of major sociological perspectives comparing structural consensus, structural conflict, micro interactionism, and postmodernism">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="230" rx="18" fill="#fbfaff" stroke="#e0d6fa" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#5b21b6" size={11.5}>SOCIOLOGICAL PERSPECTIVES MATRIX (STRUCTURE VS AGENCY)</CLabel>
+
+            {/* Axis labels */}
+            <CLabel x={198} y={50} fill="#145a99" size={8.6}>CONSENSUS / ORDER</CLabel>
+            <CLabel x={464} y={50} fill="#b5375d" size={8.6}>CONFLICT / FRAGMENTATION</CLabel>
+
+            {/* Quadrant 1: Functionalism */}
+            <rect x="74" y="58" width="250" height="80" rx="12" fill="#e4f3ff" stroke="#2282d4" strokeWidth="1.8" />
+            <CLabel x={199} y={76} fill="#145a99" size={9.6}>FUNCTIONALISM (MACRO)</CLabel>
+            <CLabel x={199} y={93} fill="#334155" size={7.8} weight={700}>Durkheim, Parsons, Merton • Organic analogy</CLabel>
+            <CLabel x={199} y={108} fill="#475569" size={7.5} weight={700}>Value consensus, social solidarity, meritocracy</CLabel>
+            <CLabel x={199} y={123} fill="#145a99" size={7.3}>Methods: Positivism, official stats, surveys</CLabel>
+
+            {/* Quadrant 2: Marxism & Feminism */}
+            <rect x="340" y="58" width="270" height="80" rx="12" fill="#fdebf0" stroke="#d95378" strokeWidth="1.8" />
+            <CLabel x={475} y={76} fill="#b5375d" size={9.6}>MARXISM &amp; FEMINISM (MACRO)</CLabel>
+            <CLabel x={475} y={93} fill="#334155" size={7.8} weight={700}>Marx, Althusser, Bourdieu • Oakley, Walby</CLabel>
+            <CLabel x={475} y={108} fill="#475569" size={7.5} weight={700}>Class exploitation, ideology &amp; patriarchy</CLabel>
+            <CLabel x={475} y={123} fill="#b5375d" size={7.3}>Critiques false consciousness &amp; structural power</CLabel>
+
+            {/* Quadrant 3: Interactionism */}
+            <rect x="74" y="148" width="250" height="80" rx="12" fill="#e6faf3" stroke="#229680" strokeWidth="1.8" />
+            <CLabel x={199} y={166} fill="#1a7d69" size={9.6}>INTERACTIONISM (MICRO)</CLabel>
+            <CLabel x={199} y={183} fill="#334155" size={7.8} weight={700}>Weber (Verstehen), Mead, Goffman, Becker</CLabel>
+            <CLabel x={199} y={198} fill="#475569" size={7.5} weight={700}>Social agency, labelling, self-fulfilling prophecy</CLabel>
+            <CLabel x={199} y={213} fill="#1a7d69" size={7.3}>Methods: Interpretivism, ethnography, interviews</CLabel>
+
+            {/* Quadrant 4: Postmodernism */}
+            <rect x="340" y="148" width="270" height="80" rx="12" fill="#f3ebff" stroke="#8b5cf6" strokeWidth="1.8" />
+            <CLabel x={475} y={166} fill="#5b21b6" size={9.6}>POSTMODERNISM &amp; LATE MODERNITY</CLabel>
+            <CLabel x={475} y={183} fill="#334155" size={7.8} weight={700}>Lyotard, Baudrillard, Bauman, Giddens, Beck</CLabel>
+            <CLabel x={475} y={198} fill="#475569" size={7.5} weight={700}>End of metanarratives, pick-and-mix identity</CLabel>
+            <CLabel x={475} y={213} fill="#5b21b6" size={7.3}>Globalisation, hyperreality &amp; reflexive choice</CLabel>
+
+            {/* Vertical side badges */}
+            <rect x="20" y="72" width="44" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="1.2" />
+            <CLabel x={42} y={96} fill="#334155" size={7.6}>MACRO</CLabel>
+            <CLabel x={42} y={109} fill="#64748b" size={6.8}>Structure</CLabel>
+
+            <rect x="20" y="162" width="44" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="1.2" />
+            <CLabel x={42} y={186} fill="#334155" size={7.6}>MICRO</CLabel>
+            <CLabel x={42} y={199} fill="#64748b" size={6.8}>Agency</CLabel>
+          </svg>
+        );
+      case 'narrative-dramatic-arc':
+        return (
+          <svg viewBox="0 0 640 248" role="img" aria-label="Freytag dramatic and narrative structure arc with literary craft annotations">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="228" rx="18" fill="#fdf9ff" stroke="#e9d8fd" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#6d28d9" size={11.5}>NARRATIVE &amp; DRAMATIC STRUCTURE ARC (WRITER’S STRUCTURAL CRAFT)</CLabel>
+
+            {/* Arc polyline / curve */}
+            <path d="M 46 186 L 136 186 L 320 72 L 486 186 L 594 186" fill="none" stroke="#8b5cf6" strokeWidth="3.2" strokeLinejoin="round" />
+
+            {/* Stage nodes */}
+            <circle cx="88" cy="186" r="6" fill="#2282d4" />
+            <circle cx="152" cy="176" r="6" fill="#229680" />
+            <circle cx="236" cy="124" r="6" fill="#d68816" />
+            <circle cx="320" cy="72" r="7.5" fill="#d95378" />
+            <circle cx="404" cy="130" r="6" fill="#8b5cf6" />
+            <circle cx="536" cy="186" r="6" fill="#1a7d69" />
+
+            {/* Labels positioned cleanly above/below */}
+            <rect x="34" y="198" width="110" height="28" rx="8" fill="#e4f3ff" stroke="#7bc0f7" strokeWidth="1.2" />
+            <CLabel x={89} y={210} fill="#145a99" size={8}>1. EXPOSITION</CLabel>
+            <CLabel x={89} y={221} fill="#475569" size={6.9} weight={700}>Setting, voice &amp; status quo</CLabel>
+
+            <rect x="116" y="128" width="104" height="28" rx="8" fill="#e6faf3" stroke="#5cc4af" strokeWidth="1.2" />
+            <CLabel x={168} y={140} fill="#1a7d69" size={7.8}>2. INCITING INCIDENT</CLabel>
+            <CLabel x={168} y={151} fill="#475569" size={6.8} weight={700}>Disrupts equilibrium</CLabel>
+
+            <rect x="148" y="80" width="116" height="28" rx="8" fill="#fef6e4" stroke="#eab308" strokeWidth="1.2" />
+            <CLabel x={206} y={92} fill="#92400e" size={7.8}>3. RISING ACTION</CLabel>
+            <CLabel x={206} y={103} fill="#475569" size={6.8} weight={700}>Conflict, pacing, irony</CLabel>
+
+            <rect x="256" y="42" width="128" height="24" rx="10" fill="#fdebf0" stroke="#d95378" strokeWidth="1.5" />
+            <CLabel x={320} y={57} fill="#b5375d" size={8.4}>4. CLIMAX / PERIPETEIA</CLabel>
+
+            <rect x="424" y="96" width="126" height="28" rx="8" fill="#f3ebff" stroke="#b69df8" strokeWidth="1.2" />
+            <CLabel x={487} y={108} fill="#5b21b6" size={7.8}>5. FALLING ACTION</CLabel>
+            <CLabel x={487} y={119} fill="#475569" size={6.8} weight={700}>Anagnorisis &amp; fallout</CLabel>
+
+            <rect x="478" y="198" width="128" height="28" rx="8" fill="#e6faf3" stroke="#5cc4af" strokeWidth="1.2" />
+            <CLabel x={542} y={210} fill="#1a7d69" size={8}>6. DENOUEMENT</CLabel>
+            <CLabel x={542} y={221} fill="#475569" size={6.9} weight={700}>Catharsis / cyclical echo</CLabel>
+
+            {/* Structural craft pill */}
+            <rect x="170" y="198" width="286" height="28" rx="10" fill="#ffffff" stroke="#d8b4fe" strokeWidth="1.2" />
+            <CLabel x={313} y={210} fill="#6d28d9" size={7.8}>KEY STRUCTURAL DEVICES TO ANALYSE</CLabel>
+            <CLabel x={313} y={221} fill="#475569" size={7} weight={700}>In medias res • Foreshadowing • Volta / shift • Contrast • Framing</CLabel>
+          </svg>
+        );
+      case 'language-tense-timeline':
+        return (
+          <svg viewBox="0 0 640 248" role="img" aria-label="Visual verb tense timeline for French and Spanish from pluperfect through imperfect, preterite or passe compose, present, future, conditional, and subjunctive">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="228" rx="18" fill="#f7fbff" stroke="#d5e5f5" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#145a99" size={11.5}>FRENCH (0520) &amp; SPANISH (0530) — VISUAL VERB TENSE TIMELINE</CLabel>
+
+            {/* Main horizontal timeline */}
+            <line x1="36" y1="126" x2="600" y2="126" stroke="#334155" strokeWidth="2.6" markerEnd={`url(#${uid}-dark)`} />
+            <circle cx="88" cy="126" r="6" fill="#6d28d9" />
+            <circle cx="212" cy="126" r="6" fill="#1d7ac7" />
+            <circle cx="348" cy="126" r="7" fill="#229680" />
+            <circle cx="484" cy="126" r="6" fill="#d68816" />
+            <circle cx="570" cy="126" r="6" fill="#d95378" />
+
+            {/* Pluperfect */}
+            <rect x="26" y="48" width="124" height="58" rx="11" fill="#f3ebff" stroke="#8b5cf6" strokeWidth="1.5" />
+            <CLabel x={88} y={65} fill="#5b21b6" size={8.4}>PLUPERFECT</CLabel>
+            <CLabel x={88} y={80} fill="#334155" size={7.2} weight={700}>FR: j’avais mangé</CLabel>
+            <CLabel x={88} y={94} fill="#334155" size={7.2} weight={700}>ES: había comido</CLabel>
+
+            {/* Past: Imperfect vs Completed */}
+            <rect x="160" y="44" width="152" height="66" rx="11" fill="#e4f3ff" stroke="#2282d4" strokeWidth="1.6" />
+            <CLabel x={236} y={60} fill="#145a99" size={8.4}>PAST NARRATIVE PAIR</CLabel>
+            <CLabel x={236} y={74} fill="#1e293b" size={7.1} weight={700}>Completed: Passé Comp. / Preterite</CLabel>
+            <CLabel x={236} y={87} fill="#475569" size={7.1} weight={700}>Ongoing: Imparfait / Imperfect</CLabel>
+            <CLabel x={236} y={100} fill="#145a99" size={6.9}>“I was walking when it rained”</CLabel>
+
+            {/* Present */}
+            <rect x="322" y="48" width="110" height="58" rx="11" fill="#e6faf3" stroke="#229680" strokeWidth="1.8" />
+            <CLabel x={377} y={65} fill="#1a7d69" size={8.6}>PRESENT (NOW)</CLabel>
+            <CLabel x={377} y={80} fill="#334155" size={7.2} weight={700}>FR: je vais / finis</CLabel>
+            <CLabel x={377} y={94} fill="#334155" size={7.2} weight={700}>ES: voy / como</CLabel>
+
+            {/* Future */}
+            <rect x="442" y="48" width="168" height="58" rx="11" fill="#fef6e4" stroke="#d68816" strokeWidth="1.5" />
+            <CLabel x={526} y={65} fill="#92400e" size={8.4}>NEAR &amp; SIMPLE FUTURE</CLabel>
+            <CLabel x={526} y={80} fill="#334155" size={7.2} weight={700}>FR: je vais + inf / j’irai</CLabel>
+            <CLabel x={526} y={94} fill="#334155" size={7.2} weight={700}>ES: voy a + inf / iré</CLabel>
+
+            {/* Bottom Grade A* Moods: Conditional & Subjunctive */}
+            <rect x="28" y="150" width="280" height="72" rx="12" fill="#fdebf0" stroke="#d95378" strokeWidth="1.5" />
+            <CLabel x={168} y={168} fill="#b5375d" size={8.8}>CONDITIONAL (“WOULD”) — HYPOTHETICALS</CLabel>
+            <CLabel x={168} y={185} fill="#334155" size={7.5} weight={700}>FR: Si + Imparfait → Conditional (Si j’avais…, j’irais…)</CLabel>
+            <CLabel x={168} y={200} fill="#334155" size={7.5} weight={700}>ES: Si + Imp. Subj. → Conditional (Me gustaría visitar…)</CLabel>
+            <CLabel x={168} y={214} fill="#b5375d" size={7.1}>Unlocks Top Band Language accuracy in Paper 4 Writing</CLabel>
+
+            <rect x="328" y="150" width="284" height="72" rx="12" fill="#f3ebff" stroke="#8b5cf6" strokeWidth="1.5" />
+            <CLabel x={470} y={168} fill="#5b21b6" size={8.8}>SUBJUNCTIVE TRIGGERS (WISH / DOUBT / EMOTION)</CLabel>
+            <CLabel x={470} y={185} fill="#334155" size={7.5} weight={700}>FR: il faut que je fasse / bien que ce soit</CLabel>
+            <CLabel x={470} y={200} fill="#334155" size={7.5} weight={700}>ES: espero que sea / es importante que cuidemos</CLabel>
+            <CLabel x={470} y={214} fill="#5b21b6" size={7.1}>Always pair 3+ time frames + justified opinions</CLabel>
+          </svg>
+        );
+      case 'ethical-philosophical-framework':
+        return (
+          <svg viewBox="0 0 640 252" role="img" aria-label="Divinity, philosophy of religion, and normative ethics framework">
+            <SharedDefs uid={uid} />
+            <rect x="10" y="10" width="620" height="232" rx="18" fill="#fdfaff" stroke="#e4d9fa" strokeWidth="1.5" />
+            <CLabel x={320} y={30} fill="#5b21b6" size={11.5}>THEOLOGY, PHILOSOPHY OF RELIGION &amp; NORMATIVE ETHICS MAP</CLabel>
+
+            {/* Left Column: Philosophy of Religion & Biblical Exegesis */}
+            <rect x="24" y="44" width="288" height="184" rx="14" fill="#ffffff" stroke="#d5e5f5" strokeWidth="1.5" />
+            <CLabel x={168} y={62} fill="#145a99" size={9.2}>ARGUMENTS FOR GOD &amp; THEODICY</CLabel>
+
+            <rect x="38" y="72" width="260" height="40" rx="10" fill="#e4f3ff" stroke="#2282d4" strokeWidth="1.4" />
+            <CLabel x={168} y={88} fill="#145a99" size={8.3}>A Posteriori: Cosmological &amp; Teleological</CLabel>
+            <CLabel x={168} y={102} fill="#475569" size={7.2} weight={700}>Aquinas (First Cause) &amp; Paley (Design) vs Hume / Darwin</CLabel>
+
+            <rect x="38" y="120" width="260" height="40" rx="10" fill="#f3ebff" stroke="#8b5cf6" strokeWidth="1.4" />
+            <CLabel x={168} y={136} fill="#5b21b6" size={8.3}>A Priori: Ontological Argument</CLabel>
+            <CLabel x={168} y={150} fill="#475569" size={7.2} weight={700}>Anselm (“greatest conceivable”) vs Gaunilo &amp; Kant</CLabel>
+
+            <rect x="38" y="168" width="260" height="48" rx="10" fill="#fdebf0" stroke="#d95378" strokeWidth="1.4" />
+            <CLabel x={168} y={184} fill="#b5375d" size={8.3}>Problem of Evil &amp; Theodicies</CLabel>
+            <CLabel x={168} y={198} fill="#475569" size={7.2} weight={700}>Mackie’s inconsistent triad vs Augustine (Free Will)</CLabel>
+            <CLabel x={168} y={210} fill="#475569" size={7.1} weight={700}>&amp; Hick’s Irenaean Soul-Making Theodicy</CLabel>
+
+            {/* Right Column: Normative Ethical Theories */}
+            <rect x="328" y="44" width="288" height="184" rx="14" fill="#ffffff" stroke="#ccebe2" strokeWidth="1.5" />
+            <CLabel x={472} y={62} fill="#1a7d69" size={9.2}>NORMATIVE ETHICAL THEORIES</CLabel>
+
+            <rect x="342" y="72" width="124" height="68" rx="10" fill="#e6faf3" stroke="#229680" strokeWidth="1.4" />
+            <CLabel x={404} y={90} fill="#1a7d69" size={8.3}>DEONTOLOGICAL</CLabel>
+            <CLabel x={404} y={104} fill="#334155" size={7.2} weight={700}>Duty &amp; intrinsic</CLabel>
+            <CLabel x={404} y={117} fill="#334155" size={7.2} weight={700}>moral rules</CLabel>
+            <CLabel x={404} y={131} fill="#1a7d69" size={7}>Kant • Natural Law</CLabel>
+
+            <rect x="478" y="72" width="124" height="68" rx="10" fill="#fef6e4" stroke="#d68816" strokeWidth="1.4" />
+            <CLabel x={540} y={90} fill="#92400e" size={8.3}>TELEOLOGICAL</CLabel>
+            <CLabel x={540} y={104} fill="#334155" size={7.2} weight={700}>Judged by end</CLabel>
+            <CLabel x={540} y={117} fill="#334155" size={7.2} weight={700}>consequences</CLabel>
+            <CLabel x={540} y={131} fill="#92400e" size={7}>Utilitarianism • Agape</CLabel>
+
+            <rect x="342" y="150" width="260" height="66" rx="10" fill="#e4f3ff" stroke="#2282d4" strokeWidth="1.4" />
+            <CLabel x={472} y={168} fill="#145a99" size={7.7}>BIBLICAL EXEGESIS &amp; CRITICAL EVALUATION (AO1 / AO2)</CLabel>
+            <CLabel x={472} y={185} fill="#334155" size={7.4} weight={700}>Textual context (Sitz im Leben) + Redaction Criticism</CLabel>
+            <CLabel x={472} y={200} fill="#475569" size={7.2} weight={700}>Compare scholars, weigh counter-arguments &amp; reach verdict</CLabel>
           </svg>
         );
     }

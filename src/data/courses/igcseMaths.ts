@@ -1958,6 +1958,7 @@ export const IGCSE_MATHS_NOTES: Record<string, NoteLesson> = {
         "id": "igcse-maths-7-1-c1",
         "title": "Column Vectors & Magnitude",
         "summary": "Top entry moves horizontally (x), bottom entry moves vertically (y), and Pythagoras gives vector length.",
+        "diagram": "matrix-transformation-2d",
         "bullets": [
           "**Column vector (x, y)** - add/subtract components separately and multiply both entries by a scalar k."
         ],
@@ -2245,6 +2246,7 @@ export const IGCSE_MATHS_NOTES: Record<string, NoteLesson> = {
         "id": "igcse-maths-8-2-c1",
         "title": "Estimated Mean from Grouped Data & Choosing Averages",
         "summary": "Multiply each class midpoint by its frequency and divide by the total frequency (not the number of groups).",
+        "diagram": "normal-distribution-bell",
         "bullets": [
           "**Estimated mean** - Σ(f × midpoint) ÷ Σf; it is an estimate because exact raw values within each class are unknown."
         ],

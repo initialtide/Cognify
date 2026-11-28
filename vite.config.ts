@@ -174,7 +174,57 @@ export default defineConfig(({ mode }) => {
             }
             const courseMatch = normalized.match(/\/src\/data\/courses\/(.+)\.ts$/);
             if (courseMatch) {
-              return `course-${courseMatch[1].replace(/\//g, '-')}`;
+              const rel = courseMatch[1];
+              if (rel.startsWith('shared/')) return 'courses-shared';
+              if (rel.startsWith('cs/') || rel.includes('ComputerScience') || rel === 'computerScience') {
+                return 'courses-cs';
+              }
+              if (
+                rel.startsWith('business/') ||
+                rel.startsWith('economics/') ||
+                rel.includes('Business') ||
+                rel.includes('Economics') ||
+                rel === 'economics'
+              ) {
+                return 'courses-biz-econ';
+              }
+              if (
+                rel.startsWith('alevel') ||
+                rel.startsWith('furtherMaths/') ||
+                rel.includes('/alevel')
+              ) {
+                if (
+                  rel.includes('Biology') ||
+                  rel.includes('Chemistry') ||
+                  rel.includes('Physics') ||
+                  rel.includes('Maths') ||
+                  rel.includes('furtherMaths') ||
+                  rel.includes('Psychology')
+                ) {
+                  return 'courses-alevel-stem';
+                }
+                return 'courses-alevel-hum';
+              }
+              if (
+                rel === 'igcseBiology' ||
+                rel === 'igcseChemistry' ||
+                rel === 'igcsePhysics' ||
+                rel === 'igcseMaths'
+              ) {
+                return 'courses-igcse-stem';
+              }
+              if (
+                rel.startsWith('igcse') ||
+                rel === 'englishLanguage' ||
+                rel.startsWith('englishLang/') ||
+                rel.startsWith('englishLit/') ||
+                rel.startsWith('geography/') ||
+                rel.startsWith('history/') ||
+                rel.startsWith('languages/')
+              ) {
+                return 'courses-igcse-hum';
+              }
+              return 'courses-gcse';
             }
             return undefined;
           },

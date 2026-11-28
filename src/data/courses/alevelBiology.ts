@@ -5896,7 +5896,9 @@ export const ALEVEL_BIOLOGY_EXAM_PRACTICE: ExamQuestionItem[] = [
                 ],
                 [
                   "no intron",
-                  "lack intron"
+                  "lack intron",
+                  "not contain intron",
+                  "no splicing"
                 ]
               ]
             }

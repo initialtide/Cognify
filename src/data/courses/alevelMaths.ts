@@ -210,6 +210,7 @@ export const ALEVEL_MATHS_NOTES: Record<string, NoteLesson> = {
         "id": "al-maths-1-1-c1",
         "title": "Completing the Square (Including Leading Coefficient a ≠ 1)",
         "summary": "Rewriting ax² + bx + c in vertex form a(x + p)² + q when a ≠ 1.",
+        "diagram": "quadratic-graph",
         "bullets": [
           "Any quadratic ax² + bx + c can be rewritten in vertex form a(x + p)² + q by factoring a out of the x² and x terms first.",
           "**Worked Example 1**: Express 3x² − 12x + 7 in the form a(x + p)² + q. Step 1: Factor 3 from the first two terms → 3(x² − 4x) + 7. Step 2: Halve the coefficient of x inside the bracket and subtract its square → 3[(x − 2)² − 4] + 7. Step 3: Expand the outer bracket → 3(x − 2)² − 12 + 7 = 3(x − 2)² − 5.",
@@ -913,6 +914,7 @@ export const ALEVEL_MATHS_NOTES: Record<string, NoteLesson> = {
         "id": "al-maths-3-1-c1",
         "title": "Radian Measure & Exact Trigonometric Values",
         "summary": "Converting degrees and radians plus exact π/6, π/4, and π/3 trig ratios.",
+        "diagram": "right-triangle-trig",
         "bullets": [
           "One radian is the angle subtended at the centre of a circle by an arc equal in length to the radius. Since circumference = 2πr, 2π rad = 360° and π rad = 180°.",
           "**Conversions**: Degrees → Radians: multiply by π/180; Radians → Degrees: multiply by 180/π.",
@@ -1747,6 +1749,7 @@ export const ALEVEL_MATHS_NOTES: Record<string, NoteLesson> = {
         "id": "al-maths-5-1-c1",
         "title": "The Binomial Distribution X ~ B(n, p)",
         "summary": "BINS conditions, exact/cumulative Binomial probabilities, and inequality conversions.",
+        "diagram": "normal-distribution-bell",
         "bullets": [
           "**Four strict modelling conditions (BINS)**: Binary outcomes (success/failure), Independent trials, fixed Number of trials n, and constant probability of success p.",
           "**Exact probability formula**: P(X = r) = ⁿCᵣ pʳ (1 − p)ⁿ⁻ʳ. Mean μ = np; Variance σ² = np(1 − p).",

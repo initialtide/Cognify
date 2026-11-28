@@ -8,7 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { ALL_COURSES, getCourseById } from '../../data/catalog';
+import { ALL_COURSES, getBoardsForQualification, getCourseById } from '../../data/catalog';
 import { useApp } from '../../store/AppContext';
 import { CourseDefinition, SubjectIconId } from '../../types/curriculum';
 import { SubjectIcon } from '../artwork/SubjectIcons';
@@ -118,6 +118,10 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ open, onClos
     const byBucket = new Map<string, (typeof ALL_COURSES)[number]>();
     for (const course of ALL_COURSES) {
       if (course.pastPapersOnly) continue;
+      const allowedBoards = getBoardsForQualification(course.qualification, course.subjectSlug);
+      if (!enrolledSet.has(course.id) && !allowedBoards.some((b) => b.id === course.board)) {
+        continue;
+      }
       const bucket = `${course.qualification}::${course.subjectSlug}`;
       const existing = byBucket.get(bucket);
       if (!existing) {
@@ -164,6 +168,10 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({ open, onClos
 
     const courseItems: SearchResultItem[] = [];
     for (const c of ALL_COURSES) {
+      const allowedBoards = getBoardsForQualification(c.qualification, c.subjectSlug);
+      if (!enrolledSet.has(c.id) && !allowedBoards.some((b) => b.id === c.board)) {
+        continue;
+      }
       const hay = `${c.qualificationLabel} ${c.subjectName} ${c.boardLabel} ${c.tier} ${c.specCode} ${c.subtitle}`;
       if (matchesAll(hay)) {
         const starts =

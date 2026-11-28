@@ -1489,6 +1489,7 @@ export const ALEVEL_CHEMISTRY_NOTES: Record<string, NoteLesson> = {
         "id": "al-chem-6-2-c1",
         "title": "Strong Acids, Strong Bases (Kw) & Weak Acids (Ka)",
         "summary": "Brønsted-Lowry proton transfer, strong-base Kw calculations, and weak-acid Ka/pKa equilibria.",
+        "diagram": "titration-ph-curve",
         "bullets": [
           "**Brønsted-Lowry acid** = proton (H⁺) donor; base = proton acceptor. **pH = −log₁₀[H⁺]** and [H⁺] = 10^(−pH). Strong monoprotic acids (HCl, HNO₃) fully dissociate ([H⁺] = [HA]); diprotic H₂SO₄ gives [H⁺] ≈ 2[H₂SO₄].",
           "Ionic product of water: **Kw = [H⁺][OH⁻]** = 1.00 × 10⁻¹⁴ mol² dm⁻⁶ at 298 K. For a strong base (e.g. NaOH), find [H⁺] = Kw ÷ [OH⁻], then **pH = −log₁₀[H⁺]**. Because water dissociation is endothermic, Kw increases with temperature, so pure water remains NEUTRAL ([H⁺] = [OH⁻]) even though its pH drops below 7 when heated!",
@@ -1907,6 +1908,7 @@ export const ALEVEL_CHEMISTRY_NOTES: Record<string, NoteLesson> = {
         "id": "al-chem-8-1-c1",
         "title": "Free Radical Substitution & Ozone Depletion",
         "summary": "UV homolytic initiation, propagation, termination in alkanes, and CFC ozone destruction.",
+        "diagram": "organic-reaction-pathway",
         "bullets": [
           "**Initiation (UV light)**: homolytic fission splits Cl–Cl evenly into two highly reactive chlorine free radicals (unpaired electron): Cl₂ → 2Cl•.",
           "**Propagation** (two-step chain reaction): (1) Cl• + CH₄ → •CH₃ + HCl; (2) •CH₃ + Cl₂ → CH₃Cl + Cl• (regenerates Cl•). **Termination**: any two radicals collide (e.g., 2•CH₃ → C₂H₆).",
@@ -5498,6 +5500,7 @@ export const ALEVEL_CHEMISTRY_EXAM_PRACTICE: ExamQuestionItem[] = [
                 [
                   "all reactants",
                   "total mr",
+                  "total reactant",
                   "by-product",
                   "waste"
                 ]
@@ -5611,6 +5614,8 @@ export const ALEVEL_CHEMISTRY_EXAM_PRACTICE: ExamQuestionItem[] = [
               "requiredKeywordGroups": [
                 [
                   "stronger",
+                  "strong",
+                  "weaker",
                   "more energy"
                 ],
                 [

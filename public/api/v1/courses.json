@@ -22,12 +22,12 @@
     {
       "id": "igcse",
       "label": "IGCSE",
-      "description": "Cambridge CIE & Edexcel International GCSE courses"
+      "description": "Cambridge CIE IGCSE (+ Edexcel International Maths)"
     },
     {
       "id": "a-level",
       "label": "A-Level",
-      "description": "Sixth form & International A-Level courses"
+      "description": "Cambridge International A-Level (+ Edexcel Maths & Further Maths)"
     },
     {
       "id": "ib",
@@ -92,8 +92,8 @@
       "label": "Oxford AQA"
     }
   ],
-  "courseCount": 52,
-  "totalSubtopics": 813,
+  "courseCount": 59,
+  "totalSubtopics": 957,
   "courses": [
     {
       "id": "gcse-biology-aqa-higher",
@@ -2331,9 +2331,7 @@
       "tier": "Extended",
       "specCode": "0610",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Extended",
@@ -2631,9 +2629,7 @@
       "tier": "Extended",
       "specCode": "4BI1",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Extended",
@@ -2931,9 +2927,7 @@
       "tier": "Extended",
       "specCode": "0620",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Extended",
@@ -3191,9 +3185,7 @@
       "tier": "Extended",
       "specCode": "4CH1",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Extended",
@@ -3451,9 +3443,7 @@
       "tier": "Extended",
       "specCode": "0625",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Extended",
@@ -3683,9 +3673,7 @@
       "tier": "Extended",
       "specCode": "4PH1",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Extended",
@@ -3916,8 +3904,7 @@
       "specCode": "0580",
       "availableBoards": [
         "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "edexcel-intl"
       ],
       "availableTiers": [
         "Extended",
@@ -4152,8 +4139,7 @@
       "specCode": "4MA1",
       "availableBoards": [
         "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "edexcel-intl"
       ],
       "availableTiers": [
         "Extended",
@@ -4387,9 +4373,7 @@
       "tier": "Core",
       "specCode": "0450",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Core"
@@ -5075,9 +5059,7 @@
       "tier": "Core",
       "specCode": "0455",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Core"
@@ -5476,18 +5458,16 @@
       "tier": "Core",
       "specCode": "0500",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Core"
       ],
-      "topicCount": 4,
-      "subtopicCount": 6,
+      "topicCount": 6,
+      "subtopicCount": 14,
       "pastPaperCount": 10,
-      "keyTermCount": 24,
-      "cheatSheetCount": 4,
+      "keyTermCount": 50,
+      "cheatSheetCount": 6,
       "url": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie",
       "markdownUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie.md",
       "topics": [
@@ -5559,6 +5539,16 @@
               "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-3-1",
               "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-3-1",
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-3-1"
+            },
+            {
+              "id": "englang-3-2",
+              "code": "3.2",
+              "title": "Atmospheric Description: Sensory Zoom, Pathetic Fallacy & Pacing",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-3-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-3-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-3-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-3-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-3-2"
             }
           ]
         },
@@ -5576,6 +5566,90 @@
               "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-4-1",
               "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-4-1",
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-4-1"
+            },
+            {
+              "id": "englang-4-2",
+              "code": "4.2",
+              "title": "Discursive & Persuasive Writing: Counter-Arguments, Ethos & Rhetoric",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-4-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-4-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-4-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-4-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-4-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Paper 1 Mastery — Implicit Meaning, Extended Response & Text Comparison",
+          "subtopics": [
+            {
+              "id": "englang-5-1",
+              "code": "5.1",
+              "title": "Decoding Implicit Meaning, Tone & Bias in Non-Fiction (0500 Q1 & Q2)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-5-1"
+            },
+            {
+              "id": "englang-5-2",
+              "code": "5.2",
+              "title": "Paper 1 Question 3 Extended Response: Voice, Register & Bullet 3 Inference",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-5-2"
+            },
+            {
+              "id": "englang-5-3",
+              "code": "5.3",
+              "title": "Synthesising & Evaluating Dual Passages: Perspectives & Paper 2 Q1",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Paper 2 Craft — Genre Transformation, Narrative Voice & Technical Polish",
+          "subtopics": [
+            {
+              "id": "englang-6-1",
+              "code": "6.1",
+              "title": "Transforming Genres: Speeches, Articles, Journals & Formal Reports",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-6-1"
+            },
+            {
+              "id": "englang-6-2",
+              "code": "6.2",
+              "title": "Narrative Perspective & Voice: First-Person vs Third-Person Crafting",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-6-2"
+            },
+            {
+              "id": "englang-6-3",
+              "code": "6.3",
+              "title": "Sentence Variety, Punctuation Control & Final Proofreading Audit",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-6-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-6-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-6-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-6-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-language-cie/exam-practice/englang-6-3"
             }
           ]
         }
@@ -5593,18 +5667,16 @@
       "tier": "Core",
       "specCode": "0475",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Core"
       ],
-      "topicCount": 4,
-      "subtopicCount": 8,
+      "topicCount": 6,
+      "subtopicCount": 14,
       "pastPaperCount": 10,
-      "keyTermCount": 41,
-      "cheatSheetCount": 4,
+      "keyTermCount": 62,
+      "cheatSheetCount": 6,
       "url": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie",
       "markdownUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie.md",
       "topics": [
@@ -5715,6 +5787,80 @@
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/exam-practice/iglit-4-2"
             }
           ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Shakespeare, Classical & Modern Drama Depth (Paper 3)",
+          "subtopics": [
+            {
+              "id": "iglit-5-1",
+              "code": "5.1",
+              "title": "Shakespearean Characterisation, Soliloquies & Dramatic Irony",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/lesson/iglit-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/notes/iglit-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/quiz/iglit-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/flashcards/iglit-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/exam-practice/iglit-5-1"
+            },
+            {
+              "id": "iglit-5-2",
+              "code": "5.2",
+              "title": "Integrating Context Naturally: Jacobean, Victorian & Postcolonial Worlds",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/lesson/iglit-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/notes/iglit-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/quiz/iglit-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/flashcards/iglit-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/exam-practice/iglit-5-2"
+            },
+            {
+              "id": "iglit-5-3",
+              "code": "5.3",
+              "title": "Modern Drama Craft: Dialogue, Subtext, Stage Directions & Tension",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/lesson/iglit-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/notes/iglit-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/quiz/iglit-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/flashcards/iglit-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/exam-practice/iglit-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Comparative Craft, Micro-Quotation Mastery & Band 8 Exam Technique",
+          "subtopics": [
+            {
+              "id": "iglit-6-1",
+              "code": "6.1",
+              "title": "Embedding Micro-Quotations, Connotations & Alternative Interpretations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/lesson/iglit-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/notes/iglit-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/quiz/iglit-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/flashcards/iglit-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/exam-practice/iglit-6-1"
+            },
+            {
+              "id": "iglit-6-2",
+              "code": "6.2",
+              "title": "Comparing Poetry & Prose: Structure, Form & Shifting Perspectives",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/lesson/iglit-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/notes/iglit-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/quiz/iglit-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/flashcards/iglit-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/exam-practice/iglit-6-2"
+            },
+            {
+              "id": "iglit-6-3",
+              "code": "6.3",
+              "title": "Timed Exam Mastery: Planning Passage & Discursive Essays (0475 Papers 1–4)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/lesson/iglit-6-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/notes/iglit-6-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/quiz/iglit-6-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/flashcards/iglit-6-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-english-literature-cie/exam-practice/iglit-6-3"
+            }
+          ]
         }
       ]
     },
@@ -5730,18 +5876,16 @@
       "tier": "Core",
       "specCode": "0460",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Core"
       ],
-      "topicCount": 4,
-      "subtopicCount": 8,
+      "topicCount": 6,
+      "subtopicCount": 14,
       "pastPaperCount": 9,
-      "keyTermCount": 41,
-      "cheatSheetCount": 4,
+      "keyTermCount": 67,
+      "cheatSheetCount": 6,
       "url": "https://initialtide.github.io/Cognify/course/igcse-geography-cie",
       "markdownUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie.md",
       "topics": [
@@ -5852,6 +5996,80 @@
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/exam-practice/iggeog-4-2"
             }
           ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Hydrology, Coastal Processes & Management (Theme 2 Depth)",
+          "subtopics": [
+            {
+              "id": "iggeog-5-1",
+              "code": "5.1",
+              "title": "Drainage Basins, Storm Hydrographs & River Flood Management",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/lesson/iggeog-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/notes/iggeog-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/quiz/iggeog-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/flashcards/iggeog-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/exam-practice/iggeog-5-1"
+            },
+            {
+              "id": "iggeog-5-2",
+              "code": "5.2",
+              "title": "Coastal Waves, Erosion Landforms & Longshore Drift Transportation",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/lesson/iggeog-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/notes/iggeog-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/quiz/iggeog-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/flashcards/iggeog-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/exam-practice/iggeog-5-2"
+            },
+            {
+              "id": "iggeog-5-3",
+              "code": "5.3",
+              "title": "Coastal Deposition (Spits, Bars) & Hard vs Soft Coastal Engineering",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/lesson/iggeog-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/notes/iggeog-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/quiz/iggeog-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/flashcards/iggeog-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/exam-practice/iggeog-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Ecosystems, Map Skills & Fieldwork Investigation (Papers 2 & 4)",
+          "subtopics": [
+            {
+              "id": "iggeog-6-1",
+              "code": "6.1",
+              "title": "Tropical Rainforests, Hot Deserts & The Nutrient Cycle",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/lesson/iggeog-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/notes/iggeog-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/quiz/iggeog-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/flashcards/iggeog-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/exam-practice/iggeog-6-1"
+            },
+            {
+              "id": "iggeog-6-2",
+              "code": "6.2",
+              "title": "Paper 2 Map Skills: 6-Figure Grid References, Contours & Cross-Sections",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/lesson/iggeog-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/notes/iggeog-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/quiz/iggeog-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/flashcards/iggeog-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/exam-practice/iggeog-6-2"
+            },
+            {
+              "id": "iggeog-6-3",
+              "code": "6.3",
+              "title": "Paper 4 Alternative to Coursework: Hypotheses, Sampling & Data Presentation",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/lesson/iggeog-6-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/notes/iggeog-6-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/quiz/iggeog-6-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/flashcards/iggeog-6-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-geography-cie/exam-practice/iggeog-6-3"
+            }
+          ]
         }
       ]
     },
@@ -5867,18 +6085,16 @@
       "tier": "Core",
       "specCode": "0470",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Core"
       ],
-      "topicCount": 4,
-      "subtopicCount": 8,
+      "topicCount": 6,
+      "subtopicCount": 14,
       "pastPaperCount": 6,
-      "keyTermCount": 54,
-      "cheatSheetCount": 4,
+      "keyTermCount": 88,
+      "cheatSheetCount": 6,
       "url": "https://initialtide.github.io/Cognify/course/igcse-history-cie",
       "markdownUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie.md",
       "topics": [
@@ -5989,6 +6205,80 @@
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/exam-practice/ighist-4-2"
             }
           ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Eastern Europe, Gulf Crises & End of the Cold War (Option B Core 6–7)",
+          "subtopics": [
+            {
+              "id": "ighist-5-1",
+              "code": "5.1",
+              "title": "Soviet Control Over Eastern Europe: Hungary (1956), Berlin Wall (1961) & Prague Spring (1968)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/exam-practice/ighist-5-1"
+            },
+            {
+              "id": "ighist-5-2",
+              "code": "5.2",
+              "title": "Solidarity in Poland, Gorbachev’s Reforms & Collapse of Soviet Control (1980–1991)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/exam-practice/ighist-5-2"
+            },
+            {
+              "id": "ighist-5-3",
+              "code": "5.3",
+              "title": "Events in the Gulf (1970–2000): Saddam Hussein, Iran-Iraq War & First Gulf War",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/exam-practice/ighist-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Paper 2 Source Skills & Paper 4 Depth Study Mastery (0470 Exam Craft)",
+          "subtopics": [
+            {
+              "id": "ighist-6-1",
+              "code": "6.1",
+              "title": "Paper 2 Source Mastery: Political Cartoons, Purpose & \"Are You Surprised?\"",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/exam-practice/ighist-6-1"
+            },
+            {
+              "id": "ighist-6-2",
+              "code": "6.2",
+              "title": "Paper 2 Final 12-Mark Hypothesis & Global Post-WWII Contexts",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/exam-practice/ighist-6-2"
+            },
+            {
+              "id": "ighist-6-3",
+              "code": "6.3",
+              "title": "Paper 4 Depth Study Essays: Significance, Causation & Balanced Judgements",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-6-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-6-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-6-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-6-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-history-cie/exam-practice/ighist-6-3"
+            }
+          ]
         }
       ]
     },
@@ -6004,18 +6294,16 @@
       "tier": "Core",
       "specCode": "0520",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Core"
       ],
-      "topicCount": 4,
-      "subtopicCount": 8,
+      "topicCount": 6,
+      "subtopicCount": 14,
       "pastPaperCount": 9,
-      "keyTermCount": 52,
-      "cheatSheetCount": 4,
+      "keyTermCount": 82,
+      "cheatSheetCount": 6,
       "url": "https://initialtide.github.io/Cognify/course/igcse-french-cie",
       "markdownUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie.md",
       "topics": [
@@ -6126,6 +6414,80 @@
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/exam-practice/igfr-4-2"
             }
           ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Advanced Grammar, Pronouns & High-Band Idioms (CIE 0520 Mastery)",
+          "subtopics": [
+            {
+              "id": "igfr-5-1",
+              "code": "5.1",
+              "title": "The Complete French Tense Timeline: Pluperfect, Future, Conditional & Subjunctive",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/lesson/igfr-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/notes/igfr-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/quiz/igfr-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/flashcards/igfr-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/exam-practice/igfr-5-1"
+            },
+            {
+              "id": "igfr-5-2",
+              "code": "5.2",
+              "title": "Object & Adverbial Pronouns (y, en), Negatives & Authentic Idioms",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/lesson/igfr-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/notes/igfr-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/quiz/igfr-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/flashcards/igfr-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/exam-practice/igfr-5-2"
+            },
+            {
+              "id": "igfr-5-3",
+              "code": "5.3",
+              "title": "Francophone World, Festivals, Careers & Global Challenges (Areas D & E)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/lesson/igfr-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/notes/igfr-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/quiz/igfr-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/flashcards/igfr-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/exam-practice/igfr-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Papers 1–4 Exam Mastery: Listening, Reading, Role-Play & Extended Writing",
+          "subtopics": [
+            {
+              "id": "igfr-6-1",
+              "code": "6.1",
+              "title": "Paper 1 Listening Distractors & Paper 2 Reading Inference Strategies",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/lesson/igfr-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/notes/igfr-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/quiz/igfr-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/flashcards/igfr-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/exam-practice/igfr-6-1"
+            },
+            {
+              "id": "igfr-6-2",
+              "code": "6.2",
+              "title": "Paper 3 Speaking Mastery: Role-Play & Topic Conversations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/lesson/igfr-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/notes/igfr-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/quiz/igfr-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/flashcards/igfr-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/exam-practice/igfr-6-2"
+            },
+            {
+              "id": "igfr-6-3",
+              "code": "6.3",
+              "title": "Paper 4 Extended Writing: Structuring 140-Word Essays, Emails & Articles",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/lesson/igfr-6-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/notes/igfr-6-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/quiz/igfr-6-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/flashcards/igfr-6-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-french-cie/exam-practice/igfr-6-3"
+            }
+          ]
         }
       ]
     },
@@ -6141,18 +6503,16 @@
       "tier": "Core",
       "specCode": "0530",
       "availableBoards": [
-        "cie",
-        "edexcel-intl",
-        "oxford-aqa"
+        "cie"
       ],
       "availableTiers": [
         "Core"
       ],
-      "topicCount": 4,
-      "subtopicCount": 8,
+      "topicCount": 6,
+      "subtopicCount": 14,
       "pastPaperCount": 9,
-      "keyTermCount": 54,
-      "cheatSheetCount": 4,
+      "keyTermCount": 87,
+      "cheatSheetCount": 6,
       "url": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie",
       "markdownUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie.md",
       "topics": [
@@ -6263,6 +6623,80 @@
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/exam-practice/iges-4-2"
             }
           ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Advanced Tenses, Hispanic Culture & Idiomatic Fluency (CIE 0530 Mastery)",
+          "subtopics": [
+            {
+              "id": "iges-5-1",
+              "code": "5.1",
+              "title": "The Complete Spanish Tense Timeline: Pluperfect, Future, Conditional & Subjunctive",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/exam-practice/iges-5-1"
+            },
+            {
+              "id": "iges-5-2",
+              "code": "5.2",
+              "title": "Nuanced Connectors (*ya/todavía no*, *sino vs pero*, *porque/por qué*) & *Pasar*",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/exam-practice/iges-5-2"
+            },
+            {
+              "id": "iges-5-3",
+              "code": "5.3",
+              "title": "Hispanic World, Festivals, Careers & Global Challenges (Areas D & E)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/exam-practice/iges-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Papers 1–4 Exam Mastery: Listening, Reading, Speaking & Extended Writing",
+          "subtopics": [
+            {
+              "id": "iges-6-1",
+              "code": "6.1",
+              "title": "Paper 1 Listening Distractors & Paper 2 Reading Synonym Strategies",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/exam-practice/iges-6-1"
+            },
+            {
+              "id": "iges-6-2",
+              "code": "6.2",
+              "title": "Paper 3 Speaking Mastery: Role-Play (*Usted/Tú*) & Topic Conversations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/exam-practice/iges-6-2"
+            },
+            {
+              "id": "iges-6-3",
+              "code": "6.3",
+              "title": "Paper 4 Extended Writing: Structuring 140-Word Emails, Blogs & Proofreading",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-6-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-6-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-6-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-6-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/igcse-spanish-cie/exam-practice/iges-6-3"
+            }
+          ]
         }
       ]
     },
@@ -6278,10 +6712,7 @@
       "tier": "A-Level",
       "specCode": "7402",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel",
-        "ocr-a"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -6525,10 +6956,7 @@
       "tier": "A-Level",
       "specCode": "9700",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel",
-        "ocr-a"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -6772,10 +7200,7 @@
       "tier": "A-Level",
       "specCode": "7405",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel",
-        "ocr-a"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -7019,10 +7444,7 @@
       "tier": "A-Level",
       "specCode": "9701",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel",
-        "ocr-a"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -7266,10 +7688,7 @@
       "tier": "A-Level",
       "specCode": "7408",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel",
-        "ocr-a"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -7513,10 +7932,7 @@
       "tier": "A-Level",
       "specCode": "9702",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel",
-        "ocr-a"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -7760,10 +8176,8 @@
       "tier": "A-Level",
       "specCode": "9MA0",
       "availableBoards": [
-        "edexcel",
         "cie",
-        "aqa",
-        "ocr-a"
+        "edexcel"
       ],
       "availableTiers": [
         "A-Level",
@@ -7983,10 +8397,8 @@
       "tier": "A-Level",
       "specCode": "9709",
       "availableBoards": [
-        "edexcel",
         "cie",
-        "aqa",
-        "ocr-a"
+        "edexcel"
       ],
       "availableTiers": [
         "A-Level",
@@ -8206,9 +8618,7 @@
       "tier": "A-Level",
       "specCode": "9990",
       "availableBoards": [
-        "cie",
-        "aqa",
-        "edexcel"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -8458,9 +8868,7 @@
       "tier": "A-Level",
       "specCode": "7182",
       "availableBoards": [
-        "cie",
-        "aqa",
-        "edexcel"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -8710,9 +9118,7 @@
       "tier": "A-Level",
       "specCode": "7132",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -8942,9 +9348,7 @@
       "tier": "A-Level",
       "specCode": "9609",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -9174,9 +9578,7 @@
       "tier": "A-Level",
       "specCode": "7136",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -9406,9 +9808,7 @@
       "tier": "A-Level",
       "specCode": "9708",
       "availableBoards": [
-        "aqa",
-        "cie",
-        "edexcel"
+        "cie"
       ],
       "availableTiers": [
         "A-Level",
@@ -9905,6 +10305,1478 @@
               "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-computer-science-cie/quiz/al-cs-8-3",
               "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-computer-science-cie/flashcards/al-cs-8-3",
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-computer-science-cie/exam-practice/al-cs-8-3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-level-further-maths-cie",
+      "title": "Further Maths",
+      "subtitle": "A-Level · CIE",
+      "qualification": "a-level",
+      "qualificationLabel": "A-Level",
+      "subjectSlug": "further-maths",
+      "examBoard": "cie",
+      "examBoardLabel": "CIE",
+      "tier": "A-Level",
+      "specCode": "9231",
+      "availableBoards": [
+        "cie",
+        "edexcel"
+      ],
+      "availableTiers": [
+        "A-Level",
+        "AS-Level"
+      ],
+      "topicCount": 6,
+      "subtopicCount": 14,
+      "pastPaperCount": 8,
+      "keyTermCount": 65,
+      "cheatSheetCount": 6,
+      "url": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie",
+      "markdownUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie.md",
+      "topics": [
+        {
+          "id": "topic-1",
+          "number": 1,
+          "title": "Further Pure 1 — Roots of Polynomials, Matrices & Linear Transformations",
+          "subtopics": [
+            {
+              "id": "al-fm-1-1",
+              "code": "1.1",
+              "title": "Roots of Polynomials, Vieta’s Relations & Rational Function Graphs",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-1-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-1-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-1-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-1-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-1-1"
+            },
+            {
+              "id": "al-fm-1-2",
+              "code": "1.2",
+              "title": "Matrices, Determinants, 3×3 Inverses & Systems of Linear Equations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-1-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-1-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-1-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-1-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-1-2"
+            },
+            {
+              "id": "al-fm-1-3",
+              "code": "1.3",
+              "title": "2D & 3D Linear Transformations, Determinants & Invariant Lines",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-1-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-1-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-1-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-1-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-1-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-2",
+          "number": 2,
+          "title": "Further Pure 1 — Proof by Induction, Series, Polar Coordinates & 3D Vectors",
+          "subtopics": [
+            {
+              "id": "al-fm-2-1",
+              "code": "2.1",
+              "title": "Proof by Mathematical Induction & Standard Series Summations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-2-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-2-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-2-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-2-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-2-1"
+            },
+            {
+              "id": "al-fm-2-2",
+              "code": "2.2",
+              "title": "Method of Differences, Polar Coordinates & 3D Vector Geometry",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-2-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-2-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-2-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-2-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-2-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-3",
+          "number": 3,
+          "title": "Further Pure 2 — Hyperbolic Functions, Complex Numbers & De Moivre’s Theorem",
+          "subtopics": [
+            {
+              "id": "al-fm-3-1",
+              "code": "3.1",
+              "title": "Hyperbolic Functions, Osborn’s Rule, Inverse Forms & Hyperbolic Calculus",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-3-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-3-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-3-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-3-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-3-1"
+            },
+            {
+              "id": "al-fm-3-2",
+              "code": "3.2",
+              "title": "Complex Numbers, Argand Geometry, De Moivre’s Theorem & Roots of Unity",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-3-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-3-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-3-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-3-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-3-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-4",
+          "number": 4,
+          "title": "Further Pure 2 — Maclaurin Series, Further Calculus & Differential Equations",
+          "subtopics": [
+            {
+              "id": "al-fm-4-1",
+              "code": "4.1",
+              "title": "Maclaurin Series, Reduction Formulae, Arc Length & Surface Area of Revolution",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-4-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-4-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-4-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-4-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-4-1"
+            },
+            {
+              "id": "al-fm-4-2",
+              "code": "4.2",
+              "title": "First-Order Linear ODEs (Integrating Factor) & Second-Order Differential Equations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-4-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-4-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-4-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-4-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-4-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Further Mechanics (Paper 3) — Projectiles, Circular Motion, Elasticity & Collisions",
+          "subtopics": [
+            {
+              "id": "al-fm-5-1",
+              "code": "5.1",
+              "title": "Projectile Trajectories & Horizontal/Vertical Circular Motion",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-5-1"
+            },
+            {
+              "id": "al-fm-5-2",
+              "code": "5.2",
+              "title": "Hooke’s Law, Elastic Strings & Springs, Equilibrium & Work–Energy Conservation",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-5-2"
+            },
+            {
+              "id": "al-fm-5-3",
+              "code": "5.3",
+              "title": "Momentum, Impulse, Newton’s Law of Restitution & 2D Oblique Collisions",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Further Probability & Statistics (Paper 4) — CRVs, t-Tests, PGFs, χ² & Non-Parametric Tests",
+          "subtopics": [
+            {
+              "id": "al-fm-6-1",
+              "code": "6.1",
+              "title": "Continuous Random Variable Transformations, t-Distribution & Confidence Intervals",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-6-1"
+            },
+            {
+              "id": "al-fm-6-2",
+              "code": "6.2",
+              "title": "Probability Generating Functions (PGFs), χ² Tests & Non-Parametric Wilcoxon Tests",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/lesson/al-fm-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/notes/al-fm-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/quiz/al-fm-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/flashcards/al-fm-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-cie/exam-practice/al-fm-6-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-level-further-maths-edexcel",
+      "title": "Further Maths",
+      "subtitle": "A-Level · Edexcel",
+      "qualification": "a-level",
+      "qualificationLabel": "A-Level",
+      "subjectSlug": "further-maths",
+      "examBoard": "edexcel",
+      "examBoardLabel": "Edexcel",
+      "tier": "A-Level",
+      "specCode": "9FM0",
+      "availableBoards": [
+        "cie",
+        "edexcel"
+      ],
+      "availableTiers": [
+        "A-Level",
+        "AS-Level"
+      ],
+      "topicCount": 6,
+      "subtopicCount": 14,
+      "pastPaperCount": 8,
+      "keyTermCount": 65,
+      "cheatSheetCount": 6,
+      "url": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel",
+      "markdownUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel.md",
+      "topics": [
+        {
+          "id": "topic-1",
+          "number": 1,
+          "title": "Further Pure 1 — Roots of Polynomials, Matrices & Linear Transformations",
+          "subtopics": [
+            {
+              "id": "al-fm-1-1",
+              "code": "1.1",
+              "title": "Roots of Polynomials, Vieta’s Relations & Rational Function Graphs",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-1-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-1-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-1-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-1-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-1-1"
+            },
+            {
+              "id": "al-fm-1-2",
+              "code": "1.2",
+              "title": "Matrices, Determinants, 3×3 Inverses & Systems of Linear Equations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-1-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-1-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-1-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-1-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-1-2"
+            },
+            {
+              "id": "al-fm-1-3",
+              "code": "1.3",
+              "title": "2D & 3D Linear Transformations, Determinants & Invariant Lines",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-1-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-1-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-1-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-1-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-1-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-2",
+          "number": 2,
+          "title": "Further Pure 1 — Proof by Induction, Series, Polar Coordinates & 3D Vectors",
+          "subtopics": [
+            {
+              "id": "al-fm-2-1",
+              "code": "2.1",
+              "title": "Proof by Mathematical Induction & Standard Series Summations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-2-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-2-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-2-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-2-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-2-1"
+            },
+            {
+              "id": "al-fm-2-2",
+              "code": "2.2",
+              "title": "Method of Differences, Polar Coordinates & 3D Vector Geometry",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-2-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-2-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-2-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-2-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-2-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-3",
+          "number": 3,
+          "title": "Further Pure 2 — Hyperbolic Functions, Complex Numbers & De Moivre’s Theorem",
+          "subtopics": [
+            {
+              "id": "al-fm-3-1",
+              "code": "3.1",
+              "title": "Hyperbolic Functions, Osborn’s Rule, Inverse Forms & Hyperbolic Calculus",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-3-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-3-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-3-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-3-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-3-1"
+            },
+            {
+              "id": "al-fm-3-2",
+              "code": "3.2",
+              "title": "Complex Numbers, Argand Geometry, De Moivre’s Theorem & Roots of Unity",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-3-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-3-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-3-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-3-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-3-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-4",
+          "number": 4,
+          "title": "Further Pure 2 — Maclaurin Series, Further Calculus & Differential Equations",
+          "subtopics": [
+            {
+              "id": "al-fm-4-1",
+              "code": "4.1",
+              "title": "Maclaurin Series, Reduction Formulae, Arc Length & Surface Area of Revolution",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-4-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-4-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-4-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-4-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-4-1"
+            },
+            {
+              "id": "al-fm-4-2",
+              "code": "4.2",
+              "title": "First-Order Linear ODEs (Integrating Factor) & Second-Order Differential Equations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-4-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-4-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-4-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-4-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-4-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Further Mechanics (Paper 3) — Projectiles, Circular Motion, Elasticity & Collisions",
+          "subtopics": [
+            {
+              "id": "al-fm-5-1",
+              "code": "5.1",
+              "title": "Projectile Trajectories & Horizontal/Vertical Circular Motion",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-5-1"
+            },
+            {
+              "id": "al-fm-5-2",
+              "code": "5.2",
+              "title": "Hooke’s Law, Elastic Strings & Springs, Equilibrium & Work–Energy Conservation",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-5-2"
+            },
+            {
+              "id": "al-fm-5-3",
+              "code": "5.3",
+              "title": "Momentum, Impulse, Newton’s Law of Restitution & 2D Oblique Collisions",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Further Probability & Statistics (Paper 4) — CRVs, t-Tests, PGFs, χ² & Non-Parametric Tests",
+          "subtopics": [
+            {
+              "id": "al-fm-6-1",
+              "code": "6.1",
+              "title": "Continuous Random Variable Transformations, t-Distribution & Confidence Intervals",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-6-1"
+            },
+            {
+              "id": "al-fm-6-2",
+              "code": "6.2",
+              "title": "Probability Generating Functions (PGFs), χ² Tests & Non-Parametric Wilcoxon Tests",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/lesson/al-fm-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/notes/al-fm-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/quiz/al-fm-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/flashcards/al-fm-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-further-maths-edexcel/exam-practice/al-fm-6-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-level-geography-cie",
+      "title": "Geography",
+      "subtitle": "A-Level · CIE",
+      "qualification": "a-level",
+      "qualificationLabel": "A-Level",
+      "subjectSlug": "geography",
+      "examBoard": "cie",
+      "examBoardLabel": "CIE",
+      "tier": "A-Level",
+      "specCode": "9696",
+      "availableBoards": [
+        "cie"
+      ],
+      "availableTiers": [
+        "A-Level",
+        "AS-Level"
+      ],
+      "topicCount": 6,
+      "subtopicCount": 14,
+      "pastPaperCount": 8,
+      "keyTermCount": 71,
+      "cheatSheetCount": 6,
+      "url": "https://initialtide.github.io/Cognify/course/a-level-geography-cie",
+      "markdownUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie.md",
+      "topics": [
+        {
+          "id": "topic-1",
+          "number": 1,
+          "title": "Core Physical (Paper 1) — Hydrology & Fluvial Geomorphology",
+          "subtopics": [
+            {
+              "id": "al-geo-1-1",
+              "code": "1.1",
+              "title": "Drainage Basin Systems, Water Balance & Storm Hydrographs",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-1-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-1-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-1-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-1-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-1-1"
+            },
+            {
+              "id": "al-geo-1-2",
+              "code": "1.2",
+              "title": "River Channel Processes, Hjulström Curve, Landforms & Flood Management",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-1-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-1-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-1-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-1-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-1-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-2",
+          "number": 2,
+          "title": "Core Physical (Paper 1) — Atmosphere, Weather, Rocks & Weathering",
+          "subtopics": [
+            {
+              "id": "al-geo-2-1",
+              "code": "2.1",
+              "title": "Diurnal & Global Energy Budgets, Tri-Cellular Circulation & Ocean Transfers",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-2-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-2-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-2-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-2-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-2-1"
+            },
+            {
+              "id": "al-geo-2-2",
+              "code": "2.2",
+              "title": "Enhanced Greenhouse Effect, Global Climate Change & Urban Heat Islands",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-2-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-2-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-2-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-2-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-2-2"
+            },
+            {
+              "id": "al-geo-2-3",
+              "code": "2.3",
+              "title": "Plate Tectonics, Weathering Processes (Peltier) & Slope Mass Movement",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-2-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-2-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-2-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-2-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-2-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-3",
+          "number": 3,
+          "title": "Core Human (Paper 2) — Population & Migration Dynamics",
+          "subtopics": [
+            {
+              "id": "al-geo-3-1",
+              "code": "3.1",
+              "title": "Natural Population Change, Demographic Transition Model & Food–Resource Debates",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-3-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-3-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-3-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-3-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-3-1"
+            },
+            {
+              "id": "al-geo-3-2",
+              "code": "3.2",
+              "title": "Internal & International Migration Models, Impacts & Policy Management",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-3-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-3-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-3-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-3-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-3-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-4",
+          "number": 4,
+          "title": "Core Human (Paper 2) — Settlement Dynamics & Sustainable Urban Systems",
+          "subtopics": [
+            {
+              "id": "al-geo-4-1",
+              "code": "4.1",
+              "title": "Urbanisation, Counter-Urbanisation & Functional Zonation in Cities",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-4-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-4-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-4-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-4-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-4-1"
+            },
+            {
+              "id": "al-geo-4-2",
+              "code": "4.2",
+              "title": "Megacities, Informal Settlements & Sustainable Urban Management",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-4-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-4-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-4-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-4-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-4-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Advanced Physical (Paper 3) — Coastal Environments & Hazardous Environments",
+          "subtopics": [
+            {
+              "id": "al-geo-5-1",
+              "code": "5.1",
+              "title": "Coastal Wave Energy, Sediment Cells & Erosional/Depositional Landforms",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-5-1"
+            },
+            {
+              "id": "al-geo-5-2",
+              "code": "5.2",
+              "title": "Hard vs Soft Coastal Engineering, Sea-Level Change & Coral Reef Ecosystems",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-5-2"
+            },
+            {
+              "id": "al-geo-5-3",
+              "code": "5.3",
+              "title": "Hazardous Environments: Tectonic, Volcanic & Tropical Cyclone Risk Management",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Advanced Human (Paper 4) — Global Interdependence & Economic Transition",
+          "subtopics": [
+            {
+              "id": "al-geo-6-1",
+              "code": "6.1",
+              "title": "Global Trade Patterns, External Debt, International Aid & Sustainable Tourism",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-6-1"
+            },
+            {
+              "id": "al-geo-6-2",
+              "code": "6.2",
+              "title": "Globalisation, TNCs, Industrial Restructuring & Regional Inequality",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/lesson/al-geo-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/notes/al-geo-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/quiz/al-geo-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/flashcards/al-geo-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-geography-cie/exam-practice/al-geo-6-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-level-history-cie",
+      "title": "History",
+      "subtitle": "A-Level · CIE",
+      "qualification": "a-level",
+      "qualificationLabel": "A-Level",
+      "subjectSlug": "history",
+      "examBoard": "cie",
+      "examBoardLabel": "CIE",
+      "tier": "A-Level",
+      "specCode": "9489",
+      "availableBoards": [
+        "cie"
+      ],
+      "availableTiers": [
+        "A-Level",
+        "AS-Level"
+      ],
+      "topicCount": 6,
+      "subtopicCount": 14,
+      "pastPaperCount": 7,
+      "keyTermCount": 70,
+      "cheatSheetCount": 6,
+      "url": "https://initialtide.github.io/Cognify/course/a-level-history-cie",
+      "markdownUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie.md",
+      "topics": [
+        {
+          "id": "topic-1",
+          "number": 1,
+          "title": "AS European Option — France (1774–1814): Revolution & Napoleon",
+          "subtopics": [
+            {
+              "id": "al-hist-1-1",
+              "code": "1.1",
+              "title": "The Ancien Régime Crisis & Outbreak of the French Revolution (1774–1789)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-1-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-1-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-1-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-1-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-1-1"
+            },
+            {
+              "id": "al-hist-1-2",
+              "code": "1.2",
+              "title": "The Constitutional Monarchy, Reign of Terror & Directory (1789–1799)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-1-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-1-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-1-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-1-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-1-2"
+            },
+            {
+              "id": "al-hist-1-3",
+              "code": "1.3",
+              "title": "Napoleon’s Consulate, Domestic Reforms & Empire (1799–1814)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-1-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-1-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-1-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-1-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-1-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-2",
+          "number": 2,
+          "title": "AS European Option — Nationalism (1848–71) & The Russian Revolutions (1894–1924)",
+          "subtopics": [
+            {
+              "id": "al-hist-2-1",
+              "code": "2.1",
+              "title": "1848 Revolutions, Liberal Nationalism & German Unification (1848–1871)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-2-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-2-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-2-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-2-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-2-1"
+            },
+            {
+              "id": "al-hist-2-2",
+              "code": "2.2",
+              "title": "Tsarist Russia, 1905 & The Collapse of Romanov Rule (1894–1917)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-2-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-2-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-2-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-2-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-2-2"
+            },
+            {
+              "id": "al-hist-2-3",
+              "code": "2.3",
+              "title": "Bolshevik Seizure of Power, Civil War & Lenin’s NEP (1917–1924)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-2-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-2-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-2-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-2-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-2-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-3",
+          "number": 3,
+          "title": "AS International Option — Imperialism, WWI & Interwar Collective Security (1870–1939)",
+          "subtopics": [
+            {
+              "id": "al-hist-3-1",
+              "code": "3.1",
+              "title": "New Imperialism, Alliance Systems & Origins of World War I (1870–1914)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-3-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-3-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-3-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-3-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-3-1"
+            },
+            {
+              "id": "al-hist-3-2",
+              "code": "3.2",
+              "title": "The Versailles Settlement, League of Nations & Collective Security (1919–1939)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-3-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-3-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-3-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-3-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-3-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-4",
+          "number": 4,
+          "title": "A-Level Paper 1 & 3 — Source Provenance & Historiographical Interpretations",
+          "subtopics": [
+            {
+              "id": "al-hist-4-1",
+              "code": "4.1",
+              "title": "Evaluating Primary Sources: Provenance, Utility & Cross-Referencing (Paper 1)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-4-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-4-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-4-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-4-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-4-1"
+            },
+            {
+              "id": "al-hist-4-2",
+              "code": "4.2",
+              "title": "Historiographical Debates: The Holocaust & Cold War Interpretations (Paper 3)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-4-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-4-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-4-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-4-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-4-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "A-Level Paper 4 European Depth — Interwar Dictatorships (1919–1941)",
+          "subtopics": [
+            {
+              "id": "al-hist-5-1",
+              "code": "5.1",
+              "title": "Mussolini’s Fascist Italy & Hitler’s Nazi Consolidation of Power (1919–1939)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-5-1"
+            },
+            {
+              "id": "al-hist-5-2",
+              "code": "5.2",
+              "title": "Stalin’s USSR: Rise, Collectivisation, Five-Year Plans & The Great Terror (1924–1941)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-5-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "A-Level Paper 4 International Depth — The Cold War (1945–1991)",
+          "subtopics": [
+            {
+              "id": "al-hist-6-1",
+              "code": "6.1",
+              "title": "Origins & Globalisation of the Cold War: Europe, Korea & Cuba (1945–1962)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-6-1"
+            },
+            {
+              "id": "al-hist-6-2",
+              "code": "6.2",
+              "title": "Détente, Gorbachev’s Reforms & Collapse of the Soviet Bloc (1969–1991)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/lesson/al-hist-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/notes/al-hist-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/quiz/al-hist-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/flashcards/al-hist-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-history-cie/exam-practice/al-hist-6-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-level-sociology-cie",
+      "title": "Sociology",
+      "subtitle": "A-Level · CIE",
+      "qualification": "a-level",
+      "qualificationLabel": "A-Level",
+      "subjectSlug": "sociology",
+      "examBoard": "cie",
+      "examBoardLabel": "CIE",
+      "tier": "A-Level",
+      "specCode": "9699",
+      "availableBoards": [
+        "cie"
+      ],
+      "availableTiers": [
+        "A-Level",
+        "AS-Level"
+      ],
+      "topicCount": 6,
+      "subtopicCount": 14,
+      "pastPaperCount": 8,
+      "keyTermCount": 70,
+      "cheatSheetCount": 6,
+      "url": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie",
+      "markdownUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie.md",
+      "topics": [
+        {
+          "id": "topic-1",
+          "number": 1,
+          "title": "AS Paper 1 — Socialisation, Identity & Sociological Perspectives",
+          "subtopics": [
+            {
+              "id": "al-soc-1-1",
+              "code": "1.1",
+              "title": "Structural Theories: Functionalism, Marxism, Feminism & Interactionism",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-1-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-1-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-1-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-1-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-1-1"
+            },
+            {
+              "id": "al-soc-1-2",
+              "code": "1.2",
+              "title": "Primary & Secondary Socialisation, Nature vs Nurture & Social Control",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-1-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-1-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-1-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-1-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-1-2"
+            },
+            {
+              "id": "al-soc-1-3",
+              "code": "1.3",
+              "title": "Culture, Subcultures, Norms & Identity (Class, Gender, Ethnicity & Age)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-1-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-1-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-1-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-1-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-1-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-2",
+          "number": 2,
+          "title": "AS Paper 1 — Sociological Research Methods & Methodology",
+          "subtopics": [
+            {
+              "id": "al-soc-2-1",
+              "code": "2.1",
+              "title": "Positivism vs Interpretivism, Research Design & Sampling Methods",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-2-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-2-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-2-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-2-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-2-1"
+            },
+            {
+              "id": "al-soc-2-2",
+              "code": "2.2",
+              "title": "Quantitative & Qualitative Methods: Reliability, Validity, Ethics & Triangulation",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-2-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-2-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-2-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-2-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-2-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-3",
+          "number": 3,
+          "title": "AS Paper 2 — The Family: Theories, Diversity & Domestic Roles",
+          "subtopics": [
+            {
+              "id": "al-soc-3-1",
+              "code": "3.1",
+              "title": "Sociological Perspectives on the Family: Functionalist, Marxist, Feminist & New Right",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-3-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-3-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-3-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-3-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-3-1"
+            },
+            {
+              "id": "al-soc-3-2",
+              "code": "3.2",
+              "title": "Family Diversity, Demographic Change & Postmodern Family Life",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-3-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-3-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-3-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-3-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-3-2"
+            },
+            {
+              "id": "al-soc-3-3",
+              "code": "3.3",
+              "title": "Gender Roles, Conjugal Power, Domestic Labour & Social Construction of Childhood",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-3-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-3-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-3-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-3-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-3-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-4",
+          "number": 4,
+          "title": "A-Level Paper 3 — Education: Functions, Inequality & Subcultures",
+          "subtopics": [
+            {
+              "id": "al-soc-4-1",
+              "code": "4.1",
+              "title": "Sociological Theories of Education & State Educational Policy",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-4-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-4-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-4-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-4-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-4-1"
+            },
+            {
+              "id": "al-soc-4-2",
+              "code": "4.2",
+              "title": "Differential Educational Achievement: Class, Ethnicity, Gender & Labelling",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-4-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-4-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-4-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-4-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-4-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "A-Level Paper 4 — Globalisation, Development & Global Inequality",
+          "subtopics": [
+            {
+              "id": "al-soc-5-1",
+              "code": "5.1",
+              "title": "Globalisation, Cultural Imperialism, Hybridisation & Transnational Corporations",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-5-1"
+            },
+            {
+              "id": "al-soc-5-2",
+              "code": "5.2",
+              "title": "Theories of Global Development: Modernisation, Dependency & World Systems",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-5-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "A-Level Paper 4 — Media, Religion & Ideology in Contemporary Society",
+          "subtopics": [
+            {
+              "id": "al-soc-6-1",
+              "code": "6.1",
+              "title": "Media Ownership, Representation, Moral Panics & Audience Effects",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-6-1"
+            },
+            {
+              "id": "al-soc-6-2",
+              "code": "6.2",
+              "title": "Religion, Social Change, Secularisation & Postmodern Spirituality",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/lesson/al-soc-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/notes/al-soc-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/quiz/al-soc-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/flashcards/al-soc-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-sociology-cie/exam-practice/al-soc-6-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-level-english-literature-cie",
+      "title": "English Literature",
+      "subtitle": "A-Level · CIE",
+      "qualification": "a-level",
+      "qualificationLabel": "A-Level",
+      "subjectSlug": "english-literature",
+      "examBoard": "cie",
+      "examBoardLabel": "CIE",
+      "tier": "A-Level",
+      "specCode": "9695",
+      "availableBoards": [
+        "cie"
+      ],
+      "availableTiers": [
+        "A-Level",
+        "AS-Level"
+      ],
+      "topicCount": 6,
+      "subtopicCount": 14,
+      "pastPaperCount": 7,
+      "keyTermCount": 68,
+      "cheatSheetCount": 6,
+      "url": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie",
+      "markdownUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie.md",
+      "topics": [
+        {
+          "id": "topic-1",
+          "number": 1,
+          "title": "AS Paper 1 — Poetry: Form, Metre, Imagery & Close Reading",
+          "subtopics": [
+            {
+              "id": "al-lit-1-1",
+              "code": "1.1",
+              "title": "Poetic Form, Metre, Rhyme & Structural Architecture",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-1-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-1-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-1-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-1-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-1-1"
+            },
+            {
+              "id": "al-lit-1-2",
+              "code": "1.2",
+              "title": "Imagery, Metaphor, Persona & Sound Effects (Dickinson & Lyric Traditions)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-1-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-1-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-1-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-1-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-1-2"
+            },
+            {
+              "id": "al-lit-1-3",
+              "code": "1.3",
+              "title": "Unseen & Passage-Based Poetry Analysis: Close Reading Technique",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-1-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-1-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-1-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-1-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-1-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-2",
+          "number": 2,
+          "title": "AS Paper 1 & 2 — Prose Fiction: Narrative Voice, Modernism & Gothic",
+          "subtopics": [
+            {
+              "id": "al-lit-2-1",
+              "code": "2.1",
+              "title": "Narrative Perspective, Unreliable Narrators & Focalisation (The Great Gatsby)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-2-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-2-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-2-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-2-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-2-1"
+            },
+            {
+              "id": "al-lit-2-2",
+              "code": "2.2",
+              "title": "Symbolism, Time, Irony & The American Dream (Modernist Prose)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-2-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-2-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-2-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-2-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-2-2"
+            },
+            {
+              "id": "al-lit-2-3",
+              "code": "2.3",
+              "title": "Realism, Gothic Atmosphere & Social Critique (Jane Eyre & Frankenstein)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-2-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-2-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-2-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-2-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-2-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-3",
+          "number": 3,
+          "title": "AS Paper 2 & A-Level Paper 3 — Shakespearean Tragedy & Dramatic Craft",
+          "subtopics": [
+            {
+              "id": "al-lit-3-1",
+              "code": "3.1",
+              "title": "Shakespearean Tragedy, Soliloquy, Iambic Pentameter & Characterisation (Hamlet)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-3-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-3-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-3-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-3-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-3-1"
+            },
+            {
+              "id": "al-lit-3-2",
+              "code": "3.2",
+              "title": "Stagecraft, Gender, Power & Tragic Resolution (Hamlet & Macbeth)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-3-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-3-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-3-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-3-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-3-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-4",
+          "number": 4,
+          "title": "A-Level Paper 3 — Drama Beyond Shakespeare: Realism, Subtext & Political Theatre",
+          "subtopics": [
+            {
+              "id": "al-lit-4-1",
+              "code": "4.1",
+              "title": "Dramatic Structure, Subtext, Mise-en-Scène & Staging Choices",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-4-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-4-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-4-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-4-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-4-1"
+            },
+            {
+              "id": "al-lit-4-2",
+              "code": "4.2",
+              "title": "Modern & Postcolonial Drama: Power, Language & Audience Reception",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-4-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-4-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-4-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-4-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-4-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "A-Level Paper 4 — Pre- & Post-1900 Prose: Irony, Class & Modern Voice",
+          "subtopics": [
+            {
+              "id": "al-lit-5-1",
+              "code": "5.1",
+              "title": "Free Indirect Discourse, Irony & Social Class (Austen & 19th-Century Prose)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-5-1"
+            },
+            {
+              "id": "al-lit-5-2",
+              "code": "5.2",
+              "title": "Adolescent Voice, Alienation & Post-War Literary Modernity (Post-1900 Prose)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-5-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "A-Level Paper 3 & 4 — Literary Theory, Context & Essay Mastery (AO1–AO5)",
+          "subtopics": [
+            {
+              "id": "al-lit-6-1",
+              "code": "6.1",
+              "title": "Critical Lenses: Feminist, Marxist, Postcolonial & Psychoanalytic Readings",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-6-1"
+            },
+            {
+              "id": "al-lit-6-2",
+              "code": "6.2",
+              "title": "Mastering Cambridge 9695 Essays: Argument, Quotation Embedding & AO1–AO5 Balance",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/lesson/al-lit-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/notes/al-lit-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/quiz/al-lit-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/flashcards/al-lit-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-english-literature-cie/exam-practice/al-lit-6-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-level-religious-studies-cie",
+      "title": "Biblical Studies / RS",
+      "subtitle": "A-Level · CIE (9484 / 9011)",
+      "qualification": "a-level",
+      "qualificationLabel": "A-Level",
+      "subjectSlug": "religious-studies",
+      "examBoard": "cie",
+      "examBoardLabel": "CIE",
+      "tier": "A-Level",
+      "specCode": "9484",
+      "availableBoards": [
+        "cie"
+      ],
+      "availableTiers": [
+        "A-Level",
+        "AS-Level"
+      ],
+      "topicCount": 6,
+      "subtopicCount": 14,
+      "pastPaperCount": 5,
+      "keyTermCount": 68,
+      "cheatSheetCount": 6,
+      "url": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie",
+      "markdownUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie.md",
+      "topics": [
+        {
+          "id": "topic-1",
+          "number": 1,
+          "title": "AS Paper 1 — The Four Gospels: Synoptic Problem, Kingdom & Christology",
+          "subtopics": [
+            {
+              "id": "al-rs-1-1",
+              "code": "1.1",
+              "title": "The Synoptic Problem, Sources (Markan Priority & Q) & Redaction Criticism",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-1-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-1-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-1-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-1-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-1-1"
+            },
+            {
+              "id": "al-rs-1-2",
+              "code": "1.2",
+              "title": "Mark’s & Matthew’s Gospels: Messianic Secret, Parables, Miracles & Discipleship",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-1-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-1-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-1-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-1-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-1-2"
+            },
+            {
+              "id": "al-rs-1-3",
+              "code": "1.3",
+              "title": "Luke’s Social Inclusion & John’s High Christology (\"I Am\" Sayings & Signs)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-1-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-1-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-1-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-1-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-1-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-2",
+          "number": 2,
+          "title": "AS Paper 2 — Development of Christianity: Acts, Paul & The Early Church",
+          "subtopics": [
+            {
+              "id": "al-rs-2-1",
+              "code": "2.1",
+              "title": "Pentecost, The Jerusalem Church & Gentile Mission in the Book of Acts",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-2-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-2-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-2-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-2-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-2-1"
+            },
+            {
+              "id": "al-rs-2-2",
+              "code": "2.2",
+              "title": "Paul’s Epistles: Justification by Faith, Law vs Grace & Christian Community",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-2-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-2-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-2-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-2-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-2-2"
+            },
+            {
+              "id": "al-rs-2-3",
+              "code": "2.3",
+              "title": "Persecution, Imperial Rome, Constantine & Early Ecumenical Creeds",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-2-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-2-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-2-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-2-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-2-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-3",
+          "number": 3,
+          "title": "A-Level Paper 3 — Prophets of the Old Testament: Covenant & Social Justice",
+          "subtopics": [
+            {
+              "id": "al-rs-3-1",
+              "code": "3.1",
+              "title": "Nature of Biblical Prophecy: Covenant, Call Narratives & Isaiah",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-3-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-3-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-3-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-3-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-3-1"
+            },
+            {
+              "id": "al-rs-3-2",
+              "code": "3.2",
+              "title": "Amos, Hosea & Jeremiah: Social Justice, Idolatry, Exile & New Covenant",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-3-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-3-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-3-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-3-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-3-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-4",
+          "number": 4,
+          "title": "A-Level Paper 4 — Philosophy of Religion: Nature & Existence of God",
+          "subtopics": [
+            {
+              "id": "al-rs-4-1",
+              "code": "4.1",
+              "title": "Classical Attributes of God: Omnipotence, Omniscience, Eternity & Free Will",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-4-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-4-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-4-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-4-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-4-1"
+            },
+            {
+              "id": "al-rs-4-2",
+              "code": "4.2",
+              "title": "Cosmological & Teleological Arguments for the Existence of God (Aquinas, Paley, Hume)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-4-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-4-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-4-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-4-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-4-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "A-Level Paper 4 — Evil, Suffering, Science & Miracles",
+          "subtopics": [
+            {
+              "id": "al-rs-5-1",
+              "code": "5.1",
+              "title": "The Problem of Evil & Theodicies: Augustine, Irenaeus, Hick & Process Thought",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-5-1"
+            },
+            {
+              "id": "al-rs-5-2",
+              "code": "5.2",
+              "title": "Creation, Evolution, Science-Religion Dialogue & Miracles (Darwin, Polkinghorne, Hume)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-5-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "A-Level Paper 4 — Christian & Philosophical Ethics in the Modern World",
+          "subtopics": [
+            {
+              "id": "al-rs-6-1",
+              "code": "6.1",
+              "title": "Divine Command Theory, Natural Moral Law (Aquinas) & Situation Ethics (Fletcher)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-6-1"
+            },
+            {
+              "id": "al-rs-6-2",
+              "code": "6.2",
+              "title": "Utilitarianism, Kantian Deontology & Applied Bioethics, Euthanasia & War",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/lesson/al-rs-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/notes/al-rs-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/quiz/al-rs-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/flashcards/al-rs-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/a-level-religious-studies-cie/exam-practice/al-rs-6-2"
             }
           ]
         }
@@ -11020,11 +12892,11 @@
       "availableTiers": [
         "Core"
       ],
-      "topicCount": 4,
-      "subtopicCount": 6,
+      "topicCount": 6,
+      "subtopicCount": 14,
       "pastPaperCount": 10,
-      "keyTermCount": 24,
-      "cheatSheetCount": 4,
+      "keyTermCount": 50,
+      "cheatSheetCount": 6,
       "url": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core",
       "markdownUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core.md",
       "topics": [
@@ -11096,6 +12968,16 @@
               "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-3-1",
               "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-3-1",
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-3-1"
+            },
+            {
+              "id": "englang-3-2",
+              "code": "3.2",
+              "title": "Atmospheric Description: Sensory Zoom, Pathetic Fallacy & Pacing",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/lesson/englang-3-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/notes/englang-3-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-3-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-3-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-3-2"
             }
           ]
         },
@@ -11113,6 +12995,90 @@
               "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-4-1",
               "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-4-1",
               "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-4-1"
+            },
+            {
+              "id": "englang-4-2",
+              "code": "4.2",
+              "title": "Discursive & Persuasive Writing: Counter-Arguments, Ethos & Rhetoric",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/lesson/englang-4-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/notes/englang-4-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-4-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-4-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-4-2"
+            }
+          ]
+        },
+        {
+          "id": "topic-5",
+          "number": 5,
+          "title": "Paper 1 Mastery — Implicit Meaning, Extended Response & Text Comparison",
+          "subtopics": [
+            {
+              "id": "englang-5-1",
+              "code": "5.1",
+              "title": "Decoding Implicit Meaning, Tone & Bias in Non-Fiction (0500 Q1 & Q2)",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/lesson/englang-5-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/notes/englang-5-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-5-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-5-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-5-1"
+            },
+            {
+              "id": "englang-5-2",
+              "code": "5.2",
+              "title": "Paper 1 Question 3 Extended Response: Voice, Register & Bullet 3 Inference",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/lesson/englang-5-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/notes/englang-5-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-5-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-5-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-5-2"
+            },
+            {
+              "id": "englang-5-3",
+              "code": "5.3",
+              "title": "Synthesising & Evaluating Dual Passages: Perspectives & Paper 2 Q1",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/lesson/englang-5-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/notes/englang-5-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-5-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-5-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-5-3"
+            }
+          ]
+        },
+        {
+          "id": "topic-6",
+          "number": 6,
+          "title": "Paper 2 Craft — Genre Transformation, Narrative Voice & Technical Polish",
+          "subtopics": [
+            {
+              "id": "englang-6-1",
+              "code": "6.1",
+              "title": "Transforming Genres: Speeches, Articles, Journals & Formal Reports",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/lesson/englang-6-1",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/notes/englang-6-1",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-6-1",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-6-1",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-6-1"
+            },
+            {
+              "id": "englang-6-2",
+              "code": "6.2",
+              "title": "Narrative Perspective & Voice: First-Person vs Third-Person Crafting",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/lesson/englang-6-2",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/notes/englang-6-2",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-6-2",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-6-2",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-6-2"
+            },
+            {
+              "id": "englang-6-3",
+              "code": "6.3",
+              "title": "Sentence Variety, Punctuation Control & Final Proofreading Audit",
+              "lessonUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/lesson/englang-6-3",
+              "notesUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/notes/englang-6-3",
+              "quizUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/quiz/englang-6-3",
+              "flashcardsUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/flashcards/englang-6-3",
+              "examPracticeUrl": "https://initialtide.github.io/Cognify/course/gcse-english-language-cie-core/exam-practice/englang-6-3"
             }
           ]
         }

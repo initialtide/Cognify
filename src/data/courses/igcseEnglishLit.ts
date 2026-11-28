@@ -8,8 +8,17 @@ import {
   QuizQuestion,
   TopicDefinition,
 } from '../../types/curriculum';
+import {
+  IGCSE_LIT_EXTRA_CHEAT_SHEETS,
+  IGCSE_LIT_EXTRA_EXAMS,
+  IGCSE_LIT_EXTRA_FLASHCARDS,
+  IGCSE_LIT_EXTRA_KEY_TERMS,
+  IGCSE_LIT_EXTRA_NOTES,
+  IGCSE_LIT_EXTRA_QUIZZES,
+  IGCSE_LIT_EXTRA_TOPICS,
+} from './englishLit/igcseExtraUnits';
 
-export const IGCSE_ENGLISH_LIT_TOPICS: TopicDefinition[] = [
+const BASE_IGCSE_ENGLISH_LIT_TOPICS: TopicDefinition[] = [
   {
     number: 1,
     title: 'Poetry Analysis & Anthology',
@@ -100,7 +109,7 @@ export const IGCSE_ENGLISH_LIT_TOPICS: TopicDefinition[] = [
   },
 ];
 
-export const IGCSE_ENGLISH_LIT_NOTES: Record<string, NoteLesson> = {
+const BASE_IGCSE_ENGLISH_LIT_NOTES: Record<string, NoteLesson> = {
   'iglit-1-1': {
     subtopicId: 'iglit-1-1',
     subtopicCode: '1.1',
@@ -998,7 +1007,7 @@ export const IGCSE_ENGLISH_LIT_NOTES: Record<string, NoteLesson> = {
   },
 };
 
-export const IGCSE_ENGLISH_LIT_QUIZZES: QuizQuestion[] = [
+const BASE_IGCSE_ENGLISH_LIT_QUIZZES: QuizQuestion[] = [
   // 1.1 Poetic Form, Structure, Metre & Imagery
   {
     id: 'iglit-q-1-1-1',
@@ -1688,7 +1697,7 @@ export const IGCSE_ENGLISH_LIT_QUIZZES: QuizQuestion[] = [
   },
 ];
 
-export const IGCSE_ENGLISH_LIT_FLASHCARDS: FlashcardItem[] = [
+const BASE_IGCSE_ENGLISH_LIT_FLASHCARDS: FlashcardItem[] = [
   // 1.1
   { id: 'iglit-fc-1-1-1', subtopicId: 'iglit-1-1', front: 'What is a volta and where does it appear in a sonnet?', backBullets: ['A decisive turning point in mood, perspective, or argument.', 'Typically line 9 in a Petrarchan sonnet or line 13 (final couplet) in a Shakespearean sonnet.'] },
   { id: 'iglit-fc-1-1-2', subtopicId: 'iglit-1-1', front: 'Distinguish enjambment from caesura.', backBullets: ['Enjambment: sentence spills over a line break without punctuation (momentum/overflow).', 'Caesura: deliberate mid-line punctuation pause (hesitation, shock, or fracture).'] },
@@ -1746,7 +1755,7 @@ export const IGCSE_ENGLISH_LIT_FLASHCARDS: FlashcardItem[] = [
   { id: 'iglit-fc-4-2-5', subtopicId: 'iglit-4-2', front: 'Five sharp analytical verbs to replace "this shows"?', backBullets: ['Intensifies, undercuts, crystallises, unsettles, exposes, juxtaposes.'] },
 ];
 
-export const IGCSE_ENGLISH_LIT_CHEAT_SHEETS: CheatSheetItem[] = [
+const BASE_IGCSE_ENGLISH_LIT_CHEAT_SHEETS: CheatSheetItem[] = [
   {
     id: 'iglit-cs-1',
     slug: 'topic-1-poetry-analysis-anthology',
@@ -1857,7 +1866,7 @@ export const IGCSE_ENGLISH_LIT_CHEAT_SHEETS: CheatSheetItem[] = [
   },
 ];
 
-export const IGCSE_ENGLISH_LIT_EXAM_PRACTICE: ExamQuestionItem[] = [
+const BASE_IGCSE_ENGLISH_LIT_EXAM_PRACTICE: ExamQuestionItem[] = [
   {
     id: 'iglit-ex-1-1',
     subtopicId: 'iglit-1-1',
@@ -2346,7 +2355,7 @@ export const IGCSE_ENGLISH_LIT_EXAM_PRACTICE: ExamQuestionItem[] = [
 
 export const IGCSE_ENGLISH_LIT_PAST_PAPERS: PastPaperDoc[] = [];
 
-export const IGCSE_ENGLISH_LIT_KEY_TERMS: KeyTermEntry[] = [
+const BASE_IGCSE_ENGLISH_LIT_KEY_TERMS: KeyTermEntry[] = [
   { id: 'iglit-kt-1', term: 'Volta', definition: 'A decisive shift in tone, perspective, or argument within a poem, classically in a sonnet.', topicNumber: 1, subtopicId: 'iglit-1-1', subtopicCode: '1.1' },
   { id: 'iglit-kt-2', term: 'Enjambment', definition: 'Continuation of a sentence past a line break without punctuation to build momentum or emotional overflow.', topicNumber: 1, subtopicId: 'iglit-1-1', subtopicCode: '1.1' },
   { id: 'iglit-kt-3', term: 'Caesura', definition: 'A deliberate pause inside a poetic line created by punctuation that fractures rhythm or highlights shock.', topicNumber: 1, subtopicId: 'iglit-1-1', subtopicCode: '1.1' },
@@ -2366,4 +2375,39 @@ export const IGCSE_ENGLISH_LIT_KEY_TERMS: KeyTermEntry[] = [
   { id: 'iglit-kt-17', term: 'Tonal Shift', definition: 'A purposeful change in emotional stance or attitude across a poem or extract.', topicNumber: 4, subtopicId: 'iglit-4-1', subtopicCode: '4.1' },
   { id: 'iglit-kt-18', term: 'Focalisation', definition: 'Filtering third-person prose narration through one specific character’s senses, biases, and emotions.', topicNumber: 4, subtopicId: 'iglit-4-2', subtopicCode: '4.2' },
   { id: 'iglit-kt-19', term: 'Parataxis', definition: 'Placing short, clipped clauses side by side without subordination for stark immediacy or restraint.', topicNumber: 4, subtopicId: 'iglit-4-2', subtopicCode: '4.2' },
+];
+
+export const IGCSE_ENGLISH_LIT_TOPICS: TopicDefinition[] = [
+  ...BASE_IGCSE_ENGLISH_LIT_TOPICS,
+  ...IGCSE_LIT_EXTRA_TOPICS,
+];
+
+export const IGCSE_ENGLISH_LIT_NOTES: Record<string, NoteLesson> = {
+  ...BASE_IGCSE_ENGLISH_LIT_NOTES,
+  ...IGCSE_LIT_EXTRA_NOTES,
+};
+
+export const IGCSE_ENGLISH_LIT_QUIZZES: QuizQuestion[] = [
+  ...BASE_IGCSE_ENGLISH_LIT_QUIZZES,
+  ...IGCSE_LIT_EXTRA_QUIZZES,
+];
+
+export const IGCSE_ENGLISH_LIT_FLASHCARDS: FlashcardItem[] = [
+  ...BASE_IGCSE_ENGLISH_LIT_FLASHCARDS,
+  ...IGCSE_LIT_EXTRA_FLASHCARDS,
+];
+
+export const IGCSE_ENGLISH_LIT_CHEAT_SHEETS: CheatSheetItem[] = [
+  ...BASE_IGCSE_ENGLISH_LIT_CHEAT_SHEETS,
+  ...IGCSE_LIT_EXTRA_CHEAT_SHEETS,
+];
+
+export const IGCSE_ENGLISH_LIT_EXAM_PRACTICE: ExamQuestionItem[] = [
+  ...BASE_IGCSE_ENGLISH_LIT_EXAM_PRACTICE,
+  ...IGCSE_LIT_EXTRA_EXAMS,
+];
+
+export const IGCSE_ENGLISH_LIT_KEY_TERMS: KeyTermEntry[] = [
+  ...BASE_IGCSE_ENGLISH_LIT_KEY_TERMS,
+  ...IGCSE_LIT_EXTRA_KEY_TERMS,
 ];

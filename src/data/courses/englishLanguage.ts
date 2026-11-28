@@ -8,6 +8,17 @@ import {
   QuizQuestion,
   TopicDefinition,
 } from '../../types/curriculum';
+import {
+  IGCSE_ENGLANG_EXTRA_CHEAT_SHEETS,
+  IGCSE_ENGLANG_EXTRA_EXAMS,
+  IGCSE_ENGLANG_EXTRA_FLASHCARDS,
+  IGCSE_ENGLANG_EXTRA_KEY_TERMS,
+  IGCSE_ENGLANG_EXTRA_NOTES,
+  IGCSE_ENGLANG_EXTRA_QUIZZES,
+  IGCSE_ENGLANG_EXTRA_T3_SUBTOPIC_DEF,
+  IGCSE_ENGLANG_EXTRA_T4_SUBTOPIC_DEF,
+  IGCSE_ENGLANG_EXTRA_TOPICS,
+} from './englishLang/igcseExtraUnits';
 
 export const ENGLISH_LANGUAGE_TOPICS: TopicDefinition[] = [
   {
@@ -31,6 +42,7 @@ export const ENGLISH_LANGUAGE_TOPICS: TopicDefinition[] = [
     title: 'Narrative & Descriptive Composition',
     subtopics: [
       { id: 'englang-3-1', code: '3.1', slug: '3.1-descriptive-narrative-composition-craft', title: 'Descriptive & Narrative Composition: Show Don’t Tell, Structure & Voice', readingMinutes: 10, hasDeepContent: true },
+      IGCSE_ENGLANG_EXTRA_T3_SUBTOPIC_DEF,
     ],
   },
   {
@@ -38,8 +50,10 @@ export const ENGLISH_LANGUAGE_TOPICS: TopicDefinition[] = [
     title: 'Argumentative Writing & Technical Accuracy',
     subtopics: [
       { id: 'englang-4-1', code: '4.1', slug: '4.1-persuasive-rhetoric-spag-punctuation', title: 'Persuasive & Discursive Rhetoric + Grammar & Punctuation Precision', readingMinutes: 10, hasDeepContent: true },
+      IGCSE_ENGLANG_EXTRA_T4_SUBTOPIC_DEF,
     ],
   },
+  ...IGCSE_ENGLANG_EXTRA_TOPICS,
 ];
 
 export const ENGLISH_LANGUAGE_NOTES: Record<string, NoteLesson> = {
@@ -675,6 +689,7 @@ export const ENGLISH_LANGUAGE_NOTES: Record<string, NoteLesson> = {
       'Punctuate dialogue cleanly and proofread apostrophes, homophones, and TiPToP paragraphing',
     ],
   },
+  ...IGCSE_ENGLANG_EXTRA_NOTES,
 };
 
 export const ENGLISH_LANGUAGE_QUIZZES: QuizQuestion[] = [
@@ -719,6 +734,7 @@ export const ENGLISH_LANGUAGE_QUIZZES: QuizQuestion[] = [
   { id: 'englang-q-4-1-3', subtopicId: 'englang-4-1', type: 'fill-blank', marks: 2, prompt: 'Complete the grammar and rhetoric rules:', segments: ['Affect is usually a ', ' while effect is usually a noun, and acknowledging then refuting an opposing view is a ', '.'], wordBank: ['verb', 'counterargument', 'pronoun', 'simile'], answers: ['verb', 'counterargument'], explanation: 'RAVEN: Affect = Verb, Effect = Noun; counterarguments build persuasive maturity.' },
   { id: 'englang-q-4-1-4', subtopicId: 'englang-4-1', type: 'mcq', marks: 1, prompt: '"We must act for our oceans; we must act for our forests; we must act for our future." Which two devices are combined here?', options: ['Simile and oxymoron', 'Anaphora and tricolon (rule of three)', 'Pathetic fallacy and dialogue', 'Comma splice and slang'], correctIndex: 1, explanation: 'Repeated opening ("We must act for our...") = anaphora; 3 parallel clauses = tricolon.' },
   { id: 'englang-q-4-1-5', subtopicId: 'englang-4-1', type: 'mcq', marks: 1, prompt: 'What does TiPToP remind you to do in every extended piece of writing?', options: ['Start a new paragraph for every shift in Time, Place, Topic, or Person speaking', 'Use three metaphors per sentence', 'Write only in present tense', 'Add bullet points to essays'], correctIndex: 0, explanation: 'TiPToP ensures clear, purposeful paragraphing throughout your writing.' },
+  ...IGCSE_ENGLANG_EXTRA_QUIZZES,
 ];
 
 export const ENGLISH_LANGUAGE_FLASHCARDS: FlashcardItem[] = [
@@ -758,6 +774,7 @@ export const ENGLISH_LANGUAGE_FLASHCARDS: FlashcardItem[] = [
   { id: 'englang-fc-4-1-3', subtopicId: 'englang-4-1', front: 'When is a semicolon grammatically valid?', backBullets: ['When BOTH sides could stand alone as complete, closely related sentences.'] },
   { id: 'englang-fc-4-1-4', subtopicId: 'englang-4-1', front: 'Difference between "its" and "it’s", and "affect" vs "effect"?', backBullets: ['its = possessive; it’s = it is/has. Affect = Verb; Effect = Noun (RAVEN).'] },
   { id: 'englang-fc-4-1-5', subtopicId: 'englang-4-1', front: 'Three rules for punctuating direct speech?', backBullets: ['New speaker = new line; punctuation goes INSIDE closing speech marks; lowercase tag after comma/question mark.'] },
+  ...IGCSE_ENGLANG_EXTRA_FLASHCARDS,
 ];
 
 export const ENGLISH_LANGUAGE_CHEAT_SHEETS: CheatSheetItem[] = [
@@ -765,6 +782,7 @@ export const ENGLISH_LANGUAGE_CHEAT_SHEETS: CheatSheetItem[] = [
   { id: 'englang-cs-2', slug: 'topic-2-summary-directed', title: '2. Summary & Directed Writing Cheat Sheet', topicNumber: 2, topicName: 'Summary & Directed Writing', summary: '120-word summaries, VARPF, 3-bullet parity & text formats.', accentColor: '#E11D48', sections: [{ heading: 'Exam Checklists', points: ['Summary: 12–15 points, continuous prose, ≤120 words, zero intro/quotes/opinion', 'Directed Writing: VARPF + equal coverage of all 3 bullets (develop Bullet 3!)', 'Dear Sir/Madam → Yours faithfully | Dear Name → Yours sincerely'] }] },
   { id: 'englang-cs-3', slug: 'topic-3-composition', title: '3. Descriptive & Narrative Composition Cheat Sheet', topicNumber: 3, topicName: 'Narrative & Descriptive Composition', summary: 'Camera-zoom description, tight narrative scope, show-don’t-tell & motifs.', accentColor: '#E11D48', sections: [{ heading: 'Craft Essentials', points: ['Descriptive: wide panorama → 3–4 close zooms → mood/light shift → cyclical close', 'Narrative: 1 short turning point, 1–2 characters, in medias res, no "it was a dream"', 'Precision verbs beat adjective overload'] }] },
   { id: 'englang-cs-4', slug: 'topic-4-rhetoric-spag', title: '4. Rhetoric & Technical Accuracy Cheat Sheet', topicNumber: 4, topicName: 'Argumentative Writing & Technical Accuracy', summary: 'Ethos/pathos/logos, counterarguments, semicolons & SPaG.', accentColor: '#E11D48', sections: [{ heading: 'Accuracy Rules', points: ['Never comma-splice: use full stop, semicolon (two complete clauses), or conjunction', 'TiPToP paragraphs; RAVEN (Affect Verb, Effect Noun); its (possessive) vs it’s (it is)', 'New speaker = new line; punctuation INSIDE speech marks'] }] },
+  ...IGCSE_ENGLANG_EXTRA_CHEAT_SHEETS,
 ];
 
 export const ENGLISH_LANGUAGE_EXAM_PRACTICE: ExamQuestionItem[] = [
@@ -786,6 +804,7 @@ export const ENGLISH_LANGUAGE_EXAM_PRACTICE: ExamQuestionItem[] = [
   { id: 'englang-ex-4-1', subtopicId: 'englang-4-1', number: 6, stimulus: '[Cambridge IGCSE 0500 Paper 2 Accuracy Style] Draft sentence: "Public libraries are vital for teenagers, they offer quiet study spaces, free books, and community support, its foolish to close them."', parts: [
     { id: 'p1', label: '(a)', prompt: 'Rewrite the sentence fixing EVERY comma splice and apostrophe error using at least one colon or semicolon.', kind: 'short-answer', marks: 3, rubric: { maxMarks: 3, modelAnswer: 'Public libraries are vital for teenagers: they offer quiet study spaces, free books, and community support; it’s foolish to close them.', markPoints: [{ id: 'mp1', markDescription: 'Rewrites clause cleanly with colon/semicolon (teenagers / offer)', requiredKeywordGroups: [['teenagers', 'colon', 'semicolon'], ['offer', 'study']] }, { id: 'mp2', markDescription: 'Fixes second comma splice before it’s', requiredKeywordGroups: [['support'], ['foolish', 'close']] }, { id: 'mp3', markDescription: 'Corrects "its" to "it’s" (or "it is")', requiredKeywordGroups: [['it’s', 'it\'s', 'it is']] }] } },
   ] },
+  ...IGCSE_ENGLANG_EXTRA_EXAMS,
 ];
 
 export const ENGLISH_LANGUAGE_PAST_PAPERS: PastPaperDoc[] = [
@@ -812,4 +831,5 @@ export const ENGLISH_LANGUAGE_KEY_TERMS: KeyTermEntry[] = [
   { id: 'englang-kt-12', term: 'Anaphora', definition: 'Repeating the opening words of successive clauses for rhetorical rhythm and emphasis.', topicNumber: 4, subtopicId: 'englang-4-1', subtopicCode: '4.1' },
   { id: 'englang-kt-13', term: 'Counterargument', definition: 'Conceding and then refuting an opposing viewpoint to strengthen persuasive authority.', topicNumber: 4, subtopicId: 'englang-4-1', subtopicCode: '4.1' },
   { id: 'englang-kt-14', term: 'Comma Splice', definition: 'Grammatical error of joining two complete independent clauses with only a comma.', topicNumber: 4, subtopicId: 'englang-4-1', subtopicCode: '4.1' },
+  ...IGCSE_ENGLANG_EXTRA_KEY_TERMS,
 ];

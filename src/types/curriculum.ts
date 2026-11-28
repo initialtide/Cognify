@@ -84,7 +84,19 @@ export type DiagramKind =
   | 'sorting-searching-trace'
   | 'adt-structures'
   | 'database-normalisation-erd'
-  | 'compiler-pipeline-os';
+  | 'compiler-pipeline-os'
+  | 'argand-complex-plane'
+  | 'matrix-transformation-2d'
+  | 'normal-distribution-bell'
+  | 'titration-ph-curve'
+  | 'organic-reaction-pathway'
+  | 'hydrological-drainage-basin'
+  | 'coastal-landforms-processes'
+  | 'historical-source-provenance'
+  | 'sociological-perspectives-grid'
+  | 'narrative-dramatic-arc'
+  | 'language-tense-timeline'
+  | 'ethical-philosophical-framework';
 
 export interface GlossaryPill {
   term: string;

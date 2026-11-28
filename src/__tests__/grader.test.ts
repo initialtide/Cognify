@@ -86,4 +86,25 @@ describe('gradeShortAnswerLocal', () => {
     const wrongSign = gradeShortAnswerLocal('YED = +1.5; current account = +$18bn; volume = 48,000', econRubric);
     expect(wrongSign.earnedMarks).toBe(1);
   });
+
+  it('normalizes Unicode subscripts, superscripts, fractions, and Greek math symbols cleanly', () => {
+    const stemRubric: MarkSchemeRubric = {
+      maxMarks: 4,
+      modelAnswer: 'CO₂ reacts with H₂O; area = ½ × π × r² with angle θ.',
+      markPoints: [
+        { id: 'mp1', markDescription: 'Mentions CO2', requiredKeywordGroups: [['CO2', 'CO₂']] },
+        { id: 'mp2', markDescription: 'Mentions 1/2', requiredKeywordGroups: [['1/2', '½']] },
+        { id: 'mp3', markDescription: 'Mentions pi', requiredKeywordGroups: [['pi', 'π']] },
+        { id: 'mp4', markDescription: 'Mentions r2 and theta', requiredKeywordGroups: [['r2', 'r²'], ['theta', 'θ']] },
+      ],
+    };
+
+    const asciiStudent = gradeShortAnswerLocal('CO2 gives 1/2 * pi * r2 at angle theta', stemRubric);
+    expect(asciiStudent.earnedMarks).toBe(4);
+    expect(asciiStudent.missedPoints).toHaveLength(0);
+
+    const unicodeStudent = gradeShortAnswerLocal('CO₂ gives ½ × π × r² at angle θ', stemRubric);
+    expect(unicodeStudent.earnedMarks).toBe(4);
+    expect(unicodeStudent.missedPoints).toHaveLength(0);
+  });
 });

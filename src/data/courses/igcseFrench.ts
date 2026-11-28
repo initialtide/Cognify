@@ -8,8 +8,17 @@ import {
   QuizQuestion,
   TopicDefinition,
 } from '../../types/curriculum';
+import {
+  IGCSE_FRENCH_EXTRA_CHEAT_SHEETS,
+  IGCSE_FRENCH_EXTRA_EXAMS,
+  IGCSE_FRENCH_EXTRA_FLASHCARDS,
+  IGCSE_FRENCH_EXTRA_KEY_TERMS,
+  IGCSE_FRENCH_EXTRA_NOTES,
+  IGCSE_FRENCH_EXTRA_QUIZZES,
+  IGCSE_FRENCH_EXTRA_TOPICS,
+} from './languages/igcseFrenchExtraUnits';
 
-export const IGCSE_FRENCH_TOPICS: TopicDefinition[] = [
+const BASE_IGCSE_FRENCH_TOPICS: TopicDefinition[] = [
   {
     number: 1,
     title: 'Everyday Activities & School',
@@ -100,7 +109,7 @@ export const IGCSE_FRENCH_TOPICS: TopicDefinition[] = [
   },
 ];
 
-export const IGCSE_FRENCH_NOTES: Record<string, NoteLesson> = {
+const BASE_IGCSE_FRENCH_NOTES: Record<string, NoteLesson> = {
   'igfr-1-1': {
     subtopicId: 'igfr-1-1',
     subtopicCode: '1.1',
@@ -994,7 +1003,7 @@ export const IGCSE_FRENCH_NOTES: Record<string, NoteLesson> = {
   },
 };
 
-export const IGCSE_FRENCH_QUIZZES: QuizQuestion[] = [
+const BASE_IGCSE_FRENCH_QUIZZES: QuizQuestion[] = [
   // 1.1 (5)
   {
     id: 'igfr-q-1-1-1',
@@ -1526,7 +1535,7 @@ export const IGCSE_FRENCH_QUIZZES: QuizQuestion[] = [
   },
 ];
 
-export const IGCSE_FRENCH_FLASHCARDS: FlashcardItem[] = [
+const BASE_IGCSE_FRENCH_FLASHCARDS: FlashcardItem[] = [
   // 1.1
   { id: 'igfr-fc-1-1-1', subtopicId: 'igfr-1-1', front: 'Conjugate "se lever" (to get up) in present tense & passé composé (je).', backBullets: ['Present: je me lève (tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent).', 'Passé composé: je me suis levé(e) (ALWAYS être!).'] },
   { id: 'igfr-fc-1-1-2', subtopicId: 'igfr-1-1', front: 'How do you say 7:15, 7:30, and 7:45 in French?', backBullets: ['7:15 = sept heures et quart.', '7:30 = sept heures et demie.', '7:45 = huit heures moins le quart.'] },
@@ -1584,7 +1593,7 @@ export const IGCSE_FRENCH_FLASHCARDS: FlashcardItem[] = [
   { id: 'igfr-fc-4-2-5', subtopicId: 'igfr-4-2', front: 'Give 3 high-band French idioms/structures to include in Q3 writing.', backBullets: ['avoir hâte de + inf (look forward to), après avoir + pp (after having done), bien que ce soit... (although it is...).'] },
 ];
 
-export const IGCSE_FRENCH_CHEAT_SHEETS: CheatSheetItem[] = [
+const BASE_IGCSE_FRENCH_CHEAT_SHEETS: CheatSheetItem[] = [
   {
     id: 'igfr-cs-1',
     slug: 'topic-1-everyday-food-school',
@@ -1696,7 +1705,7 @@ export const IGCSE_FRENCH_CHEAT_SHEETS: CheatSheetItem[] = [
   },
 ];
 
-export const IGCSE_FRENCH_EXAM_PRACTICE: ExamQuestionItem[] = [
+const BASE_IGCSE_FRENCH_EXAM_PRACTICE: ExamQuestionItem[] = [
   {
     id: 'igfr-ex-1-1',
     subtopicId: 'igfr-1-1',
@@ -2008,7 +2017,7 @@ export const IGCSE_FRENCH_EXAM_PRACTICE: ExamQuestionItem[] = [
 
 export const IGCSE_FRENCH_PAST_PAPERS: PastPaperDoc[] = [];
 
-export const IGCSE_FRENCH_KEY_TERMS: KeyTermEntry[] = [
+const BASE_IGCSE_FRENCH_KEY_TERMS: KeyTermEntry[] = [
   { id: 'igfr-kt-1', term: 'Verbe pronominal', definition: 'Reflexive verb (se réveiller, se lever) requiring me/te/se/nous/vous/se and taking être in the passé composé.', topicNumber: 1, subtopicId: 'igfr-1-1', subtopicCode: '1.1' },
   { id: 'igfr-kt-2', term: 'Les tâches ménagères', definition: 'Household chores such as faire la vaisselle, ranger ma chambre, and passer l’aspirateur.', topicNumber: 1, subtopicId: 'igfr-1-1', subtopicCode: '1.1' },
   { id: 'igfr-kt-3', term: 'Article partitif', definition: 'du / de la / de l’ / des ("some"), shrinking to plain de / d’ after negatives and quantities.', topicNumber: 1, subtopicId: 'igfr-1-2', subtopicCode: '1.2' },
@@ -2025,4 +2034,39 @@ export const IGCSE_FRENCH_KEY_TERMS: KeyTermEntry[] = [
   { id: 'igfr-kt-14', term: 'Si + imparfait → conditionnel', definition: 'Hypothetical conditional sentence structure ("If X were..., Y would...").', topicNumber: 4, subtopicId: 'igfr-4-1', subtopicCode: '4.1' },
   { id: 'igfr-kt-15', term: 'Faux ami', definition: 'French word resembling an English word with a different true meaning (e.g. actuellement = currently).', topicNumber: 4, subtopicId: 'igfr-4-2', subtopicCode: '4.2' },
   { id: 'igfr-kt-16', term: 'Avoir hâte de', definition: 'High-grade idiom meaning "to look forward eagerly to" (+ infinitive).', topicNumber: 4, subtopicId: 'igfr-4-2', subtopicCode: '4.2' },
+];
+
+export const IGCSE_FRENCH_TOPICS: TopicDefinition[] = [
+  ...BASE_IGCSE_FRENCH_TOPICS,
+  ...IGCSE_FRENCH_EXTRA_TOPICS,
+];
+
+export const IGCSE_FRENCH_NOTES: Record<string, NoteLesson> = {
+  ...BASE_IGCSE_FRENCH_NOTES,
+  ...IGCSE_FRENCH_EXTRA_NOTES,
+};
+
+export const IGCSE_FRENCH_QUIZZES: QuizQuestion[] = [
+  ...BASE_IGCSE_FRENCH_QUIZZES,
+  ...IGCSE_FRENCH_EXTRA_QUIZZES,
+];
+
+export const IGCSE_FRENCH_FLASHCARDS: FlashcardItem[] = [
+  ...BASE_IGCSE_FRENCH_FLASHCARDS,
+  ...IGCSE_FRENCH_EXTRA_FLASHCARDS,
+];
+
+export const IGCSE_FRENCH_CHEAT_SHEETS: CheatSheetItem[] = [
+  ...BASE_IGCSE_FRENCH_CHEAT_SHEETS,
+  ...IGCSE_FRENCH_EXTRA_CHEAT_SHEETS,
+];
+
+export const IGCSE_FRENCH_EXAM_PRACTICE: ExamQuestionItem[] = [
+  ...BASE_IGCSE_FRENCH_EXAM_PRACTICE,
+  ...IGCSE_FRENCH_EXTRA_EXAMS,
+];
+
+export const IGCSE_FRENCH_KEY_TERMS: KeyTermEntry[] = [
+  ...BASE_IGCSE_FRENCH_KEY_TERMS,
+  ...IGCSE_FRENCH_EXTRA_KEY_TERMS,
 ];

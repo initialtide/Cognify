@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Check, ChevronRight, Plus } from 'lucide-react';
-import { ALL_COURSES, getCourseById, QUALIFICATIONS } from '../../data/catalog';
+import { ALL_COURSES, getBoardsForQualification, getCourseById, QUALIFICATIONS } from '../../data/catalog';
 import { useApp } from '../../store/AppContext';
 import { CourseDefinition, QualificationId } from '../../types/curriculum';
 import { SubjectIcon } from '../artwork/SubjectIcons';
@@ -44,10 +44,11 @@ export const ManageCoursesModal: React.FC<{ open: boolean; onClose: () => void }
       }
     }
     for (const c of ALL_COURSES) {
-      if (c.qualification === drillQual && !seenDrill.has(c.id)) {
-        seenDrill.add(c.id);
-        merged.push(c);
-      }
+      if (c.qualification !== drillQual || seenDrill.has(c.id)) continue;
+      const allowedBoards = getBoardsForQualification(c.qualification, c.subjectSlug);
+      if (!allowedBoards.some((b) => b.id === c.board)) continue;
+      seenDrill.add(c.id);
+      merged.push(c);
     }
     return merged;
   })();

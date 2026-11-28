@@ -12,11 +12,23 @@ export interface GradeResult {
   usedAi: boolean;
 }
 
+const UNICODE_SUB_SUPER_MAP: Record<string, string> = {
+  '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+  '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+  '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+  '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+  '⁺': '+', '⁻': '-', '−': '-', '–': '-', '—': '-',
+  '½': '1/2', '⅓': '1/3', '¼': '1/4', '¾': '3/4',
+  'π': 'pi', 'Π': 'pi', 'θ': 'theta', 'Θ': 'theta',
+  'λ': 'lambda', 'ω': 'omega', 'Ω': 'ohm', 'Δ': 'delta',
+};
+
 function normalizeText(raw: string): string {
   return raw
+    .replace(/[₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻−–—½⅓¼¾πΠθΘλωΩΔ]/g, (ch) => UNICODE_SUB_SUPER_MAP[ch] ?? ch)
     .toLowerCase()
     .replace(/['’`]/g, '')
-    .replace(/[^a-z0-9.×xμµ\s/-]/g, ' ')
+    .replace(/[^a-z0-9.×xμµ\s/+=-]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

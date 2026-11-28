@@ -1,6 +1,6 @@
 # IGCSE Spanish (CIE, Core) — Cognify Revision Course
 
-> Free IGCSE Spanish (CIE, Core) revision course on Cognify with 4 topics, 8 subtopics, interactive video lessons, structured revision notes, quizzes, flashcards, exam-style practice, and 9 past papers.
+> Free IGCSE Spanish (CIE, Core) revision course on Cognify with 6 topics, 14 subtopics, interactive video lessons, structured revision notes, quizzes, flashcards, exam-style practice, and 9 past papers.
 
 **Course URL:** https://initialtide.github.io/Cognify/course/igcse-spanish-cie
 **Qualification:** IGCSE
@@ -24,6 +24,16 @@
 ### 4. High-Grade Structures & Exam Mastery
 - **4.1 Complex Opinions, Connectives & Subjunctive Triggers** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-4-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-4-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-4-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-4-1))
 - **4.2 Paper 2 Reading, Paper 4 Writing & Speaking Role-Play** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-4-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-4-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-4-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-4-2))
+
+### 5. Advanced Tenses, Hispanic Culture & Idiomatic Fluency (CIE 0530 Mastery)
+- **5.1 The Complete Spanish Tense Timeline: Pluperfect, Future, Conditional & Subjunctive** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-5-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-5-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-5-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-5-1))
+- **5.2 Nuanced Connectors (*ya/todavía no*, *sino vs pero*, *porque/por qué*) & *Pasar*** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-5-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-5-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-5-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-5-2))
+- **5.3 Hispanic World, Festivals, Careers & Global Challenges (Areas D & E)** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-5-3) · [Notes](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-5-3) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-5-3) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-5-3))
+
+### 6. Papers 1–4 Exam Mastery: Listening, Reading, Speaking & Extended Writing
+- **6.1 Paper 1 Listening Distractors & Paper 2 Reading Synonym Strategies** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-6-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-6-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-6-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-6-1))
+- **6.2 Paper 3 Speaking Mastery: Role-Play (*Usted/Tú*) & Topic Conversations** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-6-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-6-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-6-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-6-2))
+- **6.3 Paper 4 Extended Writing: Structuring 140-Word Emails, Blogs & Proofreading** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/lesson/iges-6-3) · [Notes](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/notes/iges-6-3) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/quiz/iges-6-3) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-spanish-cie/flashcards/iges-6-3))
 
 ## Related Links
 

@@ -7,25 +7,22 @@
 | Metric | Current | Target |
 | --- | --- | --- |
 | **Overall Learning Depth Score** | **100 / 100** | 95+ / 100 |
-| **Active Deep Courses Audited** | 26 | 31+ |
-| **Total Subtopic Lessons** | 390 | Growing |
+| **Active Deep Courses Audited** | 32 | 31+ |
+| **Total Subtopic Lessons** | 512 | Growing |
 | **IGCSE Unlocked Subjects** | 13 / 13 (0 stubs) | 13 / 13 |
-| **A-Level Unlocked Subjects** | 8 / 14 (0 stubs) | 14 / 14 |
+| **A-Level Unlocked Subjects** | 14 / 14 (0 stubs) | 14 / 14 |
 | **Explicit Authored Quizzes / Subtopic** | 5 | 5.0+ |
 | **Explicit Authored Flashcards / Subtopic** | 5 | 5.0+ |
 | **Explicit Authored Exam Practice / Subtopic** | 1 | 1.0+ |
 | **Explicit Authored Cheat Sheets / Topic** | 1 | 1.0 |
 | **Baked `-extra-` / Template Items** | 0 | 0 |
 | **Runtime `-syn-` Fallback Items** | 0 | 0 |
-| **Gradable Short-Answer MarkPoints** | **100%** (2349 / 2349, 0 ungradable) | 100% |
+| **Gradable Short-Answer MarkPoints** | **100%** (2913 / 2913, 0 ungradable) | 100% |
 
 ## Top Next Learning Upgrades (Auto-Prioritized)
 
 | Priority | Category | Target | Why It Improves Learning |
 | --- | --- | --- | --- |
-| **P3** | Add Roadmap Subject | A-Level further-maths | Planned in PLAN.md Phase 4 (target: 14 unlocked A-Level subjects). |
-| **P3** | Add Roadmap Subject | A-Level geography | Planned in PLAN.md Phase 4 (target: 14 unlocked A-Level subjects). |
-| **P3** | Add Roadmap Subject | A-Level history | Planned in PLAN.md Phase 4 (target: 14 unlocked A-Level subjects). |
 
 ## Course Pedagogical Depth Breakdown
 
@@ -33,12 +30,18 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `a-level-biology-aqa` | 16 | **100/100** | 100% | 100% | 100% | 100% | 6 |
 | `a-level-business-aqa` | 16 | **100/100** | 100% | 100% | 100% | 100% | 4 |
-| `a-level-chemistry-aqa` | 16 | **100/100** | 100% | 100% | 100% | 100% | 4 |
+| `a-level-chemistry-aqa` | 16 | **100/100** | 100% | 100% | 100% | 100% | 6 |
 | `a-level-computer-science-cie` | 20 | **100/100** | 100% | 100% | 100% | 100% | 7 |
 | `a-level-economics-aqa` | 16 | **100/100** | 100% | 100% | 100% | 100% | 8 |
-| `a-level-maths-cie` | 15 | **100/100** | 100% | 100% | 100% | 100% | 2 |
+| `a-level-english-literature-cie` | 14 | **100/100** | 100% | 100% | 100% | 100% | 2 |
+| `a-level-further-maths-cie` | 14 | **100/100** | 100% | 100% | 100% | 100% | 6 |
+| `a-level-geography-cie` | 14 | **100/100** | 100% | 100% | 100% | 100% | 3 |
+| `a-level-history-cie` | 14 | **100/100** | 100% | 100% | 100% | 100% | 2 |
+| `a-level-maths-cie` | 15 | **100/100** | 100% | 100% | 100% | 100% | 5 |
 | `a-level-physics-aqa` | 16 | **100/100** | 100% | 100% | 100% | 100% | 4 |
 | `a-level-psychology-aqa` | 18 | **100/100** | 100% | 100% | 100% | 100% | 3 |
+| `a-level-religious-studies-cie` | 14 | **100/100** | 100% | 100% | 100% | 100% | 2 |
+| `a-level-sociology-cie` | 14 | **100/100** | 100% | 100% | 100% | 100% | 2 |
 | `gcse-biology-aqa-foundation` | 16 | **100/100** | 100% | 100% | 100% | 100% | 9 |
 | `gcse-chemistry-aqa-higher` | 12 | **100/100** | 100% | 100% | 100% | 100% | 3 |
 | `gcse-combined-aqa-higher` | 14 | **100/100** | 100% | 100% | 100% | 100% | 9 |
@@ -46,17 +49,17 @@
 | `gcse-physics-aqa-higher` | 9 | **100/100** | 100% | 100% | 100% | 100% | 4 |
 | `igcse-biology-cie` | 20 | **100/100** | 100% | 100% | 100% | 100% | 7 |
 | `igcse-business-cie` | 28 | **100/100** | 100% | 100% | 100% | 100% | 5 |
-| `igcse-chemistry-cie` | 16 | **100/100** | 100% | 100% | 100% | 100% | 3 |
+| `igcse-chemistry-cie` | 16 | **100/100** | 100% | 100% | 100% | 100% | 5 |
 | `igcse-computer-science-cie` | 24 | **100/100** | 100% | 100% | 100% | 100% | 6 |
 | `igcse-economics-cie` | 33 | **100/100** | 100% | 100% | 100% | 100% | 11 |
-| `igcse-english-language-cie` | 6 | **100/100** | 100% | 100% | 100% | 100% | 0 |
-| `igcse-english-literature-cie` | 8 | **100/100** | 100% | 100% | 100% | 100% | 0 |
-| `igcse-french-cie` | 8 | **100/100** | 100% | 100% | 100% | 100% | 0 |
-| `igcse-geography-cie` | 8 | **100/100** | 100% | 100% | 100% | 100% | 1 |
-| `igcse-history-cie` | 8 | **100/100** | 100% | 100% | 100% | 100% | 0 |
-| `igcse-maths-cie` | 15 | **100/100** | 100% | 100% | 100% | 100% | 2 |
+| `igcse-english-language-cie` | 14 | **98/100** | 100% | 100% | 100% | 100% | 1 |
+| `igcse-english-literature-cie` | 14 | **98/100** | 100% | 100% | 100% | 100% | 1 |
+| `igcse-french-cie` | 14 | **98/100** | 100% | 100% | 100% | 100% | 1 |
+| `igcse-geography-cie` | 14 | **98/100** | 100% | 100% | 100% | 100% | 3 |
+| `igcse-history-cie` | 14 | **98/100** | 100% | 100% | 100% | 100% | 1 |
+| `igcse-maths-cie` | 15 | **100/100** | 100% | 100% | 100% | 100% | 4 |
 | `igcse-physics-cie` | 16 | **100/100** | 100% | 100% | 100% | 100% | 4 |
-| `igcse-spanish-cie` | 8 | **100/100** | 100% | 100% | 100% | 100% | 0 |
+| `igcse-spanish-cie` | 14 | **98/100** | 100% | 100% | 100% | 100% | 1 |
 
 ## Assessment Authorship & Rubric Gradability Breakdown
 
@@ -67,9 +70,15 @@
 | `a-level-chemistry-aqa` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (114/114) |
 | `a-level-computer-science-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (108/108) |
 | `a-level-economics-aqa` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (144/144) |
+| `a-level-english-literature-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (56/56) |
+| `a-level-further-maths-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (45/45) |
+| `a-level-geography-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (35/35) |
+| `a-level-history-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (104/104) |
 | `a-level-maths-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (90/90) |
 | `a-level-physics-aqa` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (115/115) |
 | `a-level-psychology-aqa` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (109/109) |
+| `a-level-religious-studies-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (60/60) |
+| `a-level-sociology-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (112/112) |
 | `gcse-biology-aqa-foundation` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (78/78) |
 | `gcse-chemistry-aqa-higher` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (65/65) |
 | `gcse-combined-aqa-higher` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (78/78) |
@@ -80,34 +89,34 @@
 | `igcse-chemistry-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (98/98) |
 | `igcse-computer-science-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (128/128) |
 | `igcse-economics-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (165/165) |
-| `igcse-english-language-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (30/30) |
-| `igcse-english-literature-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (46/46) |
-| `igcse-french-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (49/49) |
-| `igcse-geography-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (43/43) |
-| `igcse-history-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (48/48) |
+| `igcse-english-language-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (62/62) |
+| `igcse-english-literature-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (70/70) |
+| `igcse-french-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (73/73) |
+| `igcse-geography-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (67/67) |
+| `igcse-history-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (72/72) |
 | `igcse-maths-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (98/98) |
 | `igcse-physics-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (99/99) |
-| `igcse-spanish-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (47/47) |
+| `igcse-spanish-cie` | 5 | 5 | 1 | 1 | 0 | 0 | 100% (71/71) |
 
 ## Shallowest Subtopics (Best Quick Wins)
 
 | Course | Subtopic | Score | Missing Learning Elements |
 | --- | --- | ---: | --- |
-| `a-level-biology-aqa` | `al-bio-1-1` — Carbohydrates & Lipids | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-1-2` — Proteins, Enzymes, ATP & Nucleic Acids | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-2-1` — Eukaryotic Ultrastructure, Microscopy & Mitosis | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-2-2` — Transport Across Membranes & The Immune Response | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-3-1` — Gas Exchange in Insects, Fish, Plants & Mammals | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-3-2` — Haemoglobin, Cardiac Cycle & Xylem/Phloem Mass Flow | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-4-1` — DNA, Transcription, Splicing & Translation | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-4-2` — Meiosis, Natural Selection & Biodiversity | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-5-1` — Photosynthesis: Light-Dependent & Calvin Cycle | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-5-2` — Respiration: Glycolysis, Link, Krebs & Oxidative Phosphorylation | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-6-1` — Action Potentials, Saltatory Conduction & Synapses | 100/100 | Polish depth |
-| `a-level-biology-aqa` | `al-bio-6-2` — Sliding Filament Model & Kidney Osmoregulation | 100/100 | Polish depth |
+| `igcse-english-language-cie` | `englang-3-2` — Atmospheric Description: Sensory Zoom, Pathetic Fallacy & Pacing | 96/100 | Polish depth |
+| `igcse-english-language-cie` | `englang-4-2` — Discursive & Persuasive Writing: Counter-Arguments, Ethos & Rhetoric | 96/100 | Polish depth |
+| `igcse-english-language-cie` | `englang-5-1` — Decoding Implicit Meaning, Tone & Bias in Non-Fiction (0500 Q1 & Q2) | 96/100 | Polish depth |
+| `igcse-english-language-cie` | `englang-5-2` — Paper 1 Question 3 Extended Response: Voice, Register & Bullet 3 Inference | 96/100 | Polish depth |
+| `igcse-english-language-cie` | `englang-5-3` — Synthesising & Evaluating Dual Passages: Perspectives & Paper 2 Q1 | 96/100 | Polish depth |
+| `igcse-english-language-cie` | `englang-6-1` — Transforming Genres: Speeches, Articles, Journals & Formal Reports | 96/100 | Polish depth |
+| `igcse-english-language-cie` | `englang-6-2` — Narrative Perspective & Voice: First-Person vs Third-Person Crafting | 96/100 | Polish depth |
+| `igcse-english-language-cie` | `englang-6-3` — Sentence Variety, Punctuation Control & Final Proofreading Audit | 96/100 | Polish depth |
+| `igcse-spanish-cie` | `iges-5-1` — The Complete Spanish Tense Timeline: Pluperfect, Future, Conditional & Subjunctive | 96/100 | Polish depth |
+| `igcse-spanish-cie` | `iges-5-2` — Nuanced Connectors (*ya/todavía no*, *sino vs pero*, *porque/por qué*) & *Pasar* | 96/100 | Polish depth |
+| `igcse-spanish-cie` | `iges-5-3` — Hispanic World, Festivals, Careers & Global Challenges (Areas D & E) | 96/100 | Polish depth |
+| `igcse-spanish-cie` | `iges-6-1` — Paper 1 Listening Distractors & Paper 2 Reading Synonym Strategies | 96/100 | Polish depth |
 
 ## Roadmap Coverage Status
 
 - **IGCSE Stubs to Replace**: None
 - **IGCSE Subjects Not Yet Added**: None
-- **A-Level Subjects Not Yet Added**: further-maths, geography, history, sociology, english-literature, religious-studies
+- **A-Level Subjects Not Yet Added**: None
