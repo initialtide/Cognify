@@ -23,7 +23,7 @@ import { AVATAR_OPTIONS, AvatarId, MonsterAvatar } from '../components/artwork/A
 import { CognitoLogo } from '../components/artwork/CognitoLogo';
 import { SubjectIcon } from '../components/artwork/SubjectIcons';
 import { AuthFormCard, AuthMode, AuthSuccessMeta } from '../components/auth/AuthFormCard';
-import { ALL_COURSES } from '../data/catalog';
+import { ALL_COURSES, getBoardsForQualification } from '../data/catalog';
 import { getPasswordStrength, validateEmail, validatePassword } from '../services/authService';
 import { useApp } from '../store/AppContext';
 import { CourseDefinition } from '../types/curriculum';
@@ -99,6 +99,10 @@ function buildSubjectGroups(): SubjectGroup[] {
   const map = new Map<string, SubjectGroup>();
   for (const c of ALL_COURSES) {
     if (c.qualification !== 'igcse' && c.qualification !== 'a-level' && c.qualification !== 'gcse') {
+      continue;
+    }
+    const allowedBoards = getBoardsForQualification(c.qualification, c.subjectSlug);
+    if (!allowedBoards.some((b) => b.id === c.board)) {
       continue;
     }
     const key = `${c.qualification}::${c.subjectSlug}`;

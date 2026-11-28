@@ -5292,6 +5292,7 @@ export const IGCSE_PHYSICS_EXAM_PRACTICE: ExamQuestionItem[] = [
                   "smaller",
                   "less",
                   "reduces",
+                  "reducing",
                   "decreases"
                 ]
               ],

@@ -8,8 +8,17 @@ import {
   QuizQuestion,
   TopicDefinition,
 } from '../../types/curriculum';
+import {
+  IGCSE_GEO_EXTRA_CHEAT_SHEETS,
+  IGCSE_GEO_EXTRA_EXAMS,
+  IGCSE_GEO_EXTRA_FLASHCARDS,
+  IGCSE_GEO_EXTRA_KEY_TERMS,
+  IGCSE_GEO_EXTRA_NOTES,
+  IGCSE_GEO_EXTRA_QUIZZES,
+  IGCSE_GEO_EXTRA_TOPICS,
+} from './geography/igcseExtraUnits';
 
-export const IGCSE_GEOGRAPHY_TOPICS: TopicDefinition[] = [
+const BASE_IGCSE_GEOGRAPHY_TOPICS: TopicDefinition[] = [
   {
     number: 1,
     title: 'Plate Tectonics, Earthquakes & Weather Hazards',
@@ -100,7 +109,7 @@ export const IGCSE_GEOGRAPHY_TOPICS: TopicDefinition[] = [
   },
 ];
 
-export const IGCSE_GEOGRAPHY_NOTES: Record<string, NoteLesson> = {
+const BASE_IGCSE_GEOGRAPHY_NOTES: Record<string, NoteLesson> = {
   'iggeog-1-1': {
     subtopicId: 'iggeog-1-1',
     subtopicCode: '1.1',
@@ -1002,7 +1011,7 @@ export const IGCSE_GEOGRAPHY_NOTES: Record<string, NoteLesson> = {
   },
 };
 
-export const IGCSE_GEOGRAPHY_QUIZZES: QuizQuestion[] = [
+const BASE_IGCSE_GEOGRAPHY_QUIZZES: QuizQuestion[] = [
   // 1.1 Plate Margins, Earthquakes & Volcanoes
   {
     id: 'iggeog-q-1-1-1',
@@ -1705,7 +1714,7 @@ export const IGCSE_GEOGRAPHY_QUIZZES: QuizQuestion[] = [
   },
 ];
 
-export const IGCSE_GEOGRAPHY_FLASHCARDS: FlashcardItem[] = [
+const BASE_IGCSE_GEOGRAPHY_FLASHCARDS: FlashcardItem[] = [
   // 1.1
   { id: 'iggeog-fc-1-1-1', subtopicId: 'iggeog-1-1', diagram: 'tectonic-plate-margins', front: 'Compare hazards at Destructive, Constructive, and Conservative plate margins.', backBullets: ['Destructive (oceanic–continental): subduction, deep trenches, violent composite volcanoes & strong earthquakes.', 'Constructive: diverging plates, new crust, shield volcanoes & mild earthquakes.', 'Conservative: sliding plates, violent shallow earthquakes, ZERO volcanoes.'] },
   { id: 'iggeog-fc-1-1-2', subtopicId: 'iggeog-1-1', front: 'Why does oceanic crust subduct beneath continental crust?', backBullets: ['Oceanic crust (thin basalt) is denser than continental crust (thick granite), so gravity pulls it downward into the mantle (slab pull).'] },
@@ -1763,7 +1772,7 @@ export const IGCSE_GEOGRAPHY_FLASHCARDS: FlashcardItem[] = [
   { id: 'iggeog-fc-4-2-5', subtopicId: 'iggeog-4-2', front: 'Why are Iceland (geothermal) & Morocco (Noor solar) standout renewable case studies?', backBullets: ['Iceland: exploits constructive Mid-Atlantic heat for ~90% home heating & ~100% renewable grid.', 'Morocco Noor: molten-salt solar storage keeps generating electricity hours after sunset, slashing oil imports.'] },
 ];
 
-export const IGCSE_GEOGRAPHY_CHEAT_SHEETS: CheatSheetItem[] = [
+const BASE_IGCSE_GEOGRAPHY_CHEAT_SHEETS: CheatSheetItem[] = [
   {
     id: 'iggeog-cs-1',
     slug: 'topic-1-tectonics-weather-ecosystems',
@@ -1874,7 +1883,7 @@ export const IGCSE_GEOGRAPHY_CHEAT_SHEETS: CheatSheetItem[] = [
   },
 ];
 
-export const IGCSE_GEOGRAPHY_EXAM_PRACTICE: ExamQuestionItem[] = [
+const BASE_IGCSE_GEOGRAPHY_EXAM_PRACTICE: ExamQuestionItem[] = [
   {
     id: 'iggeog-ex-1-1',
     subtopicId: 'iggeog-1-1',
@@ -2337,7 +2346,7 @@ export const IGCSE_GEOGRAPHY_EXAM_PRACTICE: ExamQuestionItem[] = [
 
 export const IGCSE_GEOGRAPHY_PAST_PAPERS: PastPaperDoc[] = [];
 
-export const IGCSE_GEOGRAPHY_KEY_TERMS: KeyTermEntry[] = [
+const BASE_IGCSE_GEOGRAPHY_KEY_TERMS: KeyTermEntry[] = [
   { id: 'iggeog-kt-1', term: 'Subduction', definition: 'Sinking of denser oceanic basalt crust beneath less dense crust into the mantle at a destructive margin.', topicNumber: 1, subtopicId: 'iggeog-1-1', subtopicCode: '1.1' },
   { id: 'iggeog-kt-2', term: 'Epicentre', definition: 'Point on Earth’s surface directly above an earthquake’s underground focus where shaking is usually strongest.', topicNumber: 1, subtopicId: 'iggeog-1-1', subtopicCode: '1.1' },
   { id: 'iggeog-kt-3', term: 'Pyroclastic Flow', definition: 'Superheated, fast-moving cloud of volcanic ash, toxic gases, and rock racing down a volcano’s slope.', topicNumber: 1, subtopicId: 'iggeog-1-1', subtopicCode: '1.1' },
@@ -2358,4 +2367,39 @@ export const IGCSE_GEOGRAPHY_KEY_TERMS: KeyTermEntry[] = [
   { id: 'iggeog-kt-18', term: 'Food Security', definition: 'Reliable physical and economic access to sufficient safe, nutritious food for a healthy active life.', topicNumber: 4, subtopicId: 'iggeog-4-2', subtopicCode: '4.2' },
   { id: 'iggeog-kt-19', term: 'Desalination', definition: 'Industrial removal of salts from seawater to produce potable freshwater in arid coastal regions.', topicNumber: 4, subtopicId: 'iggeog-4-2', subtopicCode: '4.2' },
   { id: 'iggeog-kt-20', term: 'Sustainable Development', definition: 'Meeting present human needs without compromising resource security or ecosystem health for future generations.', topicNumber: 4, subtopicId: 'iggeog-4-2', subtopicCode: '4.2' },
+];
+
+export const IGCSE_GEOGRAPHY_TOPICS: TopicDefinition[] = [
+  ...BASE_IGCSE_GEOGRAPHY_TOPICS,
+  ...IGCSE_GEO_EXTRA_TOPICS,
+];
+
+export const IGCSE_GEOGRAPHY_NOTES: Record<string, NoteLesson> = {
+  ...BASE_IGCSE_GEOGRAPHY_NOTES,
+  ...IGCSE_GEO_EXTRA_NOTES,
+};
+
+export const IGCSE_GEOGRAPHY_QUIZZES: QuizQuestion[] = [
+  ...BASE_IGCSE_GEOGRAPHY_QUIZZES,
+  ...IGCSE_GEO_EXTRA_QUIZZES,
+];
+
+export const IGCSE_GEOGRAPHY_FLASHCARDS: FlashcardItem[] = [
+  ...BASE_IGCSE_GEOGRAPHY_FLASHCARDS,
+  ...IGCSE_GEO_EXTRA_FLASHCARDS,
+];
+
+export const IGCSE_GEOGRAPHY_CHEAT_SHEETS: CheatSheetItem[] = [
+  ...BASE_IGCSE_GEOGRAPHY_CHEAT_SHEETS,
+  ...IGCSE_GEO_EXTRA_CHEAT_SHEETS,
+];
+
+export const IGCSE_GEOGRAPHY_EXAM_PRACTICE: ExamQuestionItem[] = [
+  ...BASE_IGCSE_GEOGRAPHY_EXAM_PRACTICE,
+  ...IGCSE_GEO_EXTRA_EXAMS,
+];
+
+export const IGCSE_GEOGRAPHY_KEY_TERMS: KeyTermEntry[] = [
+  ...BASE_IGCSE_GEOGRAPHY_KEY_TERMS,
+  ...IGCSE_GEO_EXTRA_KEY_TERMS,
 ];

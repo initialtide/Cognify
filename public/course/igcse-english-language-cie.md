@@ -1,6 +1,6 @@
 # IGCSE English Language (CIE, Core) — Cognify Revision Course
 
-> Free IGCSE English Language (CIE, Core) revision course on Cognify with 4 topics, 6 subtopics, interactive video lessons, structured revision notes, quizzes, flashcards, exam-style practice, and 10 past papers.
+> Free IGCSE English Language (CIE, Core) revision course on Cognify with 6 topics, 14 subtopics, interactive video lessons, structured revision notes, quizzes, flashcards, exam-style practice, and 10 past papers.
 
 **Course URL:** https://initialtide.github.io/Cognify/course/igcse-english-language-cie
 **Qualification:** IGCSE
@@ -19,9 +19,21 @@
 
 ### 3. Narrative & Descriptive Composition
 - **3.1 Descriptive & Narrative Composition: Show Don’t Tell, Structure & Voice** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-3-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-3-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-3-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-3-1))
+- **3.2 Atmospheric Description: Sensory Zoom, Pathetic Fallacy & Pacing** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-3-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-3-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-3-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-3-2))
 
 ### 4. Argumentative Writing & Technical Accuracy
 - **4.1 Persuasive & Discursive Rhetoric + Grammar & Punctuation Precision** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-4-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-4-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-4-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-4-1))
+- **4.2 Discursive & Persuasive Writing: Counter-Arguments, Ethos & Rhetoric** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-4-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-4-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-4-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-4-2))
+
+### 5. Paper 1 Mastery — Implicit Meaning, Extended Response & Text Comparison
+- **5.1 Decoding Implicit Meaning, Tone & Bias in Non-Fiction (0500 Q1 & Q2)** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-5-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-5-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-5-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-5-1))
+- **5.2 Paper 1 Question 3 Extended Response: Voice, Register & Bullet 3 Inference** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-5-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-5-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-5-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-5-2))
+- **5.3 Synthesising & Evaluating Dual Passages: Perspectives & Paper 2 Q1** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-5-3) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-5-3) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-5-3) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-5-3))
+
+### 6. Paper 2 Craft — Genre Transformation, Narrative Voice & Technical Polish
+- **6.1 Transforming Genres: Speeches, Articles, Journals & Formal Reports** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-6-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-6-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-6-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-6-1))
+- **6.2 Narrative Perspective & Voice: First-Person vs Third-Person Crafting** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-6-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-6-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-6-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-6-2))
+- **6.3 Sentence Variety, Punctuation Control & Final Proofreading Audit** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/lesson/englang-6-3) · [Notes](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/notes/englang-6-3) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/quiz/englang-6-3) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-english-language-cie/flashcards/englang-6-3))
 
 ## Related Links
 

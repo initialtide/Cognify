@@ -5004,7 +5004,8 @@ export const ALEVEL_PHYSICS_CHEAT_SHEETS: CheatSheetItem[] = [
         "heading": "SI Base Units & Derived Equivalents",
         "formula": "1 N = kg m s⁻²   |   1 J = kg m² s⁻²   |   1 V = kg m² s⁻³ A⁻¹   |   1 Ω = kg m² s⁻³ A⁻²",
         "points": [
-          "7 SI base units: m, kg, s, A, K, mol, cd. Valid physical equations must be dimensionally homogeneous."
+          "7 SI base units: m, kg, s, A, K, mol, cd. Valid physical equations must be dimensionally homogeneous.",
+          "Precision = small spread (low random error); Accuracy = closeness to true value (low systematic/zero error)."
         ]
       },
       {
@@ -5055,7 +5056,8 @@ export const ALEVEL_PHYSICS_CHEAT_SHEETS: CheatSheetItem[] = [
         "heading": "Phase, Polarisation & Stationary Waves",
         "formula": "Δφ = 2πΔx / λ   |   c = fλ   |   First harmonic: f = (1 / 2L) √(T / μ)",
         "points": [
-          "Only transverse waves can be polarised. Stationary waves store energy between nodes (adjacent nodes = ½λ apart)."
+          "Only transverse waves can be polarised. Stationary waves store energy between nodes (adjacent nodes = ½λ apart).",
+          "Coherent sources maintain a constant phase difference and identical frequency, required for stable interference fringes."
         ]
       },
       {
@@ -5132,7 +5134,8 @@ export const ALEVEL_PHYSICS_CHEAT_SHEETS: CheatSheetItem[] = [
         "heading": "Circular Motion & SHM",
         "formula": "F = mv²/r = mω²r  |  a = −ω²x  |  v = ±ω√(A² − x²)  |  T = 2π√(m/k) = 2π√(l/g)",
         "points": [
-          "Resonance peaks at f_drive = f₀; heavier damping lowers peak, broadens curve, and shifts peak slightly left."
+          "Resonance peaks at f_drive = f₀; heavier damping lowers peak, broadens curve, and shifts peak slightly left.",
+          "In SHM, kinetic energy peaks at equilibrium (x = 0) and potential energy peaks at maximum amplitude (x = ±A), while total energy stays constant."
         ]
       },
       {
@@ -5157,7 +5160,8 @@ export const ALEVEL_PHYSICS_CHEAT_SHEETS: CheatSheetItem[] = [
         "heading": "Gravitational, Electric Fields & Capacitors",
         "formula": "g = GM/r²  |  V_g = −GM/r  |  T² = (4π²/GM)r³  |  E = Q/(4πε₀r²) = V/d  |  Q = Q₀e^(−t/RC)",
         "points": [
-          "Capacitor dielectric increases C = Aε₀εᵣ/d; energy stored E = ½CV²; time constant τ = RC; half-time T₁/₂ = RC ln 2."
+          "Capacitor dielectric increases C = Aε₀εᵣ/d; energy stored E = ½CV²; time constant τ = RC; half-time T₁/₂ = RC ln 2.",
+          "Gravitational potential V_g is always negative (zero at infinity); work done moving mass m is W = mΔV_g."
         ]
       },
       {

@@ -1,6 +1,6 @@
 # IGCSE History (CIE, Core) — Cognify Revision Course
 
-> Free IGCSE History (CIE, Core) revision course on Cognify with 4 topics, 8 subtopics, interactive video lessons, structured revision notes, quizzes, flashcards, exam-style practice, and 6 past papers.
+> Free IGCSE History (CIE, Core) revision course on Cognify with 6 topics, 14 subtopics, interactive video lessons, structured revision notes, quizzes, flashcards, exam-style practice, and 6 past papers.
 
 **Course URL:** https://initialtide.github.io/Cognify/course/igcse-history-cie
 **Qualification:** IGCSE
@@ -24,6 +24,16 @@
 ### 4. Germany Depth Study 1918–45 & Source Skills
 - **4.1 Weimar Republic: Crisis, Stresemann & Rise of Hitler** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-4-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-4-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-4-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-4-1))
 - **4.2 Nazi Dictatorship, Control & Paper 2 Source Evaluation** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-4-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-4-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-4-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-4-2))
+
+### 5. Eastern Europe, Gulf Crises & End of the Cold War (Option B Core 6–7)
+- **5.1 Soviet Control Over Eastern Europe: Hungary (1956), Berlin Wall (1961) & Prague Spring (1968)** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-5-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-5-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-5-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-5-1))
+- **5.2 Solidarity in Poland, Gorbachev’s Reforms & Collapse of Soviet Control (1980–1991)** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-5-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-5-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-5-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-5-2))
+- **5.3 Events in the Gulf (1970–2000): Saddam Hussein, Iran-Iraq War & First Gulf War** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-5-3) · [Notes](https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-5-3) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-5-3) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-5-3))
+
+### 6. Paper 2 Source Skills & Paper 4 Depth Study Mastery (0470 Exam Craft)
+- **6.1 Paper 2 Source Mastery: Political Cartoons, Purpose & "Are You Surprised?"** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-6-1) · [Notes](https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-6-1) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-6-1) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-6-1))
+- **6.2 Paper 2 Final 12-Mark Hypothesis & Global Post-WWII Contexts** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-6-2) · [Notes](https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-6-2) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-6-2) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-6-2))
+- **6.3 Paper 4 Depth Study Essays: Significance, Causation & Balanced Judgements** ([Lesson](https://initialtide.github.io/Cognify/course/igcse-history-cie/lesson/ighist-6-3) · [Notes](https://initialtide.github.io/Cognify/course/igcse-history-cie/notes/ighist-6-3) · [Quiz](https://initialtide.github.io/Cognify/course/igcse-history-cie/quiz/ighist-6-3) · [Flashcards](https://initialtide.github.io/Cognify/course/igcse-history-cie/flashcards/ighist-6-3))
 
 ## Related Links
 

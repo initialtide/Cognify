@@ -19,7 +19,9 @@
     "audit:content": "node scripts/audit_study_content.mjs",
     "audit:content:write": "node scripts/audit_study_content.mjs --write-report",
     "audit:cs": "node scripts/audit_cs_content.mjs",
-    "audit:cs:write": "node scripts/audit_cs_content.mjs --write-report"
+    "audit:cs:write": "node scripts/audit_cs_content.mjs --write-report",
+    "audit:cie": "node scripts/audit_all_cie_content.mjs",
+    "audit:cie:write": "node scripts/audit_all_cie_content.mjs --write-report"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

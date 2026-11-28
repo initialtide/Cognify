@@ -8,8 +8,17 @@ import {
   QuizQuestion,
   TopicDefinition,
 } from '../../types/curriculum';
+import {
+  IGCSE_SPANISH_EXTRA_CHEAT_SHEETS,
+  IGCSE_SPANISH_EXTRA_EXAMS,
+  IGCSE_SPANISH_EXTRA_FLASHCARDS,
+  IGCSE_SPANISH_EXTRA_KEY_TERMS,
+  IGCSE_SPANISH_EXTRA_NOTES,
+  IGCSE_SPANISH_EXTRA_QUIZZES,
+  IGCSE_SPANISH_EXTRA_TOPICS,
+} from './languages/igcseSpanishExtraUnits';
 
-export const IGCSE_SPANISH_TOPICS: TopicDefinition[] = [
+const BASE_IGCSE_SPANISH_TOPICS: TopicDefinition[] = [
   {
     number: 1,
     title: 'Everyday Activities & Education',
@@ -100,7 +109,7 @@ export const IGCSE_SPANISH_TOPICS: TopicDefinition[] = [
   },
 ];
 
-export const IGCSE_SPANISH_NOTES: Record<string, NoteLesson> = {
+const BASE_IGCSE_SPANISH_NOTES: Record<string, NoteLesson> = {
   'iges-1-1': {
     subtopicId: 'iges-1-1',
     subtopicCode: '1.1',
@@ -994,7 +1003,7 @@ export const IGCSE_SPANISH_NOTES: Record<string, NoteLesson> = {
   },
 };
 
-export const IGCSE_SPANISH_QUIZZES: QuizQuestion[] = [
+const BASE_IGCSE_SPANISH_QUIZZES: QuizQuestion[] = [
   // 1.1 (5)
   {
     id: 'iges-q-1-1-1',
@@ -1541,7 +1550,7 @@ export const IGCSE_SPANISH_QUIZZES: QuizQuestion[] = [
   },
 ];
 
-export const IGCSE_SPANISH_FLASHCARDS: FlashcardItem[] = [
+const BASE_IGCSE_SPANISH_FLASHCARDS: FlashcardItem[] = [
   // 1.1
   { id: 'iges-fc-1-1-1', subtopicId: 'iges-1-1', front: 'Conjugate "despertarse" (e→ie) and "acostarse" (o→ue) for yo & nosotros.', backBullets: ['yo: me despierto / me acuesto.', 'nosotros: nos despertamos / nos acostamos (NO stem change in nosotros!).'] },
   { id: 'iges-fc-1-1-2', subtopicId: 'iges-1-1', front: 'Rule for reflexive verbs after antes de / después de?', backBullets: ['Use infinitive + attached pronoun: antes de acostarme (before going to bed), después de ducharme (after showering).'] },
@@ -1599,7 +1608,7 @@ export const IGCSE_SPANISH_FLASHCARDS: FlashcardItem[] = [
   { id: 'iges-fc-4-2-5', subtopicId: 'iges-4-2', front: 'Key Spanish pronunciation rules for h, ll, j, and ñ?', backBullets: ['h = ALWAYS silent; ll = y; j = throaty h; ñ = ny.'] },
 ];
 
-export const IGCSE_SPANISH_CHEAT_SHEETS: CheatSheetItem[] = [
+const BASE_IGCSE_SPANISH_CHEAT_SHEETS: CheatSheetItem[] = [
   {
     id: 'iges-cs-1',
     slug: 'topic-1-everyday-education-food',
@@ -1712,7 +1721,7 @@ export const IGCSE_SPANISH_CHEAT_SHEETS: CheatSheetItem[] = [
   },
 ];
 
-export const IGCSE_SPANISH_EXAM_PRACTICE: ExamQuestionItem[] = [
+const BASE_IGCSE_SPANISH_EXAM_PRACTICE: ExamQuestionItem[] = [
   {
     id: 'iges-ex-1-1',
     subtopicId: 'iges-1-1',
@@ -2023,7 +2032,7 @@ export const IGCSE_SPANISH_EXAM_PRACTICE: ExamQuestionItem[] = [
 
 export const IGCSE_SPANISH_PAST_PAPERS: PastPaperDoc[] = [];
 
-export const IGCSE_SPANISH_KEY_TERMS: KeyTermEntry[] = [
+const BASE_IGCSE_SPANISH_KEY_TERMS: KeyTermEntry[] = [
   { id: 'iges-kt-1', term: 'Verbo reflexivo', definition: 'Verb with matching pronoun (me/te/se/nos/os/se) such as me despierto and me acuesto.', topicNumber: 1, subtopicId: 'iges-1-1', subtopicCode: '1.1' },
   { id: 'iges-kt-2', term: 'Las normas escolares', definition: 'School rules paired with impersonal infinitive triggers (hay que, se debe, está prohibido).', topicNumber: 1, subtopicId: 'iges-1-1', subtopicCode: '1.1' },
   { id: 'iges-kt-3', term: 'Me duele / Me duelen', definition: 'Gustar-type pain expression agreeing with singular (la cabeza) or plural (los pies) body parts.', topicNumber: 1, subtopicId: 'iges-1-2', subtopicCode: '1.2' },
@@ -2040,4 +2049,39 @@ export const IGCSE_SPANISH_KEY_TERMS: KeyTermEntry[] = [
   { id: 'iges-kt-14', term: 'Modo subjuntivo', definition: 'Mood formed with opposite endings triggered by wishes, impersonal necessity, ojalá, and future cuando.', topicNumber: 4, subtopicId: 'iges-4-1', subtopicCode: '4.1' },
   { id: 'iges-kt-15', term: 'Falso amigo', definition: 'Spanish word looking like an English word with a different true meaning (éxito = success, carpeta = folder).', topicNumber: 4, subtopicId: 'iges-4-2', subtopicCode: '4.2' },
   { id: 'iges-kt-16', term: 'Billete de ida y vuelta', definition: 'Return (round-trip) ticket — essential for Paper 3 transport Role-Plays.', topicNumber: 4, subtopicId: 'iges-4-2', subtopicCode: '4.2' },
+];
+
+export const IGCSE_SPANISH_TOPICS: TopicDefinition[] = [
+  ...BASE_IGCSE_SPANISH_TOPICS,
+  ...IGCSE_SPANISH_EXTRA_TOPICS,
+];
+
+export const IGCSE_SPANISH_NOTES: Record<string, NoteLesson> = {
+  ...BASE_IGCSE_SPANISH_NOTES,
+  ...IGCSE_SPANISH_EXTRA_NOTES,
+};
+
+export const IGCSE_SPANISH_QUIZZES: QuizQuestion[] = [
+  ...BASE_IGCSE_SPANISH_QUIZZES,
+  ...IGCSE_SPANISH_EXTRA_QUIZZES,
+];
+
+export const IGCSE_SPANISH_FLASHCARDS: FlashcardItem[] = [
+  ...BASE_IGCSE_SPANISH_FLASHCARDS,
+  ...IGCSE_SPANISH_EXTRA_FLASHCARDS,
+];
+
+export const IGCSE_SPANISH_CHEAT_SHEETS: CheatSheetItem[] = [
+  ...BASE_IGCSE_SPANISH_CHEAT_SHEETS,
+  ...IGCSE_SPANISH_EXTRA_CHEAT_SHEETS,
+];
+
+export const IGCSE_SPANISH_EXAM_PRACTICE: ExamQuestionItem[] = [
+  ...BASE_IGCSE_SPANISH_EXAM_PRACTICE,
+  ...IGCSE_SPANISH_EXTRA_EXAMS,
+];
+
+export const IGCSE_SPANISH_KEY_TERMS: KeyTermEntry[] = [
+  ...BASE_IGCSE_SPANISH_KEY_TERMS,
+  ...IGCSE_SPANISH_EXTRA_KEY_TERMS,
 ];

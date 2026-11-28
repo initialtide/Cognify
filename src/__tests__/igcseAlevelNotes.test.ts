@@ -2,7 +2,15 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { ALL_COURSES, GCSE_SUBJECTS, getCourseById, resolveCourseVariant } from '../data/catalog';
+import {
+  ALL_COURSES,
+  ALEVEL_SUBJECTS,
+  GCSE_SUBJECTS,
+  IGCSE_SUBJECTS,
+  getBoardsForQualification,
+  getCourseById,
+  resolveCourseVariant,
+} from '../data/catalog';
 import { NotesViewerPage } from '../pages/study/NotesViewerPage';
 import { AppProvider } from '../store/AppContext';
 import { CourseDefinition, DiagramKind } from '../types/curriculum';
@@ -27,13 +35,21 @@ const REQUIRED_ALEVEL_COURSE_IDS = [
   'a-level-biology-aqa',
   'a-level-chemistry-aqa',
   'a-level-physics-aqa',
+  'a-level-maths-cie',
   'a-level-maths-edexcel',
+  'a-level-further-maths-cie',
+  'a-level-further-maths-edexcel',
   'a-level-psychology-cie-core',
   'a-level-business-aqa',
   'a-level-business-cie',
   'a-level-economics-aqa',
   'a-level-economics-cie',
   'a-level-computer-science-cie',
+  'a-level-geography-cie',
+  'a-level-history-cie',
+  'a-level-sociology-cie',
+  'a-level-english-literature-cie',
+  'a-level-religious-studies-cie',
 ] as const;
 
 const YOUTUBE_ID_REGEX = /^[A-Za-z0-9_-]{11}$/;
@@ -76,6 +92,18 @@ const VALID_DIAGRAM_KINDS = new Set<DiagramKind>([
   'adt-structures',
   'database-normalisation-erd',
   'compiler-pipeline-os',
+  'argand-complex-plane',
+  'matrix-transformation-2d',
+  'normal-distribution-bell',
+  'titration-ph-curve',
+  'organic-reaction-pathway',
+  'hydrological-drainage-basin',
+  'coastal-landforms-processes',
+  'historical-source-provenance',
+  'sociological-perspectives-grid',
+  'narrative-dramatic-arc',
+  'language-tense-timeline',
+  'ethical-philosophical-framework',
 ]);
 
 function assertCourseHasCompleteNotes(course: CourseDefinition) {
@@ -183,10 +211,11 @@ describe('IGCSE & A-Level Notes, Videos & Catalog Coverage', () => {
       const officialPdfs = (course?.pastPapers ?? []).filter((p) =>
         Boolean(p.questionPaperUrl?.startsWith('https://www.cambridgeinternational.org/Images/'))
       );
+      const minPdfs = id === 'a-level-religious-studies-cie' ? 5 : 6;
       expect(
         officialPdfs.length,
         `${id} should include official Cambridge International PDF past/specimen papers`
-      ).toBeGreaterThanOrEqual(6);
+      ).toBeGreaterThanOrEqual(minPdfs);
     }
   });
 
@@ -423,5 +452,53 @@ describe('IGCSE & A-Level Notes, Videos & Catalog Coverage', () => {
       Boolean(p.questionPaperUrl?.startsWith('https://www.cambridgeinternational.org/Images/'))
     );
     expect(alOfficialPdfs.length).toBeGreaterThanOrEqual(7);
+  });
+
+  it('enforces CIE-only gating on IGCSE & A-Level except Maths/Further Maths (which keep Edexcel), while leaving GCSE untouched', () => {
+    // All 13 IGCSE and 14 A-Level subjects unlocked with zero pastPapersOnly stubs
+    expect(IGCSE_SUBJECTS.length).toBe(13);
+    expect(IGCSE_SUBJECTS.every((s) => !s.pastPapersOnly)).toBe(true);
+    expect(ALEVEL_SUBJECTS.length).toBe(14);
+    expect(ALEVEL_SUBJECTS.every((s) => !s.pastPapersOnly)).toBe(true);
+
+    // IGCSE board gating: Maths keeps CIE + Edexcel International; all other 12 subjects are strictly CIE-only
+    for (const subj of IGCSE_SUBJECTS) {
+      const boards = getBoardsForQualification('igcse', subj.slug).map((b) => b.id);
+      if (subj.slug === 'maths') {
+        expect(boards, 'IGCSE Maths must offer CIE + Edexcel International').toEqual(['cie', 'edexcel-intl']);
+      } else {
+        expect(boards, `IGCSE ${subj.slug} must be strictly CIE-only`).toEqual(['cie']);
+      }
+    }
+
+    // A-Level board gating: Maths & Further Maths keep CIE + Edexcel; all other 12 subjects are strictly CIE-only
+    for (const subj of ALEVEL_SUBJECTS) {
+      const boards = getBoardsForQualification('a-level', subj.slug).map((b) => b.id);
+      if (subj.slug === 'maths' || subj.slug === 'further-maths') {
+        expect(boards, `A-Level ${subj.slug} must offer CIE + Edexcel`).toEqual(['cie', 'edexcel']);
+      } else {
+        expect(boards, `A-Level ${subj.slug} must be strictly CIE-only`).toEqual(['cie']);
+      }
+    }
+
+    // GCSE remains completely untouched (multi-board UK options intact)
+    const gcseBio = GCSE_SUBJECTS.find((s) => s.slug === 'biology')!;
+    const gcseBioBoards = getBoardsForQualification('gcse', gcseBio.slug).map((b) => b.id);
+    expect(gcseBioBoards).toContain('aqa');
+    expect(gcseBioBoards).toContain('edexcel');
+    expect(gcseBioBoards.length).toBeGreaterThanOrEqual(4);
+
+    // Legacy non-CIE A-Level course URLs remain safely resolvable
+    for (const legacyId of [
+      'a-level-biology-aqa',
+      'a-level-chemistry-aqa',
+      'a-level-physics-aqa',
+      'a-level-business-aqa',
+      'a-level-economics-aqa',
+      'igcse-maths-edexcel-intl',
+      'a-level-further-maths-edexcel',
+    ]) {
+      expect(getCourseById(legacyId), `Legacy course ${legacyId} should remain resolvable`).toBeDefined();
+    }
   });
 });

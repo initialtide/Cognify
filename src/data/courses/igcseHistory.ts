@@ -8,8 +8,17 @@ import {
   QuizQuestion,
   TopicDefinition,
 } from '../../types/curriculum';
+import {
+  IGCSE_HIST_EXTRA_CHEAT_SHEETS,
+  IGCSE_HIST_EXTRA_EXAMS,
+  IGCSE_HIST_EXTRA_FLASHCARDS,
+  IGCSE_HIST_EXTRA_KEY_TERMS,
+  IGCSE_HIST_EXTRA_NOTES,
+  IGCSE_HIST_EXTRA_QUIZZES,
+  IGCSE_HIST_EXTRA_TOPICS,
+} from './history/igcseExtraUnits';
 
-export const IGCSE_HISTORY_TOPICS: TopicDefinition[] = [
+const BASE_IGCSE_HISTORY_TOPICS: TopicDefinition[] = [
   {
     number: 1,
     title: 'Peace Treaties & The League of Nations',
@@ -100,7 +109,7 @@ export const IGCSE_HISTORY_TOPICS: TopicDefinition[] = [
   },
 ];
 
-export const IGCSE_HISTORY_NOTES: Record<string, NoteLesson> = {
+const BASE_IGCSE_HISTORY_NOTES: Record<string, NoteLesson> = {
   'ighist-1-1': {
     subtopicId: 'ighist-1-1',
     subtopicCode: '1.1',
@@ -1015,7 +1024,7 @@ export const IGCSE_HISTORY_NOTES: Record<string, NoteLesson> = {
   },
 };
 
-export const IGCSE_HISTORY_QUIZZES: QuizQuestion[] = [
+const BASE_IGCSE_HISTORY_QUIZZES: QuizQuestion[] = [
   // 1.1 (5)
   {
     id: 'ighist-q-1-1-1',
@@ -1514,7 +1523,7 @@ export const IGCSE_HISTORY_QUIZZES: QuizQuestion[] = [
   },
 ];
 
-export const IGCSE_HISTORY_FLASHCARDS: FlashcardItem[] = [
+const BASE_IGCSE_HISTORY_FLASHCARDS: FlashcardItem[] = [
   // 1.1
   { id: 'ighist-fc-1-1-1', subtopicId: 'ighist-1-1', front: 'Contrast the core 1919 aims of Clemenceau, Wilson, and Lloyd George.', backBullets: ['Clemenceau: cripple Germany for French security & revenge.', 'Wilson: Fourteen Points, self-determination & League of Nations.', 'Lloyd George: middle ground — punish Germany enough for voters yet protect British trade & empire.'] },
   { id: 'ighist-fc-1-1-2', subtopicId: 'ighist-1-1', front: 'What does GARGLE stand for in the Treaty of Versailles?', backBullets: ['Guilt (Art. 231), Armed forces (100k, no tanks/air force), Reparations (£6.6bn), German territory (10% + colonies), League of Nations, Extra (no Anschluss).'] },
@@ -1572,7 +1581,7 @@ export const IGCSE_HISTORY_FLASHCARDS: FlashcardItem[] = [
   { id: 'ighist-fc-4-2-5', subtopicId: 'ighist-4-2', front: 'What earns the 2 bonus evaluation marks on the Paper 2 final 12-mark question?', backBullets: ['Group sources into Support vs Challenge AND explicitly evaluate the reliability/provenance of at least two cited sources in context.'] },
 ];
 
-export const IGCSE_HISTORY_CHEAT_SHEETS: CheatSheetItem[] = [
+const BASE_IGCSE_HISTORY_CHEAT_SHEETS: CheatSheetItem[] = [
   {
     id: 'ighist-cs-1',
     slug: 'topic-1-versailles-league',
@@ -1683,7 +1692,7 @@ export const IGCSE_HISTORY_CHEAT_SHEETS: CheatSheetItem[] = [
   },
 ];
 
-export const IGCSE_HISTORY_EXAM_PRACTICE: ExamQuestionItem[] = [
+const BASE_IGCSE_HISTORY_EXAM_PRACTICE: ExamQuestionItem[] = [
   {
     id: 'ighist-ex-1-1',
     subtopicId: 'ighist-1-1',
@@ -1980,7 +1989,7 @@ export const IGCSE_HISTORY_EXAM_PRACTICE: ExamQuestionItem[] = [
 
 export const IGCSE_HISTORY_PAST_PAPERS: PastPaperDoc[] = [];
 
-export const IGCSE_HISTORY_KEY_TERMS: KeyTermEntry[] = [
+const BASE_IGCSE_HISTORY_KEY_TERMS: KeyTermEntry[] = [
   { id: 'ighist-kt-1', term: 'Diktat', definition: 'German term condemning the 1919 Treaty of Versailles as an imposed, non-negotiated peace.', topicNumber: 1, subtopicId: 'ighist-1-1', subtopicCode: '1.1' },
   { id: 'ighist-kt-2', term: 'Article 231 (War Guilt)', definition: 'Versailles clause forcing Germany to accept sole responsibility for causing WWI, justifying £6.6bn reparations.', topicNumber: 1, subtopicId: 'ighist-1-1', subtopicCode: '1.1' },
   { id: 'ighist-kt-3', term: 'Collective Security', definition: 'League of Nations principle that members act together to deter or punish international aggression.', topicNumber: 1, subtopicId: 'ighist-1-2', subtopicCode: '1.2' },
@@ -1997,4 +2006,39 @@ export const IGCSE_HISTORY_KEY_TERMS: KeyTermEntry[] = [
   { id: 'ighist-kt-14', term: 'Dawes Plan', definition: '1924 US loan and reparations restructuring deal that powered Weimar’s temporary economic recovery.', topicNumber: 4, subtopicId: 'ighist-4-1', subtopicCode: '4.1' },
   { id: 'ighist-kt-15', term: 'Enabling Act', definition: 'March 1933 law empowering Hitler’s government to pass laws without the Reichstag, establishing dictatorship.', topicNumber: 4, subtopicId: 'ighist-4-2', subtopicCode: '4.2' },
   { id: 'ighist-kt-16', term: 'Provenance', definition: 'Origin, author, date, nature, and intended purpose of a source evaluated on Cambridge 0470 Paper 2.', topicNumber: 4, subtopicId: 'ighist-4-2', subtopicCode: '4.2' },
+];
+
+export const IGCSE_HISTORY_TOPICS: TopicDefinition[] = [
+  ...BASE_IGCSE_HISTORY_TOPICS,
+  ...IGCSE_HIST_EXTRA_TOPICS,
+];
+
+export const IGCSE_HISTORY_NOTES: Record<string, NoteLesson> = {
+  ...BASE_IGCSE_HISTORY_NOTES,
+  ...IGCSE_HIST_EXTRA_NOTES,
+};
+
+export const IGCSE_HISTORY_QUIZZES: QuizQuestion[] = [
+  ...BASE_IGCSE_HISTORY_QUIZZES,
+  ...IGCSE_HIST_EXTRA_QUIZZES,
+];
+
+export const IGCSE_HISTORY_FLASHCARDS: FlashcardItem[] = [
+  ...BASE_IGCSE_HISTORY_FLASHCARDS,
+  ...IGCSE_HIST_EXTRA_FLASHCARDS,
+];
+
+export const IGCSE_HISTORY_CHEAT_SHEETS: CheatSheetItem[] = [
+  ...BASE_IGCSE_HISTORY_CHEAT_SHEETS,
+  ...IGCSE_HIST_EXTRA_CHEAT_SHEETS,
+];
+
+export const IGCSE_HISTORY_EXAM_PRACTICE: ExamQuestionItem[] = [
+  ...BASE_IGCSE_HISTORY_EXAM_PRACTICE,
+  ...IGCSE_HIST_EXTRA_EXAMS,
+];
+
+export const IGCSE_HISTORY_KEY_TERMS: KeyTermEntry[] = [
+  ...BASE_IGCSE_HISTORY_KEY_TERMS,
+  ...IGCSE_HIST_EXTRA_KEY_TERMS,
 ];

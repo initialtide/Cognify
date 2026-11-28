@@ -93,6 +93,66 @@ import {
   ALEVEL_PSYCHOLOGY_TOPICS,
 } from './courses/alevelPsychology';
 import {
+  ALEVEL_FURTHER_MATHS_CHEAT_SHEETS,
+  ALEVEL_FURTHER_MATHS_EXAM_PRACTICE,
+  ALEVEL_FURTHER_MATHS_FLASHCARDS,
+  ALEVEL_FURTHER_MATHS_KEY_TERMS,
+  ALEVEL_FURTHER_MATHS_NOTES,
+  ALEVEL_FURTHER_MATHS_PAST_PAPERS,
+  ALEVEL_FURTHER_MATHS_QUIZZES,
+  ALEVEL_FURTHER_MATHS_TOPICS,
+} from './courses/alevelFurtherMaths';
+import {
+  ALEVEL_GEOGRAPHY_CHEAT_SHEETS,
+  ALEVEL_GEOGRAPHY_EXAM_PRACTICE,
+  ALEVEL_GEOGRAPHY_FLASHCARDS,
+  ALEVEL_GEOGRAPHY_KEY_TERMS,
+  ALEVEL_GEOGRAPHY_NOTES,
+  ALEVEL_GEOGRAPHY_PAST_PAPERS,
+  ALEVEL_GEOGRAPHY_QUIZZES,
+  ALEVEL_GEOGRAPHY_TOPICS,
+} from './courses/alevelGeography';
+import {
+  ALEVEL_HISTORY_CHEAT_SHEETS,
+  ALEVEL_HISTORY_EXAM_PRACTICE,
+  ALEVEL_HISTORY_FLASHCARDS,
+  ALEVEL_HISTORY_KEY_TERMS,
+  ALEVEL_HISTORY_NOTES,
+  ALEVEL_HISTORY_PAST_PAPERS,
+  ALEVEL_HISTORY_QUIZZES,
+  ALEVEL_HISTORY_TOPICS,
+} from './courses/alevelHistory';
+import {
+  ALEVEL_SOCIOLOGY_CHEAT_SHEETS,
+  ALEVEL_SOCIOLOGY_EXAM_PRACTICE,
+  ALEVEL_SOCIOLOGY_FLASHCARDS,
+  ALEVEL_SOCIOLOGY_KEY_TERMS,
+  ALEVEL_SOCIOLOGY_NOTES,
+  ALEVEL_SOCIOLOGY_PAST_PAPERS,
+  ALEVEL_SOCIOLOGY_QUIZZES,
+  ALEVEL_SOCIOLOGY_TOPICS,
+} from './courses/alevelSociology';
+import {
+  ALEVEL_ENGLISH_LIT_CHEAT_SHEETS,
+  ALEVEL_ENGLISH_LIT_EXAM_PRACTICE,
+  ALEVEL_ENGLISH_LIT_FLASHCARDS,
+  ALEVEL_ENGLISH_LIT_KEY_TERMS,
+  ALEVEL_ENGLISH_LIT_NOTES,
+  ALEVEL_ENGLISH_LIT_PAST_PAPERS,
+  ALEVEL_ENGLISH_LIT_QUIZZES,
+  ALEVEL_ENGLISH_LIT_TOPICS,
+} from './courses/alevelEnglishLit';
+import {
+  ALEVEL_RS_CHEAT_SHEETS,
+  ALEVEL_RS_EXAM_PRACTICE,
+  ALEVEL_RS_FLASHCARDS,
+  ALEVEL_RS_KEY_TERMS,
+  ALEVEL_RS_NOTES,
+  ALEVEL_RS_PAST_PAPERS,
+  ALEVEL_RS_QUIZZES,
+  ALEVEL_RS_TOPICS,
+} from './courses/alevelReligiousStudies';
+import {
   BIOLOGY_CHEAT_SHEETS,
   BIOLOGY_EXAM_PRACTICE,
   BIOLOGY_FLASHCARDS,
@@ -274,8 +334,8 @@ export interface QualificationInfo {
 export const QUALIFICATIONS: QualificationInfo[] = [
   { id: 'ks3', label: 'KS3', description: 'Years 7–9 foundation sciences & maths' },
   { id: 'gcse', label: 'GCSE', description: 'UK GCSE specifications (AQA, Edexcel, OCR, WJEC)' },
-  { id: 'igcse', label: 'IGCSE', description: 'Cambridge CIE & Edexcel International GCSE courses' },
-  { id: 'a-level', label: 'A-Level', description: 'Sixth form & International A-Level courses' },
+  { id: 'igcse', label: 'IGCSE', description: 'Cambridge CIE IGCSE (+ Edexcel International Maths)' },
+  { id: 'a-level', label: 'A-Level', description: 'Cambridge International A-Level (+ Edexcel Maths & Further Maths)' },
   { id: 'ib', label: 'IB', description: 'International Baccalaureate Diploma SL & HL' },
   { id: 'entrance-exams', label: 'Entrance Exams', description: '11+, 13+ & university admissions prep' },
   { id: 'us-sciences', label: 'US Sciences', description: 'High school Biology, Chemistry & Physics' },
@@ -345,10 +405,16 @@ export const ALEVEL_SUBJECTS: SubjectCatalogItem[] = [
   { slug: 'chemistry', name: 'Chemistry', icon: 'chemistry', category: 'science-maths' },
   { slug: 'physics', name: 'Physics', icon: 'physics', category: 'science-maths' },
   { slug: 'maths', name: 'Maths', icon: 'maths', category: 'science-maths', isMaths: true },
+  { slug: 'further-maths', name: 'Further Maths', icon: 'further-maths', category: 'science-maths', isMaths: true },
   { slug: 'business', name: 'Business Studies', icon: 'business', category: 'other' },
   { slug: 'computer-science', name: 'Computer Science', icon: 'computer-science', category: 'other' },
   { slug: 'economics', name: 'Economics', icon: 'economics', category: 'other' },
   { slug: 'psychology', name: 'Psychology', icon: 'psychology', category: 'other' },
+  { slug: 'geography', name: 'Geography', icon: 'geography', category: 'other' },
+  { slug: 'history', name: 'History', icon: 'history', category: 'other' },
+  { slug: 'sociology', name: 'Sociology', icon: 'sociology', category: 'other' },
+  { slug: 'english-literature', name: 'English Literature', icon: 'english-literature', category: 'other' },
+  { slug: 'religious-studies', name: 'Biblical Studies / RS', icon: 'rs', category: 'other' },
 ];
 
 export function getSubjectsForQualification(qualification: QualificationId): SubjectCatalogItem[] {
@@ -363,19 +429,9 @@ export function getBoardsForQualification(
 ): { id: ExamBoardId; label: string }[] {
   let ids: ExamBoardId[];
   if (qualification === 'igcse') {
-    ids = subjectSlug === 'computer-science' ? ['cie'] : ['cie', 'edexcel-intl', 'oxford-aqa'];
+    ids = subjectSlug === 'maths' ? ['cie', 'edexcel-intl'] : ['cie'];
   } else if (qualification === 'a-level') {
-    if (subjectSlug === 'computer-science') {
-      ids = ['cie'];
-    } else if (subjectSlug === 'psychology') {
-      ids = ['cie', 'aqa', 'edexcel'];
-    } else if (subjectSlug === 'business' || subjectSlug === 'economics') {
-      ids = ['aqa', 'cie', 'edexcel'];
-    } else if (subjectSlug === 'maths') {
-      ids = ['edexcel', 'cie', 'aqa', 'ocr-a'];
-    } else {
-      ids = ['aqa', 'cie', 'edexcel', 'ocr-a'];
-    }
+    ids = subjectSlug === 'maths' || subjectSlug === 'further-maths' ? ['cie', 'edexcel'] : ['cie'];
   } else {
     ids = EXAM_BOARDS.map((b) => b.id);
   }
@@ -433,12 +489,14 @@ const SCIENCE_BOARDS: ExamBoardId[] = [
   'aqa', 'edexcel', 'ocr-a', 'ocr-b', 'ccea', 'wjec', 'sqa-n5', 'cie', 'edexcel-intl', 'oxford-aqa',
 ];
 
-const IGCSE_BOARDS: ExamBoardId[] = ['cie', 'edexcel-intl', 'oxford-aqa'];
-const ALEVEL_SCIENCE_BOARDS: ExamBoardId[] = ['aqa', 'cie', 'edexcel', 'ocr-a'];
-const ALEVEL_MATHS_BOARDS: ExamBoardId[] = ['edexcel', 'cie', 'aqa', 'ocr-a'];
-const ALEVEL_PSYCH_BOARDS: ExamBoardId[] = ['cie', 'aqa', 'edexcel'];
-const ALEVEL_BUS_BOARDS: ExamBoardId[] = ['aqa', 'cie', 'edexcel'];
-const ALEVEL_ECON_BOARDS: ExamBoardId[] = ['aqa', 'cie', 'edexcel'];
+const GCSE_INTL_BOARDS: ExamBoardId[] = ['cie', 'edexcel-intl', 'oxford-aqa'];
+const IGCSE_BOARDS: ExamBoardId[] = ['cie'];
+const IGCSE_MATHS_BOARDS: ExamBoardId[] = ['cie', 'edexcel-intl'];
+const ALEVEL_SCIENCE_BOARDS: ExamBoardId[] = ['cie'];
+const ALEVEL_MATHS_BOARDS: ExamBoardId[] = ['cie', 'edexcel'];
+const ALEVEL_PSYCH_BOARDS: ExamBoardId[] = ['cie'];
+const ALEVEL_BUS_BOARDS: ExamBoardId[] = ['cie'];
+const ALEVEL_ECON_BOARDS: ExamBoardId[] = ['cie'];
 const CIE_ONLY_BOARDS: ExamBoardId[] = ['cie'];
 
 interface CourseContentBundle {
@@ -683,6 +741,72 @@ const ALEVEL_CS_BUNDLE: CourseContentBundle = {
   keyTerms: ALEVEL_CS_KEY_TERMS,
 };
 
+const ALEVEL_FURTHER_MATHS_BUNDLE: CourseContentBundle = {
+  topics: ALEVEL_FURTHER_MATHS_TOPICS,
+  notes: ALEVEL_FURTHER_MATHS_NOTES,
+  quizzes: ALEVEL_FURTHER_MATHS_QUIZZES,
+  flashcards: ALEVEL_FURTHER_MATHS_FLASHCARDS,
+  cheatSheets: ALEVEL_FURTHER_MATHS_CHEAT_SHEETS,
+  examPractice: ALEVEL_FURTHER_MATHS_EXAM_PRACTICE,
+  pastPapers: ALEVEL_FURTHER_MATHS_PAST_PAPERS,
+  keyTerms: ALEVEL_FURTHER_MATHS_KEY_TERMS,
+};
+
+const ALEVEL_GEOGRAPHY_BUNDLE: CourseContentBundle = {
+  topics: ALEVEL_GEOGRAPHY_TOPICS,
+  notes: ALEVEL_GEOGRAPHY_NOTES,
+  quizzes: ALEVEL_GEOGRAPHY_QUIZZES,
+  flashcards: ALEVEL_GEOGRAPHY_FLASHCARDS,
+  cheatSheets: ALEVEL_GEOGRAPHY_CHEAT_SHEETS,
+  examPractice: ALEVEL_GEOGRAPHY_EXAM_PRACTICE,
+  pastPapers: ALEVEL_GEOGRAPHY_PAST_PAPERS,
+  keyTerms: ALEVEL_GEOGRAPHY_KEY_TERMS,
+};
+
+const ALEVEL_HISTORY_BUNDLE: CourseContentBundle = {
+  topics: ALEVEL_HISTORY_TOPICS,
+  notes: ALEVEL_HISTORY_NOTES,
+  quizzes: ALEVEL_HISTORY_QUIZZES,
+  flashcards: ALEVEL_HISTORY_FLASHCARDS,
+  cheatSheets: ALEVEL_HISTORY_CHEAT_SHEETS,
+  examPractice: ALEVEL_HISTORY_EXAM_PRACTICE,
+  pastPapers: ALEVEL_HISTORY_PAST_PAPERS,
+  keyTerms: ALEVEL_HISTORY_KEY_TERMS,
+};
+
+const ALEVEL_SOCIOLOGY_BUNDLE: CourseContentBundle = {
+  topics: ALEVEL_SOCIOLOGY_TOPICS,
+  notes: ALEVEL_SOCIOLOGY_NOTES,
+  quizzes: ALEVEL_SOCIOLOGY_QUIZZES,
+  flashcards: ALEVEL_SOCIOLOGY_FLASHCARDS,
+  cheatSheets: ALEVEL_SOCIOLOGY_CHEAT_SHEETS,
+  examPractice: ALEVEL_SOCIOLOGY_EXAM_PRACTICE,
+  pastPapers: ALEVEL_SOCIOLOGY_PAST_PAPERS,
+  keyTerms: ALEVEL_SOCIOLOGY_KEY_TERMS,
+};
+
+const ALEVEL_ENGLISH_LIT_BUNDLE: CourseContentBundle = {
+  topics: ALEVEL_ENGLISH_LIT_TOPICS,
+  notes: ALEVEL_ENGLISH_LIT_NOTES,
+  quizzes: ALEVEL_ENGLISH_LIT_QUIZZES,
+  flashcards: ALEVEL_ENGLISH_LIT_FLASHCARDS,
+  cheatSheets: ALEVEL_ENGLISH_LIT_CHEAT_SHEETS,
+  examPractice: ALEVEL_ENGLISH_LIT_EXAM_PRACTICE,
+  pastPapers: ALEVEL_ENGLISH_LIT_PAST_PAPERS,
+  keyTerms: ALEVEL_ENGLISH_LIT_KEY_TERMS,
+};
+
+const ALEVEL_RS_BUNDLE: CourseContentBundle = {
+  topics: ALEVEL_RS_TOPICS,
+  notes: ALEVEL_RS_NOTES,
+  quizzes: ALEVEL_RS_QUIZZES,
+  flashcards: ALEVEL_RS_FLASHCARDS,
+  cheatSheets: ALEVEL_RS_CHEAT_SHEETS,
+  examPractice: ALEVEL_RS_EXAM_PRACTICE,
+  pastPapers: ALEVEL_RS_PAST_PAPERS,
+  keyTerms: ALEVEL_RS_KEY_TERMS,
+};
+
 function buildCourseFromBundle(config: {
   id: string;
   qualification: QualificationId;
@@ -846,7 +970,7 @@ const RAW_COURSES: CourseDefinition[] = [
     icon: 'biology',
     themeClass: 'subject-theme--biology',
     availableTiers: ['Combined · Extended', 'Extended', 'Core'],
-    availableBoards: IGCSE_BOARDS,
+    availableBoards: GCSE_INTL_BOARDS,
     bundle: IGCSE_BIO_BUNDLE,
   }),
   buildScienceCourse('gcse-chemistry-aqa-higher', 'gcse', 'GCSE', 'chemistry', 'aqa', 'AQA', 'Triple · Higher'),
@@ -864,7 +988,7 @@ const RAW_COURSES: CourseDefinition[] = [
     icon: 'chemistry',
     themeClass: 'subject-theme--chemistry',
     availableTiers: ['Combined · Extended', 'Extended', 'Core'],
-    availableBoards: IGCSE_BOARDS,
+    availableBoards: GCSE_INTL_BOARDS,
     bundle: IGCSE_CHEM_BUNDLE,
   }),
   buildScienceCourse('gcse-physics-aqa-higher', 'gcse', 'GCSE', 'physics', 'aqa', 'AQA', 'Triple · Higher'),
@@ -882,7 +1006,7 @@ const RAW_COURSES: CourseDefinition[] = [
     icon: 'physics',
     themeClass: 'subject-theme--physics',
     availableTiers: ['Combined · Extended', 'Extended', 'Core'],
-    availableBoards: IGCSE_BOARDS,
+    availableBoards: GCSE_INTL_BOARDS,
     bundle: IGCSE_PHYS_BUNDLE,
   }),
   (() => {
@@ -1124,7 +1248,7 @@ const RAW_COURSES: CourseDefinition[] = [
     themeClass: 'subject-theme--maths',
     isMaths: true,
     availableTiers: ['Extended', 'Core'],
-    availableBoards: IGCSE_BOARDS,
+    availableBoards: IGCSE_MATHS_BOARDS,
     bundle: IGCSE_MATHS_BUNDLE,
   }),
   buildCourseFromBundle({
@@ -1142,7 +1266,7 @@ const RAW_COURSES: CourseDefinition[] = [
     themeClass: 'subject-theme--maths',
     isMaths: true,
     availableTiers: ['Extended', 'Core'],
-    availableBoards: IGCSE_BOARDS,
+    availableBoards: IGCSE_MATHS_BOARDS,
     bundle: IGCSE_MATHS_BUNDLE,
   }),
   buildCourseFromBundle({
@@ -1556,6 +1680,127 @@ const RAW_COURSES: CourseDefinition[] = [
     availableTiers: ['A-Level', 'AS-Level'],
     availableBoards: CIE_ONLY_BOARDS,
     bundle: ALEVEL_CS_BUNDLE,
+  }),
+  buildCourseFromBundle({
+    id: 'a-level-further-maths-cie',
+    qualification: 'a-level',
+    qualificationLabel: 'A-Level',
+    subjectSlug: 'further-maths',
+    subjectName: 'Further Maths',
+    board: 'cie',
+    boardLabel: 'CIE',
+    tier: 'A-Level',
+    specCode: '9231',
+    subtitle: 'A-Level · CIE',
+    icon: 'further-maths',
+    themeClass: 'subject-theme--further-maths',
+    isMaths: true,
+    availableTiers: ['A-Level', 'AS-Level'],
+    availableBoards: ALEVEL_MATHS_BOARDS,
+    bundle: ALEVEL_FURTHER_MATHS_BUNDLE,
+  }),
+  buildCourseFromBundle({
+    id: 'a-level-further-maths-edexcel',
+    qualification: 'a-level',
+    qualificationLabel: 'A-Level',
+    subjectSlug: 'further-maths',
+    subjectName: 'Further Maths',
+    board: 'edexcel',
+    boardLabel: 'Edexcel',
+    tier: 'A-Level',
+    specCode: '9FM0',
+    subtitle: 'A-Level · Edexcel',
+    icon: 'further-maths',
+    themeClass: 'subject-theme--further-maths',
+    isMaths: true,
+    availableTiers: ['A-Level', 'AS-Level'],
+    availableBoards: ALEVEL_MATHS_BOARDS,
+    bundle: ALEVEL_FURTHER_MATHS_BUNDLE,
+  }),
+  buildCourseFromBundle({
+    id: 'a-level-geography-cie',
+    qualification: 'a-level',
+    qualificationLabel: 'A-Level',
+    subjectSlug: 'geography',
+    subjectName: 'Geography',
+    board: 'cie',
+    boardLabel: 'CIE',
+    tier: 'A-Level',
+    specCode: '9696',
+    subtitle: 'A-Level · CIE',
+    icon: 'geography',
+    themeClass: 'subject-theme--geography',
+    availableTiers: ['A-Level', 'AS-Level'],
+    availableBoards: CIE_ONLY_BOARDS,
+    bundle: ALEVEL_GEOGRAPHY_BUNDLE,
+  }),
+  buildCourseFromBundle({
+    id: 'a-level-history-cie',
+    qualification: 'a-level',
+    qualificationLabel: 'A-Level',
+    subjectSlug: 'history',
+    subjectName: 'History',
+    board: 'cie',
+    boardLabel: 'CIE',
+    tier: 'A-Level',
+    specCode: '9489',
+    subtitle: 'A-Level · CIE',
+    icon: 'history',
+    themeClass: 'subject-theme--history',
+    availableTiers: ['A-Level', 'AS-Level'],
+    availableBoards: CIE_ONLY_BOARDS,
+    bundle: ALEVEL_HISTORY_BUNDLE,
+  }),
+  buildCourseFromBundle({
+    id: 'a-level-sociology-cie',
+    qualification: 'a-level',
+    qualificationLabel: 'A-Level',
+    subjectSlug: 'sociology',
+    subjectName: 'Sociology',
+    board: 'cie',
+    boardLabel: 'CIE',
+    tier: 'A-Level',
+    specCode: '9699',
+    subtitle: 'A-Level · CIE',
+    icon: 'sociology',
+    themeClass: 'subject-theme--sociology',
+    availableTiers: ['A-Level', 'AS-Level'],
+    availableBoards: CIE_ONLY_BOARDS,
+    bundle: ALEVEL_SOCIOLOGY_BUNDLE,
+  }),
+  buildCourseFromBundle({
+    id: 'a-level-english-literature-cie',
+    qualification: 'a-level',
+    qualificationLabel: 'A-Level',
+    subjectSlug: 'english-literature',
+    subjectName: 'English Literature',
+    board: 'cie',
+    boardLabel: 'CIE',
+    tier: 'A-Level',
+    specCode: '9695',
+    subtitle: 'A-Level · CIE',
+    icon: 'english-literature',
+    themeClass: 'subject-theme--english-literature',
+    availableTiers: ['A-Level', 'AS-Level'],
+    availableBoards: CIE_ONLY_BOARDS,
+    bundle: ALEVEL_ENGLISH_LIT_BUNDLE,
+  }),
+  buildCourseFromBundle({
+    id: 'a-level-religious-studies-cie',
+    qualification: 'a-level',
+    qualificationLabel: 'A-Level',
+    subjectSlug: 'religious-studies',
+    subjectName: 'Biblical Studies / RS',
+    board: 'cie',
+    boardLabel: 'CIE',
+    tier: 'A-Level',
+    specCode: '9484',
+    subtitle: 'A-Level · CIE (9484 / 9011)',
+    icon: 'rs',
+    themeClass: 'subject-theme--rs',
+    availableTiers: ['A-Level', 'AS-Level'],
+    availableBoards: CIE_ONLY_BOARDS,
+    bundle: ALEVEL_RS_BUNDLE,
   }),
 
   // Dashboard GCSE & CIE Other Courses (preserved IDs for backwards compatibility)
