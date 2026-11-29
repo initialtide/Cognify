@@ -6,14 +6,17 @@ import {
   FlashcardItem,
   KeyTermEntry,
   MarkPoint,
+  NoteCardContent,
   NoteLesson,
   PastPaperDoc,
   QuizQuestion,
   SubtopicDefinition,
   TopicDefinition,
+  VideoTimestamp,
 } from '../types/curriculum';
 import { getPastPapersOnlyTopics, makePastPaperSet } from './courses/otherCourses';
 import { getOfficialCambridgePapersForCourse } from './officialCambridgePapers';
+import { YOUTUBE_VIDEO_METADATA } from './youtubeVideoMetadata';
 
 const ACCENT_PALETTE = [
   '#42ac88',
@@ -1010,28 +1013,271 @@ function storeCachedBundle(
   }
 }
 
+const syncedNotesCache = new WeakMap<Record<string, NoteLesson>, Record<string, NoteLesson>>();
+
+const TS_STOP_WORDS = new Set([
+  'with', 'from', 'that', 'this', 'into', 'over', 'what', 'when', 'where', 'which',
+  'their', 'about', 'intro', 'introduction', 'overview', 'summary', 'recap', 'part',
+  'chapter', 'unit', 'gcse', 'igcse', 'level', 'cambridge', 'video', 'lesson', 'how',
+  'the', 'and', 'for', 'are', 'you', 'your',
+]);
+
+function formatSecondsToClock(sec: number): string {
+  const safe = Math.max(0, Math.floor(sec));
+  const h = Math.floor(safe / 3600);
+  const m = Math.floor((safe % 3600) / 60);
+  const s = safe % 60;
+  if (h > 0) {
+    return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function parseClockToSeconds(clock?: string): number | null {
+  if (!clock) return null;
+  const parts = clock.trim().split(':').map((n) => Number.parseInt(n, 10));
+  if (parts.some((n) => !Number.isFinite(n))) return null;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return null;
+}
+
+function tokenizeChapterText(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !TS_STOP_WORDS.has(w));
+}
+
+function pickBestCardIdForChapter(
+  label: string,
+  index: number,
+  total: number,
+  cards: NoteCardContent[]
+): string | undefined {
+  if (cards.length === 0) return undefined;
+  const labelTokens = tokenizeChapterText(label);
+  if (labelTokens.length > 0) {
+    let bestId: string | undefined;
+    let bestScore = 0;
+    for (const card of cards) {
+      const subHeadings = (card.subsections ?? []).map((s) => s.heading).join(' ');
+      const haystack = `${card.title} ${card.summary ?? ''} ${subHeadings}`.toLowerCase();
+      const hayTokens = new Set(tokenizeChapterText(haystack));
+      let score = 0;
+      for (const tok of labelTokens) {
+        if (hayTokens.has(tok)) score += 3;
+        else if (tok.length >= 4 && haystack.includes(tok)) score += 1;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestId = card.id;
+      }
+    }
+    if (bestId && bestScore > 0) return bestId;
+  }
+  const propIdx = Math.min(cards.length - 1, Math.floor((index * cards.length) / Math.max(1, total)));
+  return cards[propIdx]?.id;
+}
+
+function syncCourseMatchSummary(
+  existing: string | undefined,
+  matchedCount: number,
+  totalCount: number
+): string | undefined {
+  if (!existing) return existing;
+  if (/^\d+\s+of\s+\d+/i.test(existing)) {
+    return existing.replace(/^\d+\s+of\s+\d+/i, `${matchedCount} of ${totalCount}`);
+  }
+  return existing;
+}
+
+function syncLessonWithYouTubeTruth(lesson: NoteLesson): NoteLesson {
+  const meta = YOUTUBE_VIDEO_METADATA[lesson.youtubeId];
+  if (!meta) return lesson;
+
+  const dur = meta.durationSeconds;
+  const cards = lesson.cards ?? [];
+  const validCardIds = new Set(cards.map((c) => c.id));
+  const hasCuratedOutsideCourse = (lesson.timestamps ?? []).some((t) => Boolean(t.outsideCourse));
+
+  // Case A: Preserve explicitly curated outsideCourse chapters (e.g. igbio-1-2) while ensuring exact duration & in-bounds clocks
+  if (hasCuratedOutsideCourse && (lesson.timestamps?.length ?? 0) >= 3) {
+    let prev = -1;
+    const cleaned: VideoTimestamp[] = lesson.timestamps.map((ts, idx) => {
+      let sec = Math.max(0, Math.min(dur - 5, Math.floor(ts.seconds)));
+      if (sec <= prev) sec = Math.min(dur - 1, prev + 1);
+      prev = sec;
+      const cardId = ts.outsideCourse
+        ? undefined
+        : ts.cardId && validCardIds.has(ts.cardId)
+          ? ts.cardId
+          : pickBestCardIdForChapter(ts.label, idx, lesson.timestamps.length, cards);
+      return {
+        ...ts,
+        seconds: sec,
+        time: formatSecondsToClock(sec),
+        ...(cardId ? { cardId } : {}),
+      };
+    });
+    const matchedCount = cleaned.filter((t) => !t.outsideCourse).length;
+    return {
+      ...lesson,
+      videoDuration: meta.duration,
+      timestamps: cleaned,
+      courseMatchSummary: syncCourseMatchSummary(lesson.courseMatchSummary, matchedCount, cleaned.length),
+    };
+  }
+
+  // Case B: Video has >= 3 official YouTube chapters — use exact real YouTube chapters!
+  if (meta.chapters && meta.chapters.length >= 3) {
+    const synced: VideoTimestamp[] = meta.chapters.map((ch, idx) => {
+      const cardId = pickBestCardIdForChapter(ch.label, idx, meta.chapters!.length, cards);
+      return {
+        time: ch.time,
+        seconds: ch.seconds,
+        label: ch.label,
+        ...(cardId ? { cardId } : {}),
+      };
+    });
+    return {
+      ...lesson,
+      videoDuration: meta.duration,
+      timestamps: synced,
+      courseMatchSummary: syncCourseMatchSummary(lesson.courseMatchSummary, synced.length, synced.length),
+    };
+  }
+
+  // Case C: Video has 2 official YouTube chapters — keep both real chapters + 1 in-bounds final section
+  if (meta.chapters && meta.chapters.length === 2) {
+    const secondSec = meta.chapters[1].seconds;
+    const thirdSec = Math.min(
+      Math.max(secondSec + 15, Math.round(dur * 0.65)),
+      Math.max(secondSec + 5, dur - 15)
+    );
+    const thirdLabel =
+      cards[cards.length - 1]?.title ||
+      lesson.timestamps[lesson.timestamps.length - 1]?.label ||
+      'Worked Examples & Exam Summary';
+    const combined = [
+      ...meta.chapters,
+      { seconds: thirdSec, time: formatSecondsToClock(thirdSec), label: thirdLabel },
+    ];
+    const synced: VideoTimestamp[] = combined.map((ch, idx) => {
+      const cardId = pickBestCardIdForChapter(ch.label, idx, combined.length, cards);
+      return {
+        time: ch.time,
+        seconds: ch.seconds,
+        label: ch.label,
+        ...(cardId ? { cardId } : {}),
+      };
+    });
+    return {
+      ...lesson,
+      videoDuration: meta.duration,
+      timestamps: synced,
+      courseMatchSummary: syncCourseMatchSummary(lesson.courseMatchSummary, synced.length, synced.length),
+    };
+  }
+
+  // Case D: Video has no creator-authored YouTube chapters — fit timestamps strictly inside exact real duration
+  const baseTs =
+    lesson.timestamps && lesson.timestamps.length >= 3
+      ? lesson.timestamps
+      : cards.slice(0, 3).map((c) => ({ time: '0:00', seconds: 0, label: c.title, cardId: c.id }));
+  const count = Math.max(3, baseTs.length);
+  const maxSafe = Math.max(count + 2, dur - Math.min(18, Math.floor(dur * 0.12)));
+  const curDurSec = parseClockToSeconds(lesson.videoDuration);
+  const durWasClose = curDurSec !== null && Math.abs(curDurSec - dur) <= 12;
+
+  let alreadyClean = durWasClose && baseTs.length >= 3;
+  if (alreadyClean) {
+    let prev = -1;
+    for (const t of baseTs) {
+      if (t.seconds < 0 || t.seconds <= prev || t.seconds > maxSafe) {
+        alreadyClean = false;
+        break;
+      }
+      prev = t.seconds;
+    }
+  }
+
+  let prevSec = -1;
+  const maxSpan = Math.max(count * 5, Math.min(maxSafe, Math.round(dur * 0.72)));
+  const fitted: VideoTimestamp[] = baseTs.map((ts, idx) => {
+    let sec: number;
+    if (alreadyClean) {
+      sec = Math.floor(ts.seconds);
+    } else if (idx === 0) {
+      sec = 0;
+    } else {
+      sec = Math.round((idx / (baseTs.length - 1)) * maxSpan);
+    }
+    if (sec <= prevSec) sec = prevSec + 1;
+    if (sec >= dur) sec = Math.max(prevSec + 1, dur - 1);
+    prevSec = sec;
+
+    const cardId =
+      ts.cardId && validCardIds.has(ts.cardId)
+        ? ts.cardId
+        : pickBestCardIdForChapter(ts.label, idx, baseTs.length, cards);
+    return {
+      ...ts,
+      seconds: sec,
+      time: formatSecondsToClock(sec),
+      ...(cardId ? { cardId } : {}),
+    };
+  });
+
+  return {
+    ...lesson,
+    videoDuration: meta.duration,
+    timestamps: fitted,
+    courseMatchSummary: syncCourseMatchSummary(lesson.courseMatchSummary, fitted.length, fitted.length),
+  };
+}
+
+function syncNotesWithYouTubeTruth(
+  notes: Record<string, NoteLesson>
+): Record<string, NoteLesson> {
+  const cached = syncedNotesCache.get(notes);
+  if (cached) return cached;
+
+  const synced: Record<string, NoteLesson> = {};
+  for (const [subId, lesson] of Object.entries(notes)) {
+    synced[subId] = syncLessonWithYouTubeTruth(lesson);
+  }
+  syncedNotesCache.set(notes, synced);
+  syncedNotesCache.set(synced, synced);
+  return synced;
+}
+
 export function ensureCompleteCourseContent(course: CourseDefinition): CourseDefinition {
   const cacheKey = `${course.id}::${course.board}::${course.tier}::${course.topics.length}::${course.quizzes.length}::${course.flashcards.length}::${course.cheatSheets.length}::${course.examPractice.length}::${course.pastPapers.length}::${course.keyTerms.length}`;
   const cached = completedCourseCache.get(cacheKey);
   if (cached) return cached;
 
+  const syncedNotes = syncNotesWithYouTubeTruth(course.notes);
   const topics = getDefaultTopicsForPastPapersCourse(course);
   const seededCourse =
     course.pastPapersOnly && course.pastPapers.length < 6
       ? {
           ...course,
+          notes: syncedNotes,
           pastPapers: makePastPaperSet(
             course.id.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
             course.subjectName,
             course.subjectSlug
           ),
         }
-      : course;
+      : { ...course, notes: syncedNotes };
   const pastPapers = buildCompletePastPapers(seededCourse, topics);
 
   if (course.pastPapersOnly) {
     const completedPastOnly: CourseDefinition = {
       ...course,
+      notes: syncedNotes,
       topics,
       pastPapers,
     };
@@ -1040,7 +1286,7 @@ export function ensureCompleteCourseContent(course: CourseDefinition): CourseDef
   }
 
   let bundleOut = findCachedBundle(
-    course.notes,
+    syncedNotes,
     topics,
     course.quizzes,
     course.flashcards,
@@ -1066,7 +1312,7 @@ export function ensureCompleteCourseContent(course: CourseDefinition): CourseDef
 
   for (const topic of topics) {
     for (const sub of topic.subtopics) {
-      const lesson = course.notes[sub.id];
+      const lesson = syncedNotes[sub.id];
       if (!lesson) continue;
       lesson.keyTerms.forEach((kt, idx) => {
         const norm = kt.term.trim().toLowerCase();
@@ -1103,7 +1349,7 @@ export function ensureCompleteCourseContent(course: CourseDefinition): CourseDef
 
   const allCourseTerms = keyTerms.map((k) => ({ term: k.term, definition: k.definition }));
   const allCourseBullets = topics.flatMap((t) =>
-    t.subtopics.flatMap((s) => (course.notes[s.id] ? collectLessonBullets(course.notes[s.id]) : []))
+    t.subtopics.flatMap((s) => (syncedNotes[s.id] ? collectLessonBullets(syncedNotes[s.id]) : []))
   );
 
   // Guarantee >= 5 quizzes, >= 5 flashcards, and >= 1 multi-part examPractice question per subtopic
@@ -1114,7 +1360,7 @@ export function ensureCompleteCourseContent(course: CourseDefinition): CourseDef
 
   for (const topic of topics) {
     for (const sub of topic.subtopics) {
-      const lesson = course.notes[sub.id];
+      const lesson = syncedNotes[sub.id];
       const existingQs = course.quizzes.filter((q) => q.subtopicId === sub.id);
       const existingFcs = course.flashcards.filter((f) => f.subtopicId === sub.id);
       const existingExams = course.examPractice.filter((e) => e.subtopicId === sub.id);
@@ -1161,13 +1407,13 @@ export function ensureCompleteCourseContent(course: CourseDefinition): CourseDef
     // Guarantee 1 CheatSheetItem per topic (sorted by topicNumber)
     const cheatSheets: CheatSheetItem[] = topics.map((topic) => {
       const existing = course.cheatSheets.find((cs) => cs.topicNumber === topic.number);
-      return existing ?? buildSynthesizedCheatSheetForTopic(course.notes, topic);
+      return existing ?? buildSynthesizedCheatSheetForTopic(syncedNotes, topic);
     });
 
     bundleOut = { keyTerms, quizzes, flashcards, examPractice, cheatSheets };
 
     // Register input refs AND output refs so aliased bundles and resolveCourseVariant hit O(1) cache
-    storeCachedBundle(course.notes, {
+    storeCachedBundle(syncedNotes, {
       topics,
       quizzes: course.quizzes,
       flashcards: course.flashcards,
@@ -1176,7 +1422,7 @@ export function ensureCompleteCourseContent(course: CourseDefinition): CourseDef
       keyTerms: course.keyTerms,
       output: bundleOut,
     });
-    storeCachedBundle(course.notes, {
+    storeCachedBundle(syncedNotes, {
       topics,
       quizzes: bundleOut.quizzes,
       flashcards: bundleOut.flashcards,
@@ -1189,6 +1435,7 @@ export function ensureCompleteCourseContent(course: CourseDefinition): CourseDef
 
   const completed: CourseDefinition = {
     ...course,
+    notes: syncedNotes,
     topics,
     quizzes: bundleOut.quizzes,
     flashcards: bundleOut.flashcards,

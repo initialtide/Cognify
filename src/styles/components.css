@@ -2566,6 +2566,9 @@ dialog.quick-search-dialog[open] {
   padding: 0 22px 14px;
   background-color: var(--bg-card);
   display: grid;
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .cognito-timestamp-row {

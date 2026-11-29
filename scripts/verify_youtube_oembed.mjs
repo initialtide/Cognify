@@ -8,7 +8,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const COURSES_DIR = path.join(ROOT_DIR, 'src', 'data', 'courses');
 
 const BATCH_SIZE = 8;
-const YOUTUBE_ID_RE = /youtubeId\s*:\s*['"]([A-Za-z0-9_-]{11})['"]/g;
+const YOUTUBE_ID_RE = /['"]?youtubeId['"]?\s*:\s*['"]([A-Za-z0-9_-]{11})['"]/g;
 
 function listTsFiles(dir) {
   const out = [];

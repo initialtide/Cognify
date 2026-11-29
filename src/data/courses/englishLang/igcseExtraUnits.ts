@@ -304,10 +304,10 @@ const IGCSE_ENGLANG_EXTRA_TOPICS_SPEC: AuthoredTopicSpec[] = [
         slug: '5.1-implicit-meaning-tone-and-bias-in-non-fiction',
         title: 'Decoding Implicit Meaning, Tone & Bias in Non-Fiction (0500 Q1 & Q2)',
         readingMinutes: 11,
-        videoTitle: 'How to Analyse Language & Implicit Meaning Concisely (Paper 1 Q2)',
-        youtubeId: 'OYFn-efUvas',
+        videoTitle: 'Paper 1 Question 2 in Detail: Language & Implicit Meaning Walkthrough',
+        youtubeId: 'HblzTRxJ_-4',
         videoChannel: 'Mr Bruff',
-        videoDuration: '07:40',
+        videoDuration: '16:29',
         courseMatchSummary: '3 of 3 sections match Cambridge IGCSE First Language English (0500 Paper 1)',
         cards: [
           {

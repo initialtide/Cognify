@@ -167,9 +167,9 @@ const IGCSE_FRENCH_EXTRA_SPEC: AuthoredTopicSpec[] = [
         title: 'Object & Adverbial Pronouns (y, en), Negatives & Authentic Idioms',
         readingMinutes: 11,
         videoTitle: 'Essential French Vocabulary, Antonyms & Expressive Connectors',
-        youtubeId: 'iQ3hDBGxkGU',
+        youtubeId: 'JRRBa-6cots',
         videoChannel: 'Learn French With Alexa',
-        videoDuration: '08:30',
+        videoDuration: '15:50',
         courseMatchSummary: '3 of 3 sections match Cambridge IGCSE French (0520 Papers 2 & 4)',
         cards: [
           {
@@ -307,9 +307,9 @@ const IGCSE_FRENCH_EXTRA_SPEC: AuthoredTopicSpec[] = [
         title: 'Francophone World, Festivals, Careers & Global Challenges (Areas D & E)',
         readingMinutes: 11,
         videoTitle: '100+ High-Frequency French Expressions & Core Cultural Vocabulary',
-        youtubeId: 'cHKw_NzSOSk',
+        youtubeId: 'o2sePCvNAA4',
         videoChannel: 'Learn French With Alexa',
-        videoDuration: '10:05',
+        videoDuration: '16:36',
         courseMatchSummary: '3 of 3 sections match Cambridge IGCSE French (0520 Topic Areas D & E)',
         cards: [
           {
