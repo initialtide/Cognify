@@ -11,6 +11,7 @@ import {
   getCourseById,
   resolveCourseVariant,
 } from '../data/catalog';
+import { YOUTUBE_VIDEO_METADATA } from '../data/youtubeVideoMetadata';
 import { NotesViewerPage } from '../pages/study/NotesViewerPage';
 import { AppProvider } from '../store/AppContext';
 import { CourseDefinition, DiagramKind } from '../types/curriculum';
@@ -500,5 +501,56 @@ describe('IGCSE & A-Level Notes, Videos & Catalog Coverage', () => {
     ]) {
       expect(getCourseById(legacyId), `Legacy course ${legacyId} should remain resolvable`).toBeDefined();
     }
+  });
+
+  it('syncs every lesson videoDuration and chapter timestamp accurately to verified YouTube metadata', () => {
+    const parseClock = (clock: string): number => {
+      const parts = clock.split(':').map((n) => Number.parseInt(n, 10));
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      return -1;
+    };
+
+    const seenSubtopics = new Set<string>();
+    let realChapterLessons = 0;
+
+    for (const course of ALL_COURSES) {
+      if (course.pastPapersOnly) continue;
+      for (const topic of course.topics) {
+        for (const sub of topic.subtopics) {
+          if (seenSubtopics.has(sub.id)) continue;
+          const lesson = course.notes[sub.id];
+          if (!lesson) continue;
+          seenSubtopics.add(sub.id);
+
+          const meta = YOUTUBE_VIDEO_METADATA[lesson.youtubeId];
+          expect(meta, `${course.id}/${sub.id} (${lesson.youtubeId}) missing verified YouTube metadata`).toBeDefined();
+          if (!meta) continue;
+
+          // Exact verified video duration
+          expect(lesson.videoDuration, `${course.id}/${sub.id} duration mismatch`).toBe(meta.duration);
+
+          // Every timestamp strictly inside [0, durationSeconds) with exact matching clock label
+          for (const ts of lesson.timestamps) {
+            expect(ts.seconds, `${course.id}/${sub.id} timestamp ${ts.time} >= video duration ${meta.duration}`).toBeLessThan(meta.durationSeconds);
+            expect(parseClock(ts.time), `${course.id}/${sub.id} clock '${ts.time}' != ${ts.seconds}s`).toBe(ts.seconds);
+          }
+
+          // When YouTube provides >=3 official chapters (and lesson doesn't override with curated outsideCourse flags),
+          // timestamps match the real YouTube chapter times & labels 1:1
+          if (meta.chapters && meta.chapters.length >= 3 && !lesson.timestamps.some((t) => t.outsideCourse)) {
+            realChapterLessons++;
+            expect(lesson.timestamps.length, `${course.id}/${sub.id} chapter count mismatch`).toBe(meta.chapters.length);
+            meta.chapters.forEach((ch, idx) => {
+              expect(lesson.timestamps[idx].seconds).toBe(ch.seconds);
+              expect(lesson.timestamps[idx].label).toBe(ch.label);
+            });
+          }
+        }
+      }
+    }
+
+    expect(seenSubtopics.size).toBeGreaterThanOrEqual(450);
+    expect(realChapterLessons).toBeGreaterThanOrEqual(400);
   });
 });

@@ -342,9 +342,12 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
   const isReadyRef = useRef(false);
+  const ytApiReadyRef = useRef(false);
   const pendingSeekRef = useRef<number | null>(null);
   const seekLockUntilRef = useRef<number>(0);
   const pollTimerRef = useRef<number | null>(null);
+  const handshakeTimerRef = useRef<number | null>(null);
+  const fallbackReloadTimerRef = useRef<number | null>(null);
   const videoTitleRef = useRef(videoTitle);
   videoTitleRef.current = videoTitle;
   const onVideoStartPlayingRef = useRef(onVideoStartPlaying);
@@ -353,11 +356,13 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
   const [showTimestamps, setShowTimestamps] = useState(defaultTimestampsOpen);
   const [showMatchInfo, setShowMatchInfo] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const [liveDurationSec, setLiveDurationSec] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [embedError, setEmbedError] = useState<number | null>(null);
   const [playerActivated, setPlayerActivated] = useState(autoLoad);
   const [initialStartSec, setInitialStartSec] = useState(0);
+  const [iframeReloadNonce, setIframeReloadNonce] = useState(0);
   const [posterQuality, setPosterQuality] = useState<'sddefault' | 'hqdefault'>('sddefault');
 
   const sortedTimestamps = useMemo(
@@ -379,8 +384,10 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
   useEffect(() => {
     setPlayerActivated(autoLoad);
     setInitialStartSec(0);
+    setIframeReloadNonce(0);
     setPosterQuality('sddefault');
     setCurrentTime(0);
+    setLiveDurationSec(null);
     setIsPlaying(false);
     setHasInteracted(false);
     setEmbedError(null);
@@ -401,38 +408,86 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
       }
     };
 
+    const clearHandshake = () => {
+      if (handshakeTimerRef.current !== null) {
+        window.clearInterval(handshakeTimerRef.current);
+        handshakeTimerRef.current = null;
+      }
+    };
+
+    const clearFallbackReload = () => {
+      if (fallbackReloadTimerRef.current !== null) {
+        window.clearTimeout(fallbackReloadTimerRef.current);
+        fallbackReloadTimerRef.current = null;
+      }
+    };
+
+    const applyReportedTime = (t: number) => {
+      if (typeof t !== 'number' || !Number.isFinite(t)) return;
+      const now = Date.now();
+      if (now < seekLockUntilRef.current) {
+        setCurrentTime((prev) => {
+          if (Math.abs(t - prev) < 3) {
+            seekLockUntilRef.current = 0;
+            return t;
+          }
+          return prev;
+        });
+      } else {
+        setCurrentTime(t);
+      }
+    };
+
     const syncTimeFromPlayer = (target: YTPlayerInstance) => {
       try {
-        const t = target.getCurrentTime();
-        if (typeof t === 'number' && Number.isFinite(t)) {
-          const now = Date.now();
-          if (now < seekLockUntilRef.current) {
-            setCurrentTime((prev) => {
-              if (Math.abs(t - prev) < 3) {
-                seekLockUntilRef.current = 0;
-                return t;
-              }
-              return prev;
-            });
-          } else {
-            setCurrentTime(t);
-          }
-        }
+        applyReportedTime(target.getCurrentTime());
       } catch {
         // Ignore transient YouTube API readiness errors
       }
     };
 
+    const postToYouTube = (iframeEl: HTMLIFrameElement, payload: Record<string, unknown>) => {
+      const win = iframeEl.contentWindow;
+      if (!win || typeof win.postMessage !== 'function') return;
+      try {
+        win.postMessage(JSON.stringify(payload), 'https://www.youtube-nocookie.com');
+      } catch {
+        try {
+          win.postMessage(JSON.stringify(payload), '*');
+        } catch {
+          // Ignore postMessage errors in restricted sandboxes
+        }
+      }
+    };
+
+    const sendSeekCommand = (iframeEl: HTMLIFrameElement, targetSec: number) => {
+      if (ytApiReadyRef.current && playerRef.current && typeof playerRef.current.seekTo === 'function') {
+        try {
+          playerRef.current.seekTo(targetSec, true);
+          playerRef.current.playVideo();
+          return;
+        } catch {
+          // Fall through to direct postMessage command
+        }
+      }
+      postToYouTube(iframeEl, { event: 'command', func: 'seekTo', args: [targetSec, true] });
+      postToYouTube(iframeEl, { event: 'command', func: 'playVideo', args: [] });
+    };
+
     clearPoll();
+    clearHandshake();
+    clearFallbackReload();
     isReadyRef.current = false;
+    ytApiReadyRef.current = false;
     pendingSeekRef.current = null;
     seekLockUntilRef.current = 0;
     playerRef.current = null;
     setEmbedError(null);
 
     stage.innerHTML = '';
+    const iframeId = `cognito-yt-${subtopicId.replace(/[^a-zA-Z0-9_-]/g, '_')}-${reactId}-${iframeReloadNonce}`;
     const iframe = document.createElement('iframe');
-    iframe.id = `cognito-yt-${subtopicId.replace(/[^a-zA-Z0-9_-]/g, '_')}-${reactId}`;
+    iframe.id = iframeId;
     iframe.title = videoTitleRef.current;
     iframe.src = buildYouTubeEmbedUrl(youtubeId, {
       autoplay: true,
@@ -443,6 +498,94 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.className = 'cognito-video-iframe';
+
+    const sendListeningHandshake = () => {
+      if (cancelled || isReadyRef.current) {
+        clearHandshake();
+        return;
+      }
+      postToYouTube(iframe, { event: 'listening', id: iframeId, channel: 'widget' });
+    };
+
+    const markBridgeReady = () => {
+      if (isReadyRef.current) return;
+      isReadyRef.current = true;
+      clearHandshake();
+      clearFallbackReload();
+      if (pendingSeekRef.current !== null) {
+        const targetSec = pendingSeekRef.current;
+        pendingSeekRef.current = null;
+        sendSeekCommand(iframe, targetSec);
+      }
+    };
+
+    // Native YouTube postMessage listener: works even when iframe_api is slow or blocked
+    const handleWindowMessage = (event: MessageEvent) => {
+      if (cancelled || event.source !== iframe.contentWindow) return;
+      if (
+        event.origin !== 'https://www.youtube-nocookie.com' &&
+        event.origin !== 'https://www.youtube.com'
+      ) {
+        return;
+      }
+      let msg: Record<string, unknown> | null = null;
+      if (typeof event.data === 'string') {
+        try {
+          msg = JSON.parse(event.data) as Record<string, unknown>;
+        } catch {
+          return;
+        }
+      } else if (event.data && typeof event.data === 'object') {
+        msg = event.data as Record<string, unknown>;
+      }
+      if (!msg) return;
+
+      const ev = msg.event;
+      if (ev === 'onReady' || ev === 'initialDelivery') {
+        markBridgeReady();
+      }
+      if (ev === 'onError' && typeof msg.info === 'number') {
+        setEmbedError(msg.info);
+      }
+      if (ev === 'infoDelivery' || ev === 'initialDelivery') {
+        markBridgeReady();
+        const info = msg.info as Record<string, unknown> | undefined;
+        if (info && typeof info === 'object') {
+          if (typeof info.duration === 'number' && info.duration > 0) {
+            setLiveDurationSec(info.duration);
+          }
+          if (typeof info.currentTime === 'number' && Number.isFinite(info.currentTime)) {
+            applyReportedTime(info.currentTime);
+          }
+          if (typeof info.playerState === 'number') {
+            if (info.playerState === 1) {
+              setIsPlaying(true);
+              setHasInteracted(true);
+              onVideoStartPlayingRef.current?.();
+            } else {
+              setIsPlaying(false);
+            }
+          }
+        }
+      }
+    };
+
+    window.addEventListener('message', handleWindowMessage);
+    iframe.addEventListener('load', () => {
+      if (cancelled) return;
+      sendListeningHandshake();
+      let tries = 0;
+      clearHandshake();
+      handshakeTimerRef.current = window.setInterval(() => {
+        tries++;
+        if (cancelled || isReadyRef.current || tries > 8) {
+          clearHandshake();
+          return;
+        }
+        sendListeningHandshake();
+      }, 250);
+    });
+
     stage.appendChild(iframe);
     iframeRef.current = iframe;
 
@@ -455,21 +598,15 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
           events: {
             onReady: (event) => {
               if (cancelled) return;
-              isReadyRef.current = true;
+              ytApiReadyRef.current = true;
               playerRef.current = event.target;
-              if (pendingSeekRef.current !== null) {
-                const targetSec = pendingSeekRef.current;
-                pendingSeekRef.current = null;
-                try {
-                  event.target.seekTo(targetSec, true);
-                  event.target.playVideo();
-                } catch {
-                  // Ignore if autoplay is blocked
-                }
-              }
+              markBridgeReady();
             },
             onStateChange: (event) => {
               if (cancelled) return;
+              ytApiReadyRef.current = true;
+              playerRef.current = event.target;
+              markBridgeReady();
               const playingState = YT.PlayerState?.PLAYING ?? 1;
               if (event.data === playingState) {
                 setIsPlaying(true);
@@ -494,14 +631,18 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
         });
         playerRef.current = ytPlayer;
       } catch {
-        // Keep base iframe working cleanly if YT API fails to bind
+        // Native postMessage listener + reload fallback keep timestamp seeking working cleanly
       }
     });
 
     return () => {
       cancelled = true;
+      window.removeEventListener('message', handleWindowMessage);
       clearPoll();
+      clearHandshake();
+      clearFallbackReload();
       isReadyRef.current = false;
+      ytApiReadyRef.current = false;
       pendingSeekRef.current = null;
       if (playerRef.current) {
         try {
@@ -514,7 +655,7 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
       iframeRef.current = null;
       stage.innerHTML = '';
     };
-  }, [subtopicId, youtubeId, videoUrl, reactId, playerActivated, initialStartSec]);
+  }, [subtopicId, youtubeId, videoUrl, reactId, playerActivated, initialStartSec, iframeReloadNonce]);
 
   const activeTimestampIndex = useMemo(() => {
     if (sortedTimestamps.length === 0) return -1;
@@ -537,50 +678,89 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
   };
 
   const handleSeekTo = (seconds: number) => {
-    setCurrentTime(seconds);
+    const safeSec = Math.max(0, Math.floor(seconds));
+    setCurrentTime(safeSec);
     setHasInteracted(true);
     onVideoStartPlayingRef.current?.();
-    seekLockUntilRef.current = Date.now() + 1800;
+    seekLockUntilRef.current = Date.now() + 2000;
 
     if (videoUrl && nativeVideoRef.current) {
-      nativeVideoRef.current.currentTime = seconds;
+      nativeVideoRef.current.currentTime = safeSec;
       void nativeVideoRef.current.play().catch(() => {});
       return;
     }
 
     if (!playerActivated) {
       warmYouTubeConnections();
-      setInitialStartSec(seconds);
+      setInitialStartSec(safeSec);
       setPlayerActivated(true);
       return;
     }
 
-    if (playerRef.current && isReadyRef.current) {
-      try {
-        playerRef.current.seekTo(seconds, true);
-        playerRef.current.playVideo();
-        return;
-      } catch {
-        // Fall through to postMessage fallback
+    if (isReadyRef.current) {
+      if (ytApiReadyRef.current && playerRef.current && typeof playerRef.current.seekTo === 'function') {
+        try {
+          playerRef.current.seekTo(safeSec, true);
+          playerRef.current.playVideo();
+          return;
+        } catch {
+          // Fall through to direct postMessage command
+        }
+      }
+      const frameWindow = iframeRef.current?.contentWindow;
+      if (frameWindow && typeof frameWindow.postMessage === 'function') {
+        try {
+          frameWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'seekTo', args: [safeSec, true] }),
+            'https://www.youtube-nocookie.com'
+          );
+          frameWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+            'https://www.youtube-nocookie.com'
+          );
+          return;
+        } catch {
+          // Fall through to reload safety net below
+        }
       }
     }
 
-    pendingSeekRef.current = seconds;
+    // Bridge not ready yet: queue seek, nudge handshake + postMessage, and guarantee reload at exact startSeconds if bridge does not respond
+    pendingSeekRef.current = safeSec;
     const frameWindow = iframeRef.current?.contentWindow;
     if (frameWindow && typeof frameWindow.postMessage === 'function') {
       try {
+        if (iframeRef.current?.id) {
+          frameWindow.postMessage(
+            JSON.stringify({ event: 'listening', id: iframeRef.current.id, channel: 'widget' }),
+            'https://www.youtube-nocookie.com'
+          );
+        }
         frameWindow.postMessage(
-          JSON.stringify({ event: 'command', func: 'seekTo', args: [seconds, true] }),
-          '*'
+          JSON.stringify({ event: 'command', func: 'seekTo', args: [safeSec, true] }),
+          'https://www.youtube-nocookie.com'
         );
         frameWindow.postMessage(
           JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
-          '*'
+          'https://www.youtube-nocookie.com'
         );
       } catch {
         // Ignore postMessage errors in restricted sandboxes
       }
     }
+
+    if (fallbackReloadTimerRef.current !== null) {
+      window.clearTimeout(fallbackReloadTimerRef.current);
+    }
+    fallbackReloadTimerRef.current = window.setTimeout(() => {
+      fallbackReloadTimerRef.current = null;
+      if (!isReadyRef.current && pendingSeekRef.current !== null) {
+        const target = pendingSeekRef.current;
+        pendingSeekRef.current = null;
+        setInitialStartSec(target);
+        setIframeReloadNonce((n) => n + 1);
+      }
+    }, 500);
   };
 
   const handleSeekToRef = useRef<(seconds: number) => void>(() => {});
@@ -595,6 +775,9 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
   }, [seekRequest]);
 
   const parsedDurationSeconds = useMemo(() => {
+    if (liveDurationSec && liveDurationSec > 0) {
+      return Math.round(liveDurationSec);
+    }
     if (videoDuration) {
       const parts = videoDuration.split(':').map((n) => Number.parseInt(n, 10));
       if (parts.length === 2 && parts.every(Number.isFinite)) {
@@ -606,18 +789,18 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
     }
     const lastSec = sortedTimestamps[sortedTimestamps.length - 1]?.seconds ?? 0;
     return Math.max(lastSec + 60, 180);
-  }, [videoDuration, sortedTimestamps]);
+  }, [liveDurationSec, videoDuration, sortedTimestamps]);
 
   const chapterSegments = useMemo(() => {
     if (sortedTimestamps.length <= 1) return [];
     const total = Math.max(
       parsedDurationSeconds,
-      (sortedTimestamps[sortedTimestamps.length - 1]?.seconds ?? 0) + 45
+      (sortedTimestamps[sortedTimestamps.length - 1]?.seconds ?? 0) + 15
     );
     return sortedTimestamps.map((ts, idx) => {
       const nextSec =
         idx + 1 < sortedTimestamps.length ? sortedTimestamps[idx + 1].seconds : total;
-      const span = Math.max(15, nextSec - ts.seconds);
+      const span = Math.max(8, nextSec - ts.seconds);
       return { ts, idx, flexGrow: span };
     });
   }, [sortedTimestamps, parsedDurationSeconds]);
@@ -630,7 +813,10 @@ export const CognitoVideoPlayer: React.FC<CognitoVideoPlayerProps> = ({
   const posterSrc = `https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/${posterQuality}.jpg`;
   const channelLabel = videoChannel || 'Cognito';
   const defaultMatchText = `${matchedCount} of ${sortedTimestamps.length} sections match ${courseSubtitle || 'your course'}`;
-  const summaryText = courseMatchSummary || defaultMatchText;
+  const rawSummary = courseMatchSummary || defaultMatchText;
+  const summaryText = /^\d+\s+of\s+\d+/i.test(rawSummary)
+    ? rawSummary.replace(/^\d+\s+of\s+\d+/i, `${matchedCount} of ${sortedTimestamps.length}`)
+    : rawSummary;
   const summaryMatch = summaryText.match(/^(\d+\s+of\s+\d+)(.*)$/i);
 
   return (

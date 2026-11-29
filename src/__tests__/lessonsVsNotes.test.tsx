@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { getCourseById } from '../data/catalog';
@@ -326,5 +326,67 @@ describe('Distinct Cognito Lessons vs Notes Experiences', () => {
     const matched = findRelevantTimestampForQuestion(sampleQ, 0, 5, note.timestamps, note.cards);
     expect(matched).toBeTruthy();
     expect(note.timestamps).toContain(matched);
+  });
+
+  it('seeks reliably on repeated timestamp clicks via YouTube postMessage bridge AND falls back to exact start= reload if bridge is unresponsive', async () => {
+    const course = getCourseById('a-level-further-maths-cie')!;
+    const note = course.notes['al-fm-1-1']!;
+    // Bicen Maths DceAxYhtXXc real official YouTube chapters: 0:00, 10:12 (612s), 18:24 (1104s)
+    expect(note.videoDuration).toBe('21:28');
+    expect(note.timestamps.map((t) => t.seconds)).toEqual([0, 612, 1104]);
+
+    const { container } = render(
+      <AppProvider>
+        <MemoryRouter initialEntries={['/course/a-level-further-maths-cie/notes/al-fm-1-1']}>
+          <Routes>
+            <Route path="/course/:courseId/notes/:subtopicId" element={<NotesViewerPage />} />
+          </Routes>
+        </MemoryRouter>
+      </AppProvider>
+    );
+
+    const rows = container.querySelectorAll('.cognito-timestamp-row');
+    expect(rows.length).toBe(3);
+
+    // 1. First click activates iframe starting at exact 612s (10:12)
+    fireEvent.click(rows[1].querySelector('button.cognito-timestamp-seek')!);
+    const iframe1 = container.querySelector('iframe.cognito-video-iframe') as HTMLIFrameElement;
+    expect(iframe1).toBeInTheDocument();
+    expect(iframe1.getAttribute('src')).toContain('start=612');
+
+    // 2. Second click BEFORE bridge reports ready -> after 500ms fallback, iframe reloads cleanly at start=1104!
+    fireEvent.click(rows[2].querySelector('button.cognito-timestamp-seek')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 560));
+    });
+
+    const iframe2 = container.querySelector('iframe.cognito-video-iframe') as HTMLIFrameElement;
+    expect(iframe2).toBeInTheDocument();
+    expect(iframe2.getAttribute('src')).toContain('start=1104');
+    expect(rows[2]).toHaveAttribute('data-active', 'true');
+
+    // 3. Simulate YouTube postMessage initialDelivery/infoDelivery marking bridge ready & updating live chapter
+    const posted: string[] = [];
+    const mockWin = {
+      postMessage: (data: string) => {
+        posted.push(data);
+      },
+    } as unknown as Window;
+    Object.defineProperty(iframe2, 'contentWindow', { value: mockWin, configurable: true });
+
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          origin: 'https://www.youtube-nocookie.com',
+          source: mockWin,
+          data: JSON.stringify({ event: 'infoDelivery', info: { currentTime: 615, playerState: 1, duration: 1288 } }),
+        })
+      );
+    });
+
+    // Subsequent click while bridge is ready sends instant postMessage seekTo without destroying iframe
+    fireEvent.click(rows[1].querySelector('button.cognito-timestamp-seek')!);
+    expect(posted.some((p) => p.includes('"func":"seekTo"') && p.includes('[612,true]'))).toBe(true);
+    expect(posted.some((p) => p.includes('"func":"playVideo"'))).toBe(true);
   });
 });

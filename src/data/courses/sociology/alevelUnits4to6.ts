@@ -745,10 +745,10 @@ export const ALEVEL_SOCIOLOGY_UNITS_4_TO_6: AuthoredTopicSpec[] = [
         slug: '6.1-media-ownership-moral-panics-and-audiences',
         title: 'Media Ownership, Representation, Moral Panics & Audience Effects',
         readingMinutes: 14,
-        videoTitle: 'Media, Deviance & Social Control — Crash Course Sociology #5',
-        youtubeId: 'IZfGGF-YYzY',
+        videoTitle: 'Deviance, Media Representation & Social Control — Crash Course Sociology #18',
+        youtubeId: 'BGq9zW9w3Fw',
         videoChannel: 'CrashCourse',
-        videoDuration: '10:38',
+        videoDuration: '9:06',
         courseMatchSummary: '3 of 3 sections match Cambridge International A-Level Sociology (9699 Paper 4)',
         cards: [
           {

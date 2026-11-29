@@ -172,6 +172,9 @@ export default defineConfig(({ mode }) => {
               }
               return 'vendor';
             }
+            if (normalized.endsWith('/src/data/youtubeVideoMetadata.ts')) {
+              return 'courses-shared';
+            }
             const courseMatch = normalized.match(/\/src\/data\/courses\/(.+)\.ts$/);
             if (courseMatch) {
               const rel = courseMatch[1];

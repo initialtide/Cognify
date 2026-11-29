@@ -160,6 +160,8 @@ export const VideosPage: React.FC = () => {
               courseMatchSummary={activeLesson.courseMatchSummary}
               courseSubtitle={`${course.qualificationLabel} ${course.boardLabel} ${course.tier}`}
               timestamps={activeLesson.timestamps}
+              cards={activeLesson.cards}
+              notesBaseUrl={`/course/${course.id}/notes/${activeLesson.subtopicId}`}
               defaultTimestampsOpen={true}
               showVideoHeader={true}
               autoLoad={true}
